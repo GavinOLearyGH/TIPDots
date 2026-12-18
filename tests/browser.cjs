@@ -48,6 +48,25 @@ const assert=require('node:assert/strict');
   await page.locator('#next-hole').click();await page.waitForTimeout(800);assert.match(await page.locator('.table-top').textContent(),/Hole 1/);assert.equal(await page.locator('#next-hole').count(),0);assert.equal(await page.evaluate(()=>scrollY),0);
   await page.goto(new URL('lab.html',url).href);
   await page.waitForSelector('.player-grid');
+  assert.equal(await page.locator('#par').inputValue(),'4');assert.equal(await page.locator('#holdOnce').inputValue(),'once');
+  assert.equal(await page.locator('.recipe').count(),8);
+  await page.selectOption('#par','3');await page.locator('#lab-settings button[type=submit]').click();
+  assert.match(await page.locator('.table-top').innerText(),/Par 3/);assert.equal(await page.locator('.player-grid .back').count(),3);
+  const before=await page.locator('.player-grid').innerText(),pilesBefore=await page.locator('.player-grid').boundingBox();
+  assert.equal(await page.locator('#hold').count(),0);
+  await page.locator('[data-draw=stock]').click();assert.equal(await page.locator('#hold').isVisible(),true);
+  assert.equal(await page.locator('.player-grid .back').count(),3);assert.deepEqual(await page.locator('.player-grid').boundingBox(),pilesBefore);
+  await page.locator('#hold').click();assert.equal(await page.locator('.player-grid').innerText(),before);
+  assert.equal(await page.locator('#hold').count(),0);assert.match(await page.locator('.move-history').innerText(),/You: held · discarded/);
+  await page.locator('[data-draw=stock]:not(:disabled),#result-title').first().waitFor();
+  if(!await page.locator('#result-title').count()){
+    await page.locator('[data-draw=stock]').click();assert.equal(await page.locator('#hold').count(),0);
+  }
+  page.once('dialog',d=>d.accept());await page.selectOption('#par','5');await page.selectOption('#holdOnce','off');await page.locator('#lab-settings button[type=submit]').click();
+  assert.match(await page.locator('.table-top').innerText(),/Par 5/);assert.equal(await page.locator('.player-grid .back').count(),5);
+  assert.equal(await page.locator('.hold-row').count(),0);
+  await page.selectOption('#par','4');await page.selectOption('#ruleset','classic');await page.locator('#lab-settings button[type=submit]').click();
+  assert.equal(await page.locator('.player-grid .back').count(),4);
   assert.equal(await page.locator('#hints').getAttribute('aria-pressed'),'false');
   await page.locator('#hints').click();assert.equal(await page.locator('.hint-panel').count(),1);
   await page.locator('#hints').click();assert.equal(await page.locator('.hint-panel').count(),0);

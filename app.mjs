@@ -4,11 +4,12 @@ import {pileInteraction} from './pile-interaction.mjs?v=0.1f';
 import {createMatch,currentHole,advanceMatch,matchStatus,serializeMatch,restoreMatch,scorecardRows,standingText,SAVE_KEY} from './match.mjs?v=0.1f.1';
 const root=document.querySelector('#game');
 const isLab=document.body.dataset.mode==='lab';
-const lab=isLab?await import('./lab-strategies.mjs?v=0.1f'):null;
-const review=isLab?await import('./lab-review.mjs?v=0.1f'):null;
+const lab=isLab?await import('./lab-strategies.mjs?v=0.1g'):null;
+const trial=isLab?await import('./lab-trials.mjs?v=0.1g'):null;
+const review=isLab?await import('./lab-review.mjs?v=0.1g'):null;
 const comparisons=new Map();let recordedGame=null,hintsUsed=false;
-let settings={seed:101,profile:'basic',starter:0,ruleset:'classic'},hints=false;
-const makeHole=starter=>newHole({starter,...(isLab?{rng:seededRng(settings.seed),ruleset:settings.ruleset}:{ruleset:STANDARD_RULESET})});
+let settings={seed:101,profile:'basic',starter:0,ruleset:'arnie',par:4,holdOnce:true},hints=false;
+const makeHole=starter=>isLab?trial.newTrialHole({...settings,starter}):newHole({starter,ruleset:STANDARD_RULESET});
 let hole=1, starter=0, game=isLab?makeHole(0):null, wantsSwap=false, timer=null;
 let mode=isLab?'lab':'menu',savedMatch=null,storageFailed=false;
 if(!isLab)try{const raw=localStorage.getItem(SAVE_KEY);if(raw)savedMatch=restoreMatch(raw);}catch(e){storageFailed=true;}
@@ -89,6 +90,7 @@ function seat(i,effect,interaction){
 function moveText(m){
   if(!m)return '';
   const who=m.player===0?'You':'Computer';
+  if(m.type==='hold')return who+': held · discarded '+cardName(m.outgoing)+'.';
   if(m.type==='swap')return who+': played '+cardName(m.incoming)+' · discarded '+cardName(m.outgoing)+'.';
   return who+': discarded '+cardName(m.outgoing)+' · revealed '+cardName(m.revealed)+'.';
 }
@@ -101,10 +103,11 @@ function middle(effect,view){
   const showPending=effect==='draw'&&view.pending&&game.source==='stock';
   const cardEffect=showPending?'active-flip':effect==='move'?'discard-enter':'';
   const activeCard=active?face(active,{effect:cardEffect}):null;
+  const holdControl=isLab&&game.trial.holdOnce?'<div class="hold-row">'+(view.human&&trial.canHold(game)?'<button type="button" class="hold-button" id="hold" aria-label="Hold once — discard without revealing">Hold</button>':'<span class="hold-status">'+(trial.holdsUsed(game,0)?'Hold used':game.finisher!==null||game.players[0].turns>=game.maxTurns-1?'Hold unavailable':view.pending&&game.source==='discard'?'Hold unavailable on Active Pile':'Hold available')+'</span>')+'</div>':'';
   return '<section class="middle move-area pile-table" aria-label="Play area"><div class="piles">'+
     '<button type="button" class="pile draw-pile" data-draw="stock" aria-describedby="pile-instruction" aria-label="Draw from Draw Pile, '+game.stock.length+' cards remaining" '+(view.draw?'':'disabled')+'>'+stack(face(null,{hidden:true,deck:true}),game.stock.length)+'<span class="pile-label">Draw Pile</span><span class="pile-count">'+game.stock.length+' cards</span></button>'+
     '<button type="button" class="pile active-pile'+(view.selected?' selected':'')+'" data-active-pile data-draw="discard" aria-describedby="pile-instruction" aria-label="'+esc(activeLabel)+'"'+activeAttrs+' '+(activeEnabled?'':'disabled')+'>'+stack(activeCard,view.activeCount)+'<span class="pile-label">Active Pile</span><span class="pile-count'+(view.selected?' active-selected':view.pending?' active-unselected':'')+'">'+(view.selected?'✓ Selected':view.pending?'Tap to select':'&nbsp;')+'</span></button>'+
-    '</div><p class="sr-only" id="pile-instruction" aria-live="polite">'+esc(view.instruction)+'</p></section>';
+    '</div>'+holdControl+'<p class="sr-only" id="pile-instruction" aria-live="polite">'+esc(view.instruction+(isLab&&view.human&&trial.canHold(game)?' Or tap Hold to leave your hand unchanged.':''))+'</p></section>';
 }
 function matchBar(){
  const st=matchStatus(savedMatch);
@@ -125,11 +128,11 @@ function openScorecard(){updateScorecard();document.querySelector('#scorecard-di
 function resultPanel(){
   const title=game.winner===null?'Hole halved':game.winner===0?'You win the hole':'Computer wins the hole';
   const reason=game.reason==='turn-limit'?'Turn limit reached · All cards counted':'Final turn complete · All cards counted';
-  const labStats=isLab?'<p class="lab-result">Seed '+settings.seed+' · '+esc(lab.PROFILES[settings.profile])+' · '+esc(RULESETS[settings.ruleset].name)+'<br>Turns: you '+game.players[0].turns+', computer '+game.players[1].turns+' · First finish: '+(game.finisher===null?'Neither':game.finisher===0?'You':'Computer')+'<br>Recipes: you '+game.results[0].recipes.length+', computer '+game.results[1].recipes.length+'</p>':'';
+  const labStats=isLab?'<p class="lab-result">Seed '+settings.seed+' · '+esc(lab.PROFILES[settings.profile])+' · '+esc(RULESETS[settings.ruleset].name)+'<br>Par '+settings.par+' · Hold '+(settings.holdOnce?'once':'off')+' · Used: '+trial.holdsUsed(game,0)+' / '+trial.holdsUsed(game,1)+'<br>Turns: you '+game.players[0].turns+', computer '+game.players[1].turns+' · First finish: '+(game.finisher===null?'Neither':game.finisher===0?'You':'Computer')+'<br>Recipes: you '+game.results[0].recipes.length+', computer '+game.results[1].recipes.length+'</p>':'';
   const st=mode==='match'?matchStatus(savedMatch):null;
   const matchResult=st?'<div class="hole-match-result"><strong>'+esc(st.complete?st.result:st.standing)+'</strong><small>'+(st.complete?'Match complete':st.remaining+(st.remaining===1?' hole remaining':' holes remaining'))+'</small></div>':'';
   const paired=isLab?'<button class="primary" id="compare-deal">Try same deal · '+(settings.ruleset==='classic'?'Arnie':'Classic')+'</button>':'';
-  const action=st?.complete?'<button class="primary" id="finish-scorecard">View match scorecard</button>': '<button class="'+(isLab?'secondary':'primary')+'" id="next-hole">'+(isLab?'Replay same catalogue':st?'Next hole · '+(hole+1)+' of '+savedMatch.length:'Play again')+'</button>';
+  const action=st?.complete?'<button class="primary" id="finish-scorecard">View match scorecard</button>': '<button class="'+(isLab?'secondary':'primary')+'" id="next-hole">'+(isLab?'Replay same deal':st?'Next hole · '+(hole+1)+' of '+savedMatch.length:'Play again')+'</button>';
   return '<section class="result result-center" aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">'+title+'</h2><p class="reason">'+reason+'</p><div class="compact-totals"><span>You <strong>'+signed(game.results[0].total)+'</strong></span><span>Computer <strong>'+signed(game.results[1].total)+'</strong></span></div>'+matchResult+labStats+paired+action+'</section>';
 }
 function renderComparison(){
@@ -144,15 +147,16 @@ function renderComparison(){
   return '<div class="comparison-result"><h3>'+name+'</h3>'+(row?'<strong>'+signed(row.scores[0])+' <small> / '+signed(row.scores[1])+'</small></strong><span>'+outcome(row)+' · '+row.turns.join('/')+' turns</span><small>'+esc(row.recipes[0].join(', ')||'No combinations')+'</small><small>Hints '+(row.hintsUsed?'used':'not used')+'</small>':'<p>Not played yet</p>')+'</div>';
  }).join('');
  const feedback=completed?'<fieldset class="trial-vote"><legend>Which was more enjoyable?</legend><div class="trial-vote-options">'+[['classic','Classic'],['arnie','Arnie'],['tie','No preference']].map(([v,label])=>'<button type="button" class="secondary" data-preference="'+v+'" aria-pressed="'+(pair.preference===v)+'">'+label+'</button>').join('')+'</div></fieldset><label class="trial-notes-label">Notes (optional)<textarea id="trial-notes" rows="2" maxlength="1000" placeholder="What influenced your decisions?">'+esc(pair.notes||'')+'</textarea></label>':'';
+ const trials=review.trialRows(comparisons,settings).map(({par,holdOnce,row})=>'<tr><th scope="row">Par '+par+'</th><td>'+(holdOnce?'Once':'Off')+'</td><td>'+signed(row.scores[0])+' / '+signed(row.scores[1])+'</td><td>'+row.turns.join(' / ')+'</td><td>'+row.holds.join(' / ')+'</td></tr>').join('');
  panel.hidden=false;
- panel.innerHTML='<h2>Same-deal comparison</h2><p class="lab-note">Seed '+settings.seed+' · '+esc(lab.PROFILES[settings.profile])+' · '+(settings.starter===0?'You start':'Computer starts')+'</p><div class="comparison-grid">'+cols+'</div><p class="lab-note">Your Dots / computer Dots · same starting cards, different play.</p>'+feedback+'<button type="button" class="secondary" id="copy-review">Copy playtest feedback</button><p id="copy-status" role="status" class="lab-note"></p><textarea id="review-fallback" rows="5" aria-label="Playtest feedback to copy" readonly hidden></textarea><small class="lab-note">Results stay in this tab until reload or close. Nothing is posted.</small>';
+ panel.innerHTML='<h2>Same-deal scoring comparison</h2><p class="lab-note">Par '+settings.par+' · Hold '+(settings.holdOnce?'once':'off')+' · Seed '+settings.seed+' · '+esc(lab.PROFILES[settings.profile])+' · '+(settings.starter===0?'You start':'Computer starts')+'</p><div class="comparison-grid">'+cols+'</div><p class="lab-note">Your Dots / computer Dots · same starting cards, different play.</p>'+feedback+'<button type="button" class="secondary" id="copy-review">Copy playtest feedback</button><p id="copy-status" role="status" class="lab-note"></p><textarea id="review-fallback" rows="5" aria-label="Playtest feedback to copy" readonly hidden></textarea><small class="lab-note">Results stay in this tab until reload or close. Nothing is posted.</small><h2>Hole trials · '+esc(RULESETS[settings.ruleset].name)+'</h2><p class="lab-note">Same seed, opponent and starter. You / computer.</p><table class="match-scorecard trial-table"><thead><tr><th scope="col">Hole</th><th scope="col">Hold</th><th scope="col">Dots</th><th scope="col">Turns</th><th scope="col">Holds used</th></tr></thead><tbody>'+trials+'</tbody></table>';
 }
 function render({focus=false,effect=''}={}){
   if(!game)return;
   const ended=game.phase==='ended',active=ended?'Complete':game.active===0?(game.finisher!==null?'Your final turn':'Your turn'):(game.finisher!==null?'Computer’s final turn':'Computer’s turn'),final=!ended&&game.finisher!==null;
   const view=pileInteraction(game,wantsSwap);
   const actions=ended?'':game.history.slice(-2).map(m=>'<p>'+esc(moveText(m))+'</p>').join('');
-  root.innerHTML='<div class="table'+(ended?' ended':'')+(mode==='match'?' match-table':'')+'">'+(mode==='match'?matchBar():'')+'<div class="table-top"><span>'+(mode==='match'?'':('Hole '+hole+' · '))+(ended?'All cards counted':'Turn '+Math.min(game.players[game.active].turns+1,game.maxTurns)+'/'+game.maxTurns)+'</span><span class="turn-indicator"><span class="turn-dot" aria-hidden="true"></span>'+active+'</span></div>'+(final?'<div class="final-banner" role="status">Final turn · '+(game.active===0?'Your last move':'Computer’s last move')+'</div>':'')+seat(1,effect,view)+middle(effect,view)+seat(0,effect,view)+(actions?'<div class="move-history" aria-label="Recent moves">'+actions+'</div>':'')+'</div>';
+  root.innerHTML='<div class="table'+(ended?' ended':'')+(mode==='match'?' match-table':'')+'">'+(mode==='match'?matchBar():'')+'<div class="table-top"><span>'+(mode==='match'?'':isLab?'Par '+settings.par+' · ':('Hole '+hole+' · '))+(ended?'All cards counted':'Turn '+Math.min(game.players[game.active].turns+1,game.maxTurns)+'/'+game.maxTurns)+'</span><span class="turn-indicator"><span class="turn-dot" aria-hidden="true"></span>'+active+'</span></div>'+(final?'<div class="final-banner" role="status">Final turn · '+(game.active===0?'Your last move':'Computer’s last move')+'</div>':'')+seat(1,effect,view)+middle(effect,view)+seat(0,effect,view)+(actions?'<div class="move-history" aria-label="Recent moves">'+actions+'</div>':'')+'</div>';
   renderComparison();
   root.classList.toggle('reveal-mode',view.pending&&!view.selected);
   document.querySelector('#restart').hidden=ended||mode==='match';
@@ -166,7 +170,7 @@ function render({focus=false,effect=''}={}){
 function schedule(){
   clearTimeout(timer);timer=null;
   if(game&&game.phase!=='ended'&&game.active===1) timer=setTimeout(()=>{
-    timer=null;if(isLab)lab.playLabTurn(game,settings.profile);else playComputerTurn(game);persist();wantsSwap=false;render({focus:true,effect:'move'});schedule();
+    timer=null;if(isLab)trial.playTrialTurn(game,settings.profile);else playComputerTurn(game);persist();wantsSwap=false;render({focus:true,effect:'move'});schedule();
   },650);
 }
 function start(next=false){
@@ -191,6 +195,7 @@ root.addEventListener('click',e=>{
   if(b.id==='next-hole'){start(true);window.scrollTo({top:0,behavior:'instant'});return;}
   if(game.active!==0||game.phase==='ended')return;
   const view=pileInteraction(game,wantsSwap);
+  if(isLab&&b.id==='hold'&&trial.canHold(game)){trial.trialAct(game,{type:'hold'});wantsSwap=false;render({focus:true,effect:'move'});schedule();return;}
   if(b.dataset.draw==='stock'&&view.draw){act(game,view.draw);wantsSwap=false;persist();render({focus:true,effect:'draw'});return;}
   if(b.hasAttribute('data-active-pile')){
     if(view.take){act(game,view.take);wantsSwap=false;persist();render({focus:true,effect:'draw'});return;}
@@ -226,8 +231,9 @@ document.querySelector('#restart').addEventListener('click',()=>{if(game&&confir
 document.querySelector('#hints').addEventListener('click',e=>{hints=!hints;if(isLab&&hints&&game.phase!=='ended')hintsUsed=true;e.currentTarget.setAttribute('aria-pressed',String(hints));e.currentTarget.textContent='Recipe hints: '+(hints?'on':'off');render();});
 function syncLabForm(){
  const form=document.querySelector('#lab-settings');
- for(const name of ['seed','profile','starter','ruleset'])form.elements[name].value=settings[name];
- document.querySelector('#lab-note').textContent='Active deal: seed '+settings.seed+' · '+lab.PROFILES[settings.profile]+' · '+(settings.starter===0?'You start':'Computer starts')+' · '+RULESETS[settings.ruleset].name;
+ for(const name of ['seed','profile','starter','ruleset','par'])form.elements[name].value=settings[name];
+ form.elements.holdOnce.value=settings.holdOnce?'once':'off';
+ document.querySelector('#lab-note').textContent='Active deal: seed '+settings.seed+' · '+lab.PROFILES[settings.profile]+' · '+(settings.starter===0?'You start':'Computer starts')+' · '+RULESETS[settings.ruleset].name+' · Par '+settings.par+' · Hold '+(settings.holdOnce?'once':'off');
 }
 if(isLab){
  const form=document.querySelector('#lab-settings'),panel=document.querySelector('#lab-comparison');
@@ -238,10 +244,10 @@ if(isLab){
   form.elements.seed.focus({preventScroll:true});
  });
  form.addEventListener('submit',e=>{
-  e.preventDefault();const d=new FormData(form),seed=Number(d.get('seed')),profile=String(d.get('profile')),first=Number(d.get('starter')),ruleset=String(d.get('ruleset'));
-  if(!Number.isSafeInteger(seed)||seed<0||seed>4294967295||!Object.hasOwn(lab.PROFILES,profile)||![0,1].includes(first)||!Object.hasOwn(RULESETS,ruleset))return;
+  e.preventDefault();const d=new FormData(form),seed=Number(d.get('seed')),profile=String(d.get('profile')),first=Number(d.get('starter')),ruleset=String(d.get('ruleset')),par=Number(d.get('par')),holdSetting=String(d.get('holdOnce'));
+  if(!Number.isSafeInteger(seed)||seed<0||seed>4294967295||!Object.hasOwn(lab.PROFILES,profile)||![0,1].includes(first)||!Object.hasOwn(RULESETS,ruleset)||!Object.hasOwn(trial.PAR_REVEALS,par)||!['once','off'].includes(holdSetting))return;
   if(game.phase!=='ended'&&(game.history.length||game.pending)&&!confirm('Replace this test hole?'))return;
-  settings={seed,profile,starter:first,ruleset};hole=1;syncLabForm();start();
+  settings={seed,profile,starter:first,ruleset,par,holdOnce:holdSetting==='once'};hole=1;syncLabForm();start();
  });
  panel.addEventListener('input',e=>{
   if(e.target.id==='trial-notes'){const pair=comparisons.get(review.comparisonKey(settings));if(pair)pair.notes=e.target.value;}
@@ -253,7 +259,7 @@ if(isLab){
    panel.querySelectorAll('[data-preference]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.preference===pair.preference)));
   }
   if(b.id==='copy-review'){
-   const text=review.feedbackText(settings,pair,lab.PROFILES[settings.profile]),status=panel.querySelector('#copy-status');
+   const text=review.feedbackText(settings,pair,lab.PROFILES[settings.profile])+'\n\nHole trials · '+RULESETS[settings.ruleset].name+'\n'+review.trialRows(comparisons,settings).map(({par,holdOnce,row})=>'Par '+par+' · Hold '+(holdOnce?'once':'off')+' · Dots '+row.scores.map(signed).join(' / ')+' · Turns '+row.turns.join(' / ')+' · Holds '+row.holds.join(' / ')).join('\n'),status=panel.querySelector('#copy-status');
    try{await navigator.clipboard.writeText(text);status.textContent='Copied. Paste your feedback into the TIPDots chat.';}
    catch{const fallback=panel.querySelector('#review-fallback');fallback.hidden=false;fallback.value=text;fallback.focus();fallback.select();status.textContent='Select and copy this feedback.';}
   }

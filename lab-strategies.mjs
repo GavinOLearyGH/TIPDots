@@ -33,7 +33,7 @@ function view(g){
     turns:own.turns,maxTurns:g.maxTurns,finalTurn:g.finisher!==null,stock:!!g.stock.length,discard:topDiscard(g)?.type,pending:g.pending?.type,source:g.source,phase:g.phase};
 }
 // Hypothetical choices use only visible slots, the face-up discard and a fixed deck-type prior.
-function planner(v,style){
+function planner(v,style,allowHold=false){
   const visible=v.visible,hidden=visible.filter(x=>!x).length, progress=style==='rush'?2.0:style==='cautious'?.25:.45;
   const opponentScore=cachedScore(v.opponent,v.ruleset).total;
   function value(next,advances){
@@ -56,6 +56,7 @@ function planner(v,style){
       options.push({action:{type:'swap',index:i},value:value(n,type===null)});
     }
     if(source==='stock'&&hidden)options.push({action:{type:'reject',index:hiddenIndex},value:rejectExpected});
+    if(source==='stock'&&allowHold)options.push({action:{type:'hold'},value:value(visible,false)});
     return options.sort((a,b)=>b.value-a.value||a.action.index-b.action.index)[0];
   }
   if(v.phase==='resolve')return bestResolve(v.pending,v.source).action;
@@ -65,6 +66,9 @@ function planner(v,style){
   return {type:'draw',source:'stock'};
 }
 export const choose=(g,style,rng=Math.random)=>style==='basic'?computerMove(g):style==='random'?legalActions(g)[Math.floor(rng()*legalActions(g).length)]:planner(view(g),style);
+
+// Used only by the isolated V0.1G lab trial. Existing choose() is unchanged.
+export const chooseHoldCandidate=(g,style,allowHold)=>planner(view(g),style,allowHold);
 
 export const PROFILES=Object.freeze({
  basic:'Standard opponent',rush:'Quick finisher',cautious:'Conservative',builder:'Combination builder',patient:'Patient strategist'

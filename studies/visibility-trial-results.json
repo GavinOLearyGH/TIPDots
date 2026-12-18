@@ -1,0 +1,391 @@
+{
+  "N": 1000,
+  "BASE": 29010000,
+  "holes": 18000,
+  "results": {
+    "basic-vs-basic": {
+      "3-false": {
+        "n": 1000,
+        "turns": 7321,
+        "win": 436,
+        "halve": 154,
+        "loss": 410,
+        "cap": 0,
+        "finalHidden": 506,
+        "holdHoles": 0,
+        "bothHold": 0,
+        "holds": [
+          0,
+          0
+        ],
+        "dots": [
+          3245,
+          3228
+        ],
+        "changedFromPar4": 497,
+        "changedFromHoldOff": 0
+      },
+      "3-true": {
+        "n": 1000,
+        "turns": 7402,
+        "win": 433,
+        "halve": 157,
+        "loss": 410,
+        "cap": 0,
+        "finalHidden": 500,
+        "holdHoles": 60,
+        "bothHold": 0,
+        "holds": [
+          21,
+          39
+        ],
+        "dots": [
+          3277,
+          3272
+        ],
+        "changedFromPar4": 494,
+        "changedFromHoldOff": 18
+      },
+      "4-false": {
+        "n": 1000,
+        "turns": 9161,
+        "win": 420,
+        "halve": 159,
+        "loss": 421,
+        "cap": 0,
+        "finalHidden": 443,
+        "holdHoles": 0,
+        "bothHold": 0,
+        "holds": [
+          0,
+          0
+        ],
+        "dots": [
+          3556,
+          3498
+        ],
+        "changedFromPar4": 0,
+        "changedFromHoldOff": 0
+      },
+      "4-true": {
+        "n": 1000,
+        "turns": 9224,
+        "win": 425,
+        "halve": 157,
+        "loss": 418,
+        "cap": 0,
+        "finalHidden": 444,
+        "holdHoles": 54,
+        "bothHold": 0,
+        "holds": [
+          21,
+          33
+        ],
+        "dots": [
+          3582,
+          3532
+        ],
+        "changedFromPar4": 0,
+        "changedFromHoldOff": 18
+      },
+      "5-false": {
+        "n": 1000,
+        "turns": 10839,
+        "win": 404,
+        "halve": 180,
+        "loss": 416,
+        "cap": 1,
+        "finalHidden": 388,
+        "holdHoles": 0,
+        "bothHold": 0,
+        "holds": [
+          0,
+          0
+        ],
+        "dots": [
+          3620,
+          3665
+        ],
+        "changedFromPar4": 519,
+        "changedFromHoldOff": 0
+      },
+      "5-true": {
+        "n": 1000,
+        "turns": 10929,
+        "win": 401,
+        "halve": 180,
+        "loss": 419,
+        "cap": 1,
+        "finalHidden": 374,
+        "holdHoles": 67,
+        "bothHold": 0,
+        "holds": [
+          33,
+          34
+        ],
+        "dots": [
+          3661,
+          3710
+        ],
+        "changedFromPar4": 515,
+        "changedFromHoldOff": 10
+      }
+    },
+    "patient-vs-basic": {
+      "3-false": {
+        "n": 1000,
+        "turns": 7563,
+        "win": 523,
+        "halve": 150,
+        "loss": 327,
+        "cap": 0,
+        "finalHidden": 390,
+        "holdHoles": 0,
+        "bothHold": 0,
+        "holds": [
+          0,
+          0
+        ],
+        "dots": [
+          3849,
+          3317
+        ],
+        "changedFromPar4": 474,
+        "changedFromHoldOff": 0
+      },
+      "3-true": {
+        "n": 1000,
+        "turns": 7701,
+        "win": 521,
+        "halve": 157,
+        "loss": 322,
+        "cap": 0,
+        "finalHidden": 381,
+        "holdHoles": 105,
+        "bothHold": 12,
+        "holds": [
+          69,
+          48
+        ],
+        "dots": [
+          3911,
+          3368
+        ],
+        "changedFromPar4": 479,
+        "changedFromHoldOff": 41
+      },
+      "4-false": {
+        "n": 1000,
+        "turns": 9462,
+        "win": 502,
+        "halve": 175,
+        "loss": 323,
+        "cap": 0,
+        "finalHidden": 346,
+        "holdHoles": 0,
+        "bothHold": 0,
+        "holds": [
+          0,
+          0
+        ],
+        "dots": [
+          4091,
+          3542
+        ],
+        "changedFromPar4": 0,
+        "changedFromHoldOff": 0
+      },
+      "4-true": {
+        "n": 1000,
+        "turns": 9611,
+        "win": 514,
+        "halve": 174,
+        "loss": 312,
+        "cap": 0,
+        "finalHidden": 333,
+        "holdHoles": 128,
+        "bothHold": 10,
+        "holds": [
+          88,
+          50
+        ],
+        "dots": [
+          4140,
+          3595
+        ],
+        "changedFromPar4": 0,
+        "changedFromHoldOff": 46
+      },
+      "5-false": {
+        "n": 1000,
+        "turns": 11116,
+        "win": 480,
+        "halve": 175,
+        "loss": 345,
+        "cap": 1,
+        "finalHidden": 335,
+        "holdHoles": 0,
+        "bothHold": 0,
+        "holds": [
+          0,
+          0
+        ],
+        "dots": [
+          4091,
+          3742
+        ],
+        "changedFromPar4": 538,
+        "changedFromHoldOff": 0
+      },
+      "5-true": {
+        "n": 1000,
+        "turns": 11243,
+        "win": 485,
+        "halve": 178,
+        "loss": 337,
+        "cap": 2,
+        "finalHidden": 318,
+        "holdHoles": 125,
+        "bothHold": 6,
+        "holds": [
+          91,
+          40
+        ],
+        "dots": [
+          4158,
+          3797
+        ],
+        "changedFromPar4": 535,
+        "changedFromHoldOff": 53
+      }
+    },
+    "patient-vs-patient": {
+      "3-false": {
+        "n": 1000,
+        "turns": 8651,
+        "win": 425,
+        "halve": 144,
+        "loss": 431,
+        "cap": 0,
+        "finalHidden": 304,
+        "holdHoles": 0,
+        "bothHold": 0,
+        "holds": [
+          0,
+          0
+        ],
+        "dots": [
+          4128,
+          4082
+        ],
+        "changedFromPar4": 484,
+        "changedFromHoldOff": 0
+      },
+      "3-true": {
+        "n": 1000,
+        "turns": 9080,
+        "win": 422,
+        "halve": 133,
+        "loss": 445,
+        "cap": 2,
+        "finalHidden": 282,
+        "holdHoles": 310,
+        "bothHold": 73,
+        "holds": [
+          172,
+          211
+        ],
+        "dots": [
+          4311,
+          4334
+        ],
+        "changedFromPar4": 492,
+        "changedFromHoldOff": 162
+      },
+      "4-false": {
+        "n": 1000,
+        "turns": 10569,
+        "win": 433,
+        "halve": 143,
+        "loss": 424,
+        "cap": 2,
+        "finalHidden": 264,
+        "holdHoles": 0,
+        "bothHold": 0,
+        "holds": [
+          0,
+          0
+        ],
+        "dots": [
+          4360,
+          4348
+        ],
+        "changedFromPar4": 0,
+        "changedFromHoldOff": 0
+      },
+      "4-true": {
+        "n": 1000,
+        "turns": 11020,
+        "win": 429,
+        "halve": 141,
+        "loss": 430,
+        "cap": 2,
+        "finalHidden": 229,
+        "holdHoles": 303,
+        "bothHold": 78,
+        "holds": [
+          190,
+          191
+        ],
+        "dots": [
+          4545,
+          4561
+        ],
+        "changedFromPar4": 0,
+        "changedFromHoldOff": 163
+      },
+      "5-false": {
+        "n": 1000,
+        "turns": 12159,
+        "win": 426,
+        "halve": 128,
+        "loss": 446,
+        "cap": 2,
+        "finalHidden": 253,
+        "holdHoles": 0,
+        "bothHold": 0,
+        "holds": [
+          0,
+          0
+        ],
+        "dots": [
+          4429,
+          4478
+        ],
+        "changedFromPar4": 531,
+        "changedFromHoldOff": 0
+      },
+      "5-true": {
+        "n": 1000,
+        "turns": 12550,
+        "win": 419,
+        "halve": 139,
+        "loss": 442,
+        "cap": 3,
+        "finalHidden": 212,
+        "holdHoles": 298,
+        "bothHold": 58,
+        "holds": [
+          174,
+          182
+        ],
+        "dots": [
+          4585,
+          4640
+        ],
+        "changedFromPar4": 536,
+        "changedFromHoldOff": 162
+      }
+    }
+  }
+}

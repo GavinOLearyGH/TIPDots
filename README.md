@@ -14,6 +14,15 @@ Open `index.html` through a static HTTP server. No build, server, sign-in, datab
 - The scoring engine finds the best non-overlapping recipes. A matched trouble card's penalty is replaced with the recipe's listed net value. Unused trouble is negative; other unused cards are zero. Dots are not golf strokes.
 - The score shown during play is for **visible cards only**, not the final score.
 
+## V0.1G — Playtest Lab only: Hold Once and par visibility
+
+- [Open the V0.1G Playtest Lab](https://gavinolearygh.github.io/TIPDots/lab.html). The standard Play 1/3/6/9 table remains V0.1F.1 with no changes to its engine, deck, scoring, matches or interface.
+- Choose Par 3 (three initially revealed cards per player), Par 4 (two), or Par 5 (one). Each retains the six-card hand, eight-turn limit and first-to-reveal-six ending rule. With the same seed, all physical starting cards and deck order remain identical; face-up positions form nested masks. Par is never used to calculate Dots.
+- Choose Hold Off or Hold Once. Once per player per hole, after drawing from the Draw Pile, tap Hold to discard without changing or revealing a hand card. It consumes a turn, hands the face-up card to the Active Pile, and is unavailable after use, on the final reply, or on the last nominal turn. A direct Active Pile draw still must be swapped. The original engine is unmodified; the lab-only wrapper supplies the non-terminal Hold action and initial visibility.
+- Lab defaults to current eight-Dot scoring, Par 4 and Hold Once. To reproduce the original experience choose Hold Off and Par 4; Classic seven-Dot scoring remains available. Hold-aware opponents add only a legal Hold option, and the original strategies remain unchanged with Hold off. Quick Finisher never holds. Standard considers Hold only when it would otherwise reject a stock draw, reveal its final card, and is visibly behind.
+- Settings apply only on Deal. Completed same-seed results are separated by opponent, starter, scoring catalogue, par and Hold setting. The Lab retains the scoring-comparison workflow and adds a completed-hole trial table and copied feedback; nothing is saved or posted. No new strategic hints.
+- [Visibility and Hold trial data](studies/VISIBILITY-TRIAL-REVIEW.md) document 18,000 additional simulated holes. No course routing, new scoring recipes, par-based turn caps or main-game rollout yet.
+
 ## V0.1F.1 — Four game lengths
 
 - **Play 1:** the original Quick Hole, with an immediate result and Play again. A replay is a new single hole and alternates the starter. It does not replace the saved match.

@@ -231,3 +231,9 @@ body[data-mode="lab"] .lab-comparison textarea{width:100%;border:1px solid #7987
 /* V0.1F.1: four game lengths use the same roomy, compact menu rows. */
 .mode-picker{gap:10px}
 .mode-option{min-height:72px;padding:12px 16px}
+
+/* V0.1G — lab-only Hold control; fixed row avoids a jump after drawing. */
+body[data-mode="lab"] .hold-row{display:flex;justify-content:center;align-items:center;min-height:48px;margin-top:6px}
+body[data-mode="lab"] .hold-button{min-width:112px;min-height:48px;border:1px solid #a2c5b1;border-radius:8px;background:#153f2e;color:#fff;font-weight:750;padding:8px 18px}
+body[data-mode="lab"] .hold-status{color:#d1e4d7;font-size:12px;text-align:center}
+body[data-mode="lab"] .trial-table{font-size:12px}
