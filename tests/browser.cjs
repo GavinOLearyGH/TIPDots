@@ -131,7 +131,7 @@ const assert=require('node:assert/strict');
   assert.match(await page.locator('.hole-label').innerText(),/Original rules/);
   await page.locator('#guide').click();assert.equal(await page.locator('.recipe').count(),7);await page.keyboard.press('Escape');
   await page.locator('#menu').click();await page.evaluate(()=>localStorage.removeItem('tipdots.match.v1'));await page.reload();
-  assert.equal(await page.locator('.tip-app-header').isVisible(),true);await page.getByRole('button',{name:'Explore TIP products'}).click();assert.match(await page.locator('[aria-current=page]').textContent(),/TIPDots.*Current · Playable Preview/);await page.keyboard.press('Escape');await page.locator('[data-length=9]').click();
+  assert.equal(await page.locator('.tip-app-header').isVisible(),true);await page.getByRole('button',{name:'Explore TIP products'}).click();assert.match(await page.locator('[aria-current=page]').textContent(),/TIPDots.*Current · Playable Preview/);await page.keyboard.press('Escape');await page.locator('[data-length="9"]').click();
   assert.match(await page.locator('.hole-label').innerText(),/Hole 1 of 9 · Par 4/);
   await page.locator('#scorecard').click();assert.match(await page.locator('#scorecard-title').innerText(),/Par 36/);assert.deepEqual(await page.locator('.match-scorecard tbody tr td:first-of-type').allTextContents(),['4','4','3','5','4','4','3','5','4','36']);await page.keyboard.press('Escape');
   await page.locator('#guide').click();assert.equal(await page.locator('.recipe').count(),8);await page.keyboard.press('Escape');
@@ -140,7 +140,7 @@ const assert=require('node:assert/strict');
   const pending=await page.locator('[data-active-pile] .playing-card').innerText(),hand=await page.locator('.player-grid').innerText();
   await page.reload();await page.locator('#resume-match').click();
   assert.equal(await page.locator('[data-active-pile] .playing-card').innerText(),pending);assert.equal(await page.locator('.player-grid').innerText(),hand);
-  for(let turn=0;turn<144&&!await page.locator('#finish-scorecard').count();turn++){
+  for(let turn=0;turn<20*9&&!await page.locator('#finish-scorecard').count();turn++){
     if(await page.locator('#next-hole').count()){await page.locator('#next-hole').click();assert.equal(await page.evaluate(()=>scrollY),0);continue;}
     const ready=page.locator('[data-draw=stock]:not(:disabled),.player-grid button:not(:disabled),#next-hole,#finish-scorecard').first();
     await ready.waitFor({state:'visible'});
