@@ -1,6 +1,6 @@
 # TIPDots — The Card Table
 
-**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1H (original V0.1A/B hole engine, Play 1, Play 3, Play 6, par-36 Play 9 and playtest lab).
+**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1H.1 (original V0.1A/B hole engine, Play 1, Play 3, Play 6, par-36 Play 9 and playtest lab).
 
 [GitHub Pages preview](https://gavinolearygh.github.io/TIPDots/)
 
@@ -13,6 +13,13 @@ Open `index.html` through a static HTTP server. No build, server, sign-in, datab
 - First hand with six revealed cards locks. Other player gets exactly one final turn unless at the eight-turn limit. If both reach eight, reveal and score. Higher net Dots wins; ties halve the hole.
 - The scoring engine finds the best non-overlapping recipes. A matched trouble card's penalty is replaced with the recipe's listed net value. Unused trouble is negative; other unused cards are zero. Dots are not golf strokes.
 - The score shown during play is for **visible cards only**, not the final score.
+
+## V0.1H.1 — Single-screen symmetrical table
+
+- Both hands use the same compact 2 × 3 card geometry. The Irish Par header, matching status, guide, score breakdown and recent moves remain. The guide and opt-in recipe hints are accessible from the utility row; hints now open a dialog during normal play to avoid growing the table. The lab retains its inline comparison workflow.
+- Hold occupies a reserved middle position between the piles, only when it is legal; selecting the Active Pile still cancels Hold. No change to the engine, deck, scoring, pile interactions, saves, or game endings.
+- The layout fits against the dynamic viewport and reduces card height no lower than 48 px. It allows natural scrolling in extremely short or magnified windows rather than clipping information.
+- [Viewport QA](https://gavinolearygh.github.io/TIPDots/tests/viewport.html) provides a manual mobile-sized preview and live measurements. Play 1 is unsaved; the embedded table uses the same device match save.
 
 ## V0.1H — Par 36 and final-card Hold
 

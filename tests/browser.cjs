@@ -5,19 +5,26 @@ const assert=require('node:assert/strict');
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   const url=process.env.TIPDOTS_URL||'http://127.0.0.1:8765/';
-  const sizes=[[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]];
+  const sizes=[[320,568],[360,640],[375,667],[390,700],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]];
   for(const [width,height] of sizes){
     await page.setViewportSize({width,height});await page.goto(url);await page.locator('[data-mode=quick]').click();await page.waitForSelector('.player-grid');
     const metrics=await page.evaluate(()=>({width:innerWidth,actual:document.documentElement.scrollWidth,header:document.querySelector('.masthead').getBoundingClientRect().height,footer:document.querySelector('footer').getBoundingClientRect().height,viewport:innerHeight,documentHeight:document.documentElement.scrollHeight,slots:document.querySelectorAll('.player-grid .playing-card').length,draw:document.querySelector('[data-draw=stock]').getBoundingClientRect().height,guide:document.querySelector('#guide').getBoundingClientRect().height}));
-    assert.equal(metrics.actual,width,JSON.stringify(metrics));assert.equal(metrics.header,64);assert.ok(metrics.footer>0);assert.equal(metrics.slots,6);assert.ok(metrics.draw>=48&&metrics.guide>=48);
+    assert.equal(metrics.actual,width,JSON.stringify(metrics));assert.equal(metrics.header,64);assert.equal(metrics.footer,0);assert.equal(metrics.slots,6);assert.ok(metrics.draw>=48&&metrics.guide>=48);
     await page.locator('[data-draw=stock]').click();await page.waitForSelector('[data-active-pile][aria-pressed=false]');
     const bounds=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth,targets:[...document.querySelectorAll('[data-slot]:not(:disabled)')].map(el=>{const x=el.getBoundingClientRect();return Math.min(x.width,x.height)})}));
     assert.equal(bounds.scroll,bounds.width);assert.ok(bounds.targets.every(n=>n>=48));
-    console.log(width+'×'+height+' standard Irish Par header, no horizontal overflow, legal targets ≥48px');
+    const geometry=await page.evaluate(()=>{
+      const hand=sel=>[...document.querySelectorAll(sel+' .playing-card')].map(el=>({w:el.offsetWidth,h:el.offsetHeight,y:el.offsetTop}));
+      const p=hand('.player-grid'),o=hand('.opponent-grid'),rows=sel=>new Set([...document.querySelectorAll(sel+' .playing-card')].map(el=>el.getBoundingClientRect().top.toFixed(1))).size;
+      return {same:p.every((x,i)=>x.w===o[i].w&&x.h===o[i].h),playerRows:rows('.player-grid'),opponentRows:rows('.opponent-grid'),viewport:innerHeight,body:document.documentElement.scrollHeight,scrollY:scrollY};
+    });
+    assert.equal(geometry.same,true);assert.equal(geometry.playerRows,2);assert.equal(geometry.opponentRows,2);
+    if(width>=375&&width<=430&&height>=667)assert.ok(geometry.body<=geometry.viewport+1,JSON.stringify(geometry));
+    console.log(width+'×'+height+' symmetrical 2×3, targets ≥48px, scroll excess '+Math.max(0,geometry.body-geometry.viewport)+'px');
   }
   await page.setViewportSize({width:390,height:844});await page.goto(url);await page.locator('[data-mode=quick]').click();await page.waitForSelector('.player-grid');
   await page.screenshot({path:'/tmp/tipdots-start.png',fullPage:true});
-  await page.locator('#guide').click();assert.equal(await page.locator('#guide-dialog').evaluate(e=>e.open),true);assert.equal(await page.locator('.recipe').count(),8);assert.deepEqual(await page.locator('.recipe h3').allTextContents(),['Birdie','Scramble','Sandy','Barkie','Fishie','Up & Down','Greenie','Arnie']);await page.keyboard.press('Escape');assert.equal(await page.locator('#guide-dialog').evaluate(e=>e.open),false);assert.equal(await page.evaluate(()=>document.activeElement.id),'guide');
+  await page.locator('#hints').click();assert.equal(await page.locator('#hints-dialog').evaluate(e=>e.open),true);await page.keyboard.press('Escape');await page.locator('#guide').click();assert.equal(await page.locator('#guide-dialog').evaluate(e=>e.open),true);assert.equal(await page.locator('.recipe').count(),8);assert.deepEqual(await page.locator('.recipe h3').allTextContents(),['Birdie','Scramble','Sandy','Barkie','Fishie','Up & Down','Greenie','Arnie']);await page.keyboard.press('Escape');assert.equal(await page.locator('#guide-dialog').evaluate(e=>e.open),false);assert.equal(await page.evaluate(()=>document.activeElement.id),'guide');
   assert.equal(await page.locator('.masthead').isVisible(),true);await page.locator('#products').click();assert.equal(await page.locator('[aria-current=page]').textContent(),'TIPDots Current · Playable Preview');await page.keyboard.press('Escape');assert.equal(await page.locator('#pile-instruction').evaluate(e=>e.classList.contains('sr-only')),true);
   const beforePiles=await page.locator('.piles').boundingBox(),beforeHand=await page.locator('.player-grid').boundingBox();
   assert.equal(await page.locator('.player-grid [data-action]').count(),0);

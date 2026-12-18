@@ -33,6 +33,8 @@ function updateMenu(){
 function showMenu(focus=false){
  clearTimeout(timer);timer=null;mode='menu';game=null;wantsSwap=false;
  document.body.classList.remove('playing','table-focus');root.hidden=true;root.innerHTML='';
+ document.querySelector('.heading').append(document.querySelector('#guide'));
+ document.body.style.removeProperty('--fit-card');document.body.style.removeProperty('--fit-pile');
  document.querySelector('#mode-picker').hidden=false;document.querySelector('#game-controls').hidden=true;
  document.querySelector('#page-heading').textContent='Trouble is opportunity.';renderGuide();updateMenu();
  if(focus)document.querySelector('[data-mode="quick"]').focus({preventScroll:true});
@@ -46,6 +48,7 @@ function openGame(nextMode,resume=false,length=9){
  }else{hole=1;starter=0;game=makeHole(starter);}
  document.body.classList.add('playing','table-focus');document.querySelector('#mode-picker').hidden=true;
  root.hidden=false;document.querySelector('#game-controls').hidden=false;
+ document.querySelector('#game-controls').prepend(document.querySelector('#guide'));
  document.querySelector('#page-heading').textContent=mode==='match'?'Play '+savedMatch.length:'Play 1';renderGuide();
  render({focus:true,effect:resume?'':'deal'});schedule();window.scrollTo({top:0,behavior:'instant'});
 }
@@ -69,12 +72,12 @@ function scoreChips(score){
   const penalties=score.penalties.map(c=>'<span class="penalty-chip">'+esc(cardName(c.type))+' '+signed(c.dots)+'</span>');
   return '<div class="score-chips" aria-label="Scoring breakdown">'+[...earned,...penalties].join('')+(earned.length+penalties.length?'':'<span class="no-dots">No Dots yet</span>')+'</div>';
 }
-function hintPanel(shown){
-  if(!hints||game.phase==='ended')return '';
+function hintContent(shown){
   const counts={};for(const c of shown)counts[c.type]=(counts[c.type]||0)+1;
   const options=recipesFor(game.ruleset).flatMap(r=>{const missing=r.cards.filter(t=>!counts[t]);return missing.length===1?[r.name+' · needs '+cardName(missing[0])]:[];});
-  return '<aside class="hint-panel"><strong>One card missing</strong><p>'+esc(options.length?options.join(' · '):'No one-card combinations from revealed cards.')+'</p><small>Revealed cards only; recipes may overlap.</small></aside>';
+  return '<strong>One card missing</strong><p>'+esc(options.length?options.join(' · '):'No one-card combinations from revealed cards.')+'</p><small>Revealed cards only; recipes may overlap.</small>';
 }
+function hintPanel(shown){return isLab&&hints&&game.phase!=='ended'?'<aside class="hint-panel">'+hintContent(shown)+'</aside>':'';}
 function equalRoute(shown,score){
   if(game.phase!=='ended'||game.ruleset!=='arnie')return '';
   const alt=equalArnieRoute(shown,score,game.ruleset);if(!alt)return '';
@@ -109,16 +112,16 @@ function middle(effect,view){
   return '<section class="middle move-area pile-table" aria-label="Play area"><div class="piles">'+
     '<button type="button" class="pile draw-pile" data-draw="stock" aria-describedby="pile-instruction" aria-label="Draw from Draw Pile, '+game.stock.length+' cards remaining" '+(view.draw?'':'disabled')+'>'+stack(face(null,{hidden:true,deck:true}),game.stock.length)+'<span class="pile-label">Draw Pile</span><span class="pile-count">'+game.stock.length+' cards</span></button>'+
     '<button type="button" class="pile active-pile'+(view.selected?' selected':'')+'" data-active-pile data-draw="discard" aria-describedby="pile-instruction" aria-label="'+esc(activeLabel)+'"'+activeAttrs+' '+(activeEnabled?'':'disabled')+'>'+stack(activeCard,view.activeCount)+'<span class="pile-label">Active Pile</span><span class="pile-count'+(view.selected?' active-selected':view.pending?' active-unselected':'')+'">'+(view.selected?'✓ Selected':view.pending?'Tap to select':'&nbsp;')+'</span></button>'+
-    '</div>'+holdControl+'<p class="sr-only" id="pile-instruction" aria-live="polite">'+esc(view.instruction+(view.human&&canHold(game)&&!view.selected?' Or tap Hold to leave your hand unchanged.':''))+'</p></section>';
+    holdControl+'</div><p class="sr-only" id="pile-instruction" aria-live="polite">'+esc(view.instruction+(view.human&&canHold(game)&&!view.selected?' Or tap Hold to leave your hand unchanged.':''))+'</p></section>';
 }
-function matchBar(){
+function matchBar(turnText,active){
  const st=matchStatus(savedMatch);
  const cells=Array.from({length:savedMatch.length},(_,i)=>{
   const r=st.rows[i],cls=r?(r.point>0?'won':r.point<0?'lost':'halved'):i===hole-1&&!st.complete?'current':'';
   const label=r?(r.point>0?'won':r.point<0?'lost':'halved'):i===hole-1&&!st.complete?'current':'not played';
   return '<span class="match-cell '+cls+'" aria-label="Hole '+(i+1)+': '+label+'">'+(r?(r.point>0?'W':r.point<0?'L':'H'):i+1)+'</span>';
  }).join('');
- return '<div class="match-bar"><div class="match-bar-top"><div><span class="hole-label">Hole '+hole+' of '+savedMatch.length+(savedMatch.course===COURSE_ID?' · Par '+game.trial.par:savedMatch.ruleset==='classic'?' · Original rules':'')+'</span><strong class="match-standing">'+esc(st.complete?st.result:st.standing)+'</strong></div><button type="button" class="scorecard-button" id="scorecard">Scorecard</button></div><div class="match-progress" style="--match-length:'+savedMatch.length+'" aria-label="Match progress">'+cells+'</div></div>';
+ return '<div class="match-bar"><div class="match-bar-top"><div><span class="hole-label">Hole '+hole+' of '+savedMatch.length+(savedMatch.course===COURSE_ID?' · Par '+game.trial.par:savedMatch.ruleset==='classic'?' · Original rules':'')+'</span><strong class="match-standing">'+esc(st.complete?st.result:st.standing)+'</strong><span class="match-turn">'+esc(turnText)+' · '+esc(active)+'</span></div><button type="button" class="scorecard-button" id="scorecard">Scorecard</button></div><div class="match-progress" style="--match-length:'+savedMatch.length+'" aria-label="Match progress">'+cells+'</div></div>';
 }
 function updateScorecard(){
  if(mode!=='match')return;
@@ -153,18 +156,45 @@ function renderComparison(){
  panel.hidden=false;
  panel.innerHTML='<h2>Same-deal scoring comparison</h2><p class="lab-note">Par '+settings.par+' · Hold '+(settings.holdOnce?'once':'off')+' · Seed '+settings.seed+' · '+esc(lab.PROFILES[settings.profile])+' · '+(settings.starter===0?'You start':'Computer starts')+'</p><div class="comparison-grid">'+cols+'</div><p class="lab-note">Your Dots / computer Dots · same starting cards, different play.</p>'+feedback+'<button type="button" class="secondary" id="copy-review">Copy playtest feedback</button><p id="copy-status" role="status" class="lab-note"></p><textarea id="review-fallback" rows="5" aria-label="Playtest feedback to copy" readonly hidden></textarea><small class="lab-note">Results stay in this tab until reload or close. Nothing is posted.</small><h2>Hole trials · '+esc(RULESETS[settings.ruleset].name)+'</h2><p class="lab-note">Same seed, opponent and starter. You / computer.</p><table class="match-scorecard trial-table"><thead><tr><th scope="col">Hole</th><th scope="col">Hold</th><th scope="col">Dots</th><th scope="col">Turns</th><th scope="col">Holds used</th></tr></thead><tbody>'+trials+'</tbody></table>';
 }
+// Fit the actual rendered table to the dynamic browser viewport. Keep a natural
+// scroll fallback for unusually short or magnified windows rather than clip.
+function fitTable(){
+ if(isLab||mode==='menu'||!game)return;
+ const body=document.body,vv=window.visualViewport;
+ body.style.removeProperty('--fit-card');body.style.removeProperty('--fit-pile');
+ if(vv&&vv.scale>1.02)return;
+ const height=Math.min(window.innerHeight,vv?.height??window.innerHeight);
+ const card=root.querySelector('.player-grid .playing-card'),pile=root.querySelector('.pile-stack');
+ if(!card)return;
+ const overflow=()=>Math.max(0,document.querySelector('main').getBoundingClientRect().bottom+window.scrollY-height);
+ let cardHeight=card.offsetHeight,pileHeight=pile?.offsetHeight??0;
+ if(overflow()>1&&cardHeight>48){
+  cardHeight=Math.max(48,Math.floor(cardHeight-Math.ceil(overflow()/4)));
+  body.style.setProperty('--fit-card',cardHeight+'px');
+ }
+ if(overflow()>1&&pileHeight>56){
+  body.style.setProperty('--fit-pile',Math.max(56,Math.floor(pileHeight-Math.ceil(overflow())))+'px');
+ }
+}
+if(!isLab){
+ let resizeFrame=0;const refreshFit=()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(fitTable);};
+ window.addEventListener('resize',refreshFit);window.visualViewport?.addEventListener('resize',refreshFit);
+}
 function render({focus=false,effect=''}={}){
   if(!game)return;
   const ended=game.phase==='ended',active=ended?'Complete':game.active===0?(game.finisher!==null?'Your final turn':'Your turn'):(game.finisher!==null?'Computer’s final turn':'Computer’s turn'),final=!ended&&game.finisher!==null;
   const view=pileInteraction(game,wantsSwap);
   const actions=ended?'':game.history.slice(-2).map(m=>'<p>'+esc(moveText(m))+'</p>').join('');
-  root.innerHTML='<div class="table'+(ended?' ended':'')+(mode==='match'?' match-table':'')+'">'+(mode==='match'?matchBar():'')+'<div class="table-top"><span>'+(mode==='match'?'':isLab?'Par '+settings.par+' · ':('Hole '+hole+' · '))+(ended?'All cards counted':'Turn '+Math.min(game.players[game.active].turns+1,game.maxTurns)+'/'+game.maxTurns)+'</span><span class="turn-indicator"><span class="turn-dot" aria-hidden="true"></span>'+active+'</span></div>'+(final?'<div class="final-banner" role="status">Final turn · '+(game.active===0?'Your last move':'Computer’s last move')+'</div>':'')+seat(1,effect,view)+middle(effect,view)+seat(0,effect,view)+(actions?'<div class="move-history" aria-label="Recent moves">'+actions+'</div>':'')+'</div>';
+  const turnText=ended?'All cards counted':'Turn '+Math.min(game.players[game.active].turns+1,game.maxTurns)+'/'+game.maxTurns;
+  root.innerHTML='<div class="table'+(ended?' ended':'')+(mode==='match'?' match-table':'')+'">'+(mode==='match'?matchBar(turnText,active):'')+'<div class="table-top"><span>'+(mode==='match'?'':isLab?'Par '+settings.par+' · ':('Hole '+hole+' · '))+(ended?'All cards counted':'Turn '+Math.min(game.players[game.active].turns+1,game.maxTurns)+'/'+game.maxTurns)+'</span><span class="turn-indicator"><span class="turn-dot" aria-hidden="true"></span>'+active+'</span></div>'+(final?'<div class="final-banner" role="status">Final turn · '+(game.active===0?'Your last move':'Computer’s last move')+'</div>':'')+seat(1,effect,view)+middle(effect,view)+seat(0,effect,view)+(!ended?'<div class="move-history" aria-label="Recent moves">'+actions+'</div>':'')+'</div>';
   renderComparison();
   root.classList.toggle('reveal-mode',view.pending&&!view.selected);
   document.querySelector('#restart').hidden=ended||mode==='match';
   if(mode==='match'&&document.querySelector('#scorecard-dialog').open)updateScorecard();
+  if(!isLab&&document.querySelector('#hints-dialog').open)updateHints();
+  if(!isLab)fitTable();
   if(focus&&!document.querySelector('dialog[open]')){
-    if(ended){const title=document.querySelector('#result-title');title?.focus({preventScroll:true});title?.scrollIntoView({block:'nearest',behavior:'instant'});}
+    if(ended){const title=document.querySelector('#result-title');title?.focus({preventScroll:true});if(isLab)title?.scrollIntoView({block:'nearest',behavior:'instant'});}
     else if(view.pending){const target=view.toggle?root.querySelector('[data-active-pile]'):root.querySelector('button[data-slot]:not(:disabled)');target?.focus({preventScroll:true});}
     else if(game.active===0)root.querySelector('button[data-draw]:not(:disabled)')?.focus({preventScroll:true});
   }
@@ -230,7 +260,19 @@ for(const key of ['guide','rules','products']){
 }
 document.querySelector('#products-dialog').addEventListener('click',e=>{if(e.target.closest('a')&&game&&mode!=='match'&&game.phase!=='ended'&&!confirm('Leave this hole? Progress in this preview is not saved.'))e.preventDefault();});
 document.querySelector('#restart').addEventListener('click',()=>{if(game&&confirm(isLab?'Replay this seeded deal?':'Restart this hole with a fresh deck?'))start();});
-document.querySelector('#hints').addEventListener('click',e=>{hints=!hints;if(isLab&&hints&&game.phase!=='ended')hintsUsed=true;e.currentTarget.setAttribute('aria-pressed',String(hints));e.currentTarget.textContent='Recipe hints: '+(hints?'on':'off');render();});
+function updateHints(){
+ const content=document.querySelector('#hints-body');
+ if(content)content.innerHTML=game?.phase==='ended'?'<p>The hole is complete.</p>':hintContent(visibleCards(game.players[0]));
+}
+document.querySelector('#hints').addEventListener('click',e=>{
+ if(!isLab){updateHints();document.querySelector('#hints-dialog').showModal();return;}
+ hints=!hints;if(hints&&game.phase!=='ended')hintsUsed=true;e.currentTarget.setAttribute('aria-pressed',String(hints));e.currentTarget.textContent='Recipe hints: '+(hints?'on':'off');render();
+});
+if(!isLab){
+ const dlg=document.querySelector('#hints-dialog');
+ dlg.querySelector('[data-close]').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('close',()=>document.querySelector('#hints').focus({preventScroll:true}));
+}
 function syncLabForm(){
  const form=document.querySelector('#lab-settings');
  for(const name of ['seed','profile','starter','ruleset','par'])form.elements[name].value=settings[name];

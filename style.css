@@ -237,3 +237,98 @@ body[data-mode="lab"] .lab-comparison textarea{width:100%;border:1px solid #7987
 .hold-button{min-width:112px;min-height:48px;border:1px solid #a2c5b1;border-radius:8px;background:#153f2e;color:#fff;font-weight:750;padding:8px 18px}
 .hold-status{color:#d1e4d7;font-size:12px;text-align:center}
 body[data-mode="lab"] .trial-table{font-size:12px}
+
+/* V0.1H.1 — identical compact 2×3 hands. Retain names, symbols, recipe
+   letters and trouble penalties; no card identities or rules are changed. */
+:root{--hand-h:clamp(52px,calc((100dvh - 420px)/4),66px);--pile-h:clamp(64px,10dvh,84px)}
+.player-grid,.opponent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.player-grid .playing-card,.opponent-grid .playing-card,.ended .player-grid .playing-card{
+ height:var(--fit-card,var(--hand-h));min-height:var(--fit-card,var(--hand-h));aspect-ratio:auto;
+ flex-direction:row;justify-content:center;align-items:center;gap:4px;
+ padding:13px 4px 4px;border-radius:7px;line-height:1.1
+}
+.opponent-grid .playing-card.matched,.player-grid .playing-card.matched{padding-top:13px}
+.player-grid .card-symbol,.opponent-grid .card-symbol,.player-grid .back .card-symbol,.opponent-grid .back .card-symbol,.ended .player-grid .card-symbol{font-size:19px;flex:none}
+.player-grid .card-name,.opponent-grid .card-name,.player-grid .back .card-name,.opponent-grid .back .card-name{
+ display:block;font-size:12px;line-height:1.1;font-weight:750;min-width:0;max-width:100%;overflow-wrap:normal
+}
+.player-grid .card-category,.opponent-grid .card-category{display:none}
+.player-grid .card-penalty,.opponent-grid .card-penalty{display:block;top:3px;left:4px;font-size:10px;line-height:1}
+.player-grid .card-penalty.saved,.opponent-grid .card-penalty.saved{font-size:9px;padding:1px 2px}
+.player-grid .group-tag,.opponent-grid .group-tag{top:2px;right:3px;height:13px;min-width:13px;font-size:9px;padding:0 2px}
+@media(max-width:359px){
+ .player-grid .card-name,.opponent-grid .card-name,.player-grid .back .card-name,.opponent-grid .back .card-name{font-size:11px}
+ .player-grid .card-symbol,.opponent-grid .card-symbol,.player-grid .back .card-symbol,.opponent-grid .back .card-symbol{font-size:16px}
+ .player-grid .playing-card,.opponent-grid .playing-card{gap:3px;padding-inline:3px}
+}
+/* Reserve a central Hold position; draw/active never jump when Hold appears. */
+.pile-table .piles{display:grid;grid-template-columns:minmax(0,1fr) minmax(56px,.78fr) minmax(0,1fr);grid-template-areas:"draw hold active";gap:6px;align-items:center;justify-items:center}
+.pile-table .draw-pile{grid-area:draw}
+.pile-table .active-pile{grid-area:active}
+.pile-table .pile{width:100%;max-width:112px;min-height:48px;gap:3px;justify-content:flex-start;align-self:start}
+.pile-table .pile-stack,.pile-table .pile .playing-card{width:clamp(60px,18vw,78px);height:var(--fit-pile,var(--pile-h));margin-bottom:2px}
+.pile-table .pile .playing-card{padding:8px 3px 4px;gap:2px}
+.pile-table .pile .card-symbol{font-size:20px}
+.pile-table .pile .card-name{font-size:11px;line-height:1.1}
+.pile-table .pile .card-category{display:none}
+.pile-table .pile .card-penalty{font-size:10px;top:3px;left:4px}
+.pile-table .deck-brand{font-size:19px}
+.pile-table .deck-brand small{font-size:14px}
+.pile-table .pile-label{font-size:12px;line-height:1.2}
+.pile-table .pile-count{font-size:10px;line-height:13px;height:13px}
+.pile-table .hold-row{grid-area:hold;width:100%;min-height:48px;margin:0;align-self:center}
+.pile-table .hold-button{width:100%;min-width:0;max-width:100px;min-height:48px;padding:4px;font-size:13px}
+.pile-table .hold-status{font-size:10px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.match-turn{display:block;color:#d1e4d7;font-size:11px;line-height:1.15;margin-top:2px}
+/* Playing screen only: universal header stays. Dot guide moves into existing
+   utility row. Menu and lab retain their heading/footer. No overflow:hidden:
+   very short windows or text magnification must remain usable. */
+body.table-focus{min-height:100vh;min-height:100dvh;overscroll-behavior:none}
+body.table-focus main{padding-top:5px;padding-bottom:max(5px,env(safe-area-inset-bottom,0px))}
+body.table-focus .heading{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.table-focus footer{display:none}
+body.table-focus .table{padding:8px;border-radius:14px}
+body.table-focus .match-bar{margin-bottom:5px;padding-bottom:4px}
+body.table-focus .match-bar-top{gap:6px}
+body.table-focus .hole-label{font-size:11px;line-height:1.15}
+body.table-focus .match-standing{font-size:18px;line-height:1.1}
+body.table-focus .scorecard-button{min-height:48px;flex:none;padding:5px 9px}
+body.table-focus .match-progress{margin-top:3px;gap:3px}
+body.table-focus .match-cell{height:17px;font-size:10px}
+body.table-focus .match-table .table-top{display:none}
+body.table-focus .table-top{margin-bottom:5px;padding-bottom:4px;font-size:12px}
+body.table-focus .seat-head{margin-bottom:3px;gap:4px;min-height:20px}
+body.table-focus .seat-name{font-size:14px;gap:4px}
+body.table-focus .seat-name small{font-size:10px}
+body.table-focus .visible-score{font-size:11px}
+body.table-focus .visible-score strong{font-size:15px}
+body.table-focus .score-chips{margin-top:3px;min-height:17px;gap:3px;font-size:10px;line-height:1.2}
+body.table-focus .earned,body.table-focus .penalty-chip,body.table-focus .no-dots{padding:2px 3px;gap:3px}
+body.table-focus .recipe-letter{height:13px;min-width:13px;font-size:9px}
+body.table-focus .pile-table{margin:5px 0;padding:5px 0}
+body.table-focus .move-history{margin-top:4px;min-height:28px;gap:2px;font-size:10px;line-height:1.25}
+body.table-focus .under-table{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(48px,1fr);gap:3px;margin-top:2px}
+body.table-focus .under-table button{width:100%;min-width:48px;min-height:48px;font-size:12px;line-height:1.12;white-space:normal;padding:4px 2px}
+body.table-focus #guide{border:0;background:none;color:var(--heritage)}
+body.table-focus .result-center{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 8px;margin:5px 0;padding:8px}
+body.table-focus .result-center h2{grid-column:1;font-size:17px;margin:0;line-height:1.15}
+body.table-focus .result-center .reason{grid-column:1;font-size:10px;line-height:1.2;margin:0}
+body.table-focus .result-center .compact-totals{grid-column:1;display:flex;gap:5px}
+body.table-focus .result-center .compact-totals span{font-size:10px;padding:2px 4px;white-space:nowrap}
+body.table-focus .result-center .compact-totals strong{display:inline;font-size:12px;margin-left:2px}
+body.table-focus .result-center .hole-match-result{display:none}
+body.table-focus .result-center button{grid-column:2;grid-row:1/span 3;width:auto;max-width:116px;margin:0;min-height:48px;padding:5px 8px;font-size:12px;line-height:1.15}
+body.table-focus .equal-route{background:transparent;margin-top:3px;font-size:11px;padding:0 5px}
+body.table-focus .equal-route summary{min-height:48px;line-height:48px}
+#hints-body small{color:var(--sage)}
+@media(max-height:690px) and (orientation:portrait){
+ body.table-focus{--hand-h:clamp(48px,calc((100dvh - 475px)/4),54px);--pile-h:clamp(56px,10dvh,68px)}
+ body.table-focus main{padding-top:3px;padding-bottom:max(3px,env(safe-area-inset-bottom,0px))}
+ body.table-focus .table{padding:6px}
+ body.table-focus .player-grid,body.table-focus .opponent-grid{gap:4px}
+ body.table-focus .pile-table{margin:4px 0;padding:4px 0}
+ body.table-focus .seat-head{min-height:18px;margin-bottom:2px}
+ body.table-focus .match-bar{padding-bottom:3px;margin-bottom:4px}
+ body.table-focus .match-cell{height:15px}
+ body.table-focus .move-history{min-height:26px;margin-top:3px}
+}
