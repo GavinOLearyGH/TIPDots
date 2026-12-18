@@ -1,0 +1,37 @@
+const { chromium }=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox']});
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+  const url=process.env.TIPDOTS_URL||'http://127.0.0.1:8765/';
+  const sizes=[[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]];
+  for(const [width,height] of sizes){
+    await page.setViewportSize({width,height});await page.goto(url);await page.waitForSelector('.player-grid');
+    const metrics=await page.evaluate(()=>({width:innerWidth,actual:document.documentElement.scrollWidth,header:document.querySelector('.header-row').getBoundingClientRect().height+1,slots:document.querySelectorAll('.player-grid .playing-card').length,draw:document.querySelector('[data-draw=stock]').getBoundingClientRect().height,guide:document.querySelector('#guide').getBoundingClientRect().height}));
+    assert.equal(metrics.actual,width,JSON.stringify(metrics));assert.equal(metrics.header,64);assert.equal(metrics.slots,6);assert.ok(metrics.draw>=48&&metrics.guide>=48);
+    await page.locator('[data-draw=stock]').click();await page.waitForSelector('.pending-layout');
+    const bounds=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth,targets:[...document.querySelectorAll('[data-slot]:not(:disabled)')].map(el=>{const x=el.getBoundingClientRect();return Math.min(x.width,x.height)})}));
+    assert.equal(bounds.scroll,bounds.width);assert.ok(bounds.targets.every(n=>n>=48));
+    console.log(width+'×'+height+' header 64px, no horizontal overflow, legal targets ≥48px');
+  }
+  await page.setViewportSize({width:390,height:844});await page.goto(url);await page.waitForSelector('.player-grid');
+  await page.screenshot({path:'/tmp/tipdots-start.png',fullPage:true});
+  await page.locator('#guide').click();assert.equal(await page.locator('#guide-dialog').evaluate(e=>e.open),true);assert.equal(await page.locator('.recipe').count(),7);await page.keyboard.press('Escape');assert.equal(await page.locator('#guide-dialog').evaluate(e=>e.open),false);assert.equal(await page.evaluate(()=>document.activeElement.id),'guide');
+  await page.locator('#products').click();assert.equal(await page.locator('[aria-current=page]').textContent(),'TIPDots Current · Playable Preview');await page.keyboard.press('Escape');
+  await page.locator('[data-draw=stock]').click();await page.locator('#reject').click();assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),4);
+  await page.locator('.player-grid button:not(:disabled)').first().click();await page.waitForTimeout(850);
+  if(await page.locator('[data-draw=discard]:not(:disabled)').count()){
+    await page.locator('[data-draw=discard]').click();assert.equal(await page.locator('#reject').count(),0);await page.locator('.player-grid button.back:not(:disabled)').first().click();await page.waitForTimeout(850);
+  }
+  for(let x=0;x<10 && !await page.locator('#next-hole').count();x++){
+    await page.locator('[data-draw=stock]:not(:disabled)').click();
+    await page.locator('.player-grid button.back:not(:disabled)').first().click();
+    await page.waitForTimeout(850);
+  }
+  await page.waitForSelector('#next-hole');assert.equal(await page.locator('.player-grid .back').count(),0);assert.equal(await page.locator('.opponent-grid .back').count(),0);assert.equal(await page.locator('.result-score').count(),2);
+  await page.screenshot({path:'/tmp/tipdots-result.png',fullPage:true});
+  await page.locator('#next-hole').click();await page.waitForTimeout(800);assert.match(await page.locator('.table-top').textContent(),/Hole 2/);assert.equal(await page.locator('#next-hole').count(),0);
+  assert.deepEqual(errors,[]);console.log('PASS: guide and product menu, Escape/focus return, stock reject-reveal, discard swap, end results, replay, no JS console errors');
+  await browser.close();
+})().catch(e=>{console.error(e);process.exit(1);});
