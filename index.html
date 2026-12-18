@@ -23,20 +23,25 @@
 <link rel="icon" type="image/png" href="./assets/favicon-48.png" sizes="48x48">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="./style.css?v=0.1h.1">
+<link rel="stylesheet" href="./vendor/tipcore-0.1.0/design/tokens.css">
+<link rel="stylesheet" href="./vendor/tipcore-0.1.0/components/app-header/tip-shell-v1.1.css">
+<link rel="stylesheet" href="./vendor/tipcore-0.1.0/components/product-menu/menu.css">
+<link rel="stylesheet" href="./tipcore-entry.css?v=0.1h.2">
 </head>
 <body>
+<div id="tipcore-entry" data-tip-theme="heritage"></div>
 <header class="masthead">
   <div class="header-row">
     <div class="brand">
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 26" focusable="false"><path d="M3 2.5 Q7.5 5.2 12 2.5 Q16.5 5.2 21 2.5 V13 C21 17.8 18.3 20.2 12 24 C5.7 20.2 3 17.8 3 13 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
       <span><span class="product-name">TIP<strong>Dots</strong></span><span class="descriptor">The Card Table</span></span>
     </div>
-    <button id="products" class="icon-btn" aria-label="Explore TIP products" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+    
   </div>
 </header>
 <main>
   <section class="heading" aria-label="Game information">
-    <div><p class="eyebrow">PLAYABLE PREVIEW · V0.1H.1</p><h1 id="page-heading">Trouble is opportunity.</h1><p class="intro">Make combinations. Turn trouble into Dots.</p></div>
+    <div><p class="eyebrow">PLAYABLE PREVIEW · V0.1H.2</p><h1 id="page-heading">Trouble is opportunity.</h1><p class="intro">Make combinations. Turn trouble into Dots.</p></div>
     <button class="secondary guide-button" id="guide">Dot guide</button>
   </section>
   <section id="mode-picker" class="mode-picker" aria-label="Choose a game">
@@ -63,19 +68,9 @@
   <p class="muted">Play 1 is a single unsaved hole. One Play 3, 6 or 9 match can be saved on this device at a time. No sign-in, posting or sharing.</p>
 </div></dialog>
 <dialog id="scorecard-dialog" aria-labelledby="scorecard-title"><div class="dialog-header"><h2 id="scorecard-title">Match scorecard</h2><button class="icon-btn" data-close aria-label="Close scorecard">×</button></div><div class="dialog-content" id="scorecard-body"></div></dialog>
-<dialog id="products-dialog" aria-labelledby="products-title"><div class="dialog-header"><h2 id="products-title">Explore The Irish Par</h2><button class="icon-btn" data-close aria-label="Close products">×</button></div><div class="dialog-content product-links">
-  <a href="https://www.theirishpar.com/">The Irish Par <small>Golf. Beyond the Course.</small></a>
-  <h3>TIP Games</h3>
-  <a href="https://www.theirishpar.com/DailyChallenge/">TIPDaily <small>Daily Challenge</small></a>
-  <a href="https://gavinolearygh.github.io/TIPWars/">TIPWars <small>Golf Strategy Simulation</small></a>
-  <span aria-current="page">TIPDots <small>Current · Playable Preview</small></span>
-  <h3>TIPOS</h3>
-  <a href="https://gavinolearygh.github.io/TIPOS_V3.0/">TIPCoach <small>Tell · Ask · Explore</small></a>
-  <a href="https://gavinolearygh.github.io/TIP7_v0.1/">TIP7 <small>Stretch &amp; Strength</small></a>
-  <a href="https://gavinolearygh.github.io/TIP9_v0.1/">TIP9 <small>Swing &amp; Skill</small></a>
-</div></dialog>
 <noscript><p>TIPDots requires JavaScript to play.</p></noscript>
-<script type="module" src="./app.mjs?v=0.1h.1"></script>
+<script type="module" src="./tipcore-entry.mjs?v=0.1h.2"></script>
+<script type="module" src="./app.mjs?v=0.1h.2"></script>
 </body>
 </html>
 

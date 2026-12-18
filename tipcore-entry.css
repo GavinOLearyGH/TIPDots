@@ -1,0 +1,14 @@
+/* TIPCore pilot — exclusively scoped to the entry shell.
+   The existing active masthead, gameplay CSS and fitTable remain unchanged. */
+#tipcore-entry[data-tip-theme="heritage"] {
+  --tip-bg:var(--paper);
+  --tip-text:var(--heritage);
+  --tip-muted:var(--sage);
+  --tip-surface:var(--paper);
+  --tip-surface-raised:var(--soft);
+}
+body.tipcore-ready:not(.playing)>.masthead{display:none}
+body.playing>#tipcore-entry{display:none}
+body.tipcore-ready:not(.playing)>main{padding-top:24px}
+#tipcore-entry .tip-app-header__name{color:var(--heritage)}
+#tipcore-entry .tip-app-header__mark{color:var(--heritage)}

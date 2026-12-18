@@ -1,0 +1,80 @@
+{
+  "tipCoreVersion": "0.1.0",
+  "registryVersion": "1.0.0",
+  "designSystemVersion": "1.1.0",
+  "tipCoreCommit": "873bdc1b655e435b35437dbdcf5ae9e1a2642d46",
+  "baselineTipDotsCommit": "1dad4ca99c6a913206f320b66dcc8b7e3a693656",
+  "pilotVersion": "0.1H.2",
+  "gameplayBaseline": "0.1H.1",
+  "environment": "public",
+  "files": [
+    {
+      "path": "vendor/tipcore-0.1.0/components/product-menu/product-menu.mjs",
+      "sourcePath": "components/product-menu/product-menu.mjs",
+      "gitBlobSha": "2cf510d118f4531cc30fd1a029aed467d003e8c8"
+    },
+    {
+      "path": "vendor/tipcore-0.1.0/components/product-menu/menu.css",
+      "sourcePath": "components/product-menu/menu.css",
+      "gitBlobSha": "5102257687bf06914f160a5f69ad7e471c218700"
+    },
+    {
+      "path": "vendor/tipcore-0.1.0/components/app-header/tip-shell-v1.1.css",
+      "sourcePath": "components/app-header/tip-shell-v1.1.css",
+      "gitBlobSha": "79280ecba740acdbbb65e864954540d683297169"
+    },
+    {
+      "path": "vendor/tipcore-0.1.0/design/tokens.css",
+      "sourcePath": "design/tokens.css",
+      "gitBlobSha": "41745d357fc373ac010a54b31c15d33f631e0134"
+    },
+    {
+      "path": "vendor/tipcore-0.1.0/registry/products.json",
+      "sourcePath": "registry/products.json",
+      "gitBlobSha": "8195c28a4b00b1a6ed15fdfbbd8e12e2d65410d4"
+    },
+    {
+      "path": "vendor/tipcore-0.1.0/registry/registry.mjs",
+      "sourcePath": "registry/registry.mjs",
+      "gitBlobSha": "b585d299d0cbcd997215da9b35845a12e097aaf2"
+    },
+    {
+      "path": "vendor/tipcore-0.1.0/assets/identity/provenance.json",
+      "sourcePath": "assets/identity/provenance.json",
+      "gitBlobSha": "f5c6aebcca2166aa5d242ef23dfa32ecc420fcbc"
+    }
+  ],
+  "existingAssets": [
+    {
+      "path": "assets/apple-touch-icon.png",
+      "sha": "6abd33bb44a44e43364d1f804326e5e7310675f1",
+      "tipCorePath": "assets/identity/apple-touch-icon.png",
+      "gitBlobSha": "6abd33bb44a44e43364d1f804326e5e7310675f1"
+    },
+    {
+      "path": "assets/favicon-32.png",
+      "sha": "cdb55367d2d600581343cf6aa5a1f8c8c7e7bda9",
+      "tipCorePath": "assets/identity/favicon-32.png",
+      "gitBlobSha": "cdb55367d2d600581343cf6aa5a1f8c8c7e7bda9"
+    },
+    {
+      "path": "assets/favicon-48.png",
+      "sha": "34a12c6f11478670af6e86dba87d21feeefc3efb",
+      "tipCorePath": "assets/identity/favicon-48.png",
+      "gitBlobSha": "34a12c6f11478670af6e86dba87d21feeefc3efb"
+    },
+    {
+      "path": "assets/favicon.ico",
+      "sha": "5d9f0bd73ba6a01e0375cfd089ec25d213feed39",
+      "tipCorePath": "assets/identity/favicon.ico",
+      "gitBlobSha": "5d9f0bd73ba6a01e0375cfd089ec25d213feed39"
+    },
+    {
+      "path": "assets/master-crest.png",
+      "sha": "16330eb076c009bd8d59979ade466d4aa2e9eb8c",
+      "tipCorePath": "assets/identity/master-crest.png",
+      "gitBlobSha": "16330eb076c009bd8d59979ade466d4aa2e9eb8c"
+    }
+  ],
+  "generatedRegistry": "vendor/tipcore-0.1.0/registry/products.generated.mjs"
+}

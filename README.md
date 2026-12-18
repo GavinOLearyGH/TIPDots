@@ -1,6 +1,6 @@
 # TIPDots — The Card Table
 
-**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1H.1 (original V0.1A/B hole engine, Play 1, Play 3, Play 6, par-36 Play 9 and playtest lab).
+**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1H.2 (TIPCore navigation pilot; gameplay V0.1H.1) (original V0.1A/B hole engine, Play 1, Play 3, Play 6, par-36 Play 9 and playtest lab).
 
 [GitHub Pages preview](https://gavinolearygh.github.io/TIPDots/)
 
@@ -150,3 +150,7 @@ node tests/browser.cjs
 
 For extended strategy simulations: `node tests/strategy-review.mjs`. Browser test accepts `TIPDOTS_URL` and `CHROMIUM_PATH` environment overrides. See [QA and balance notes](QA.md).
 
+
+
+## V0.1H.2 — TIPCore Phase 3 pilot
+The entry navigation uses the pinned local TIPCore 0.1.0 bundle, registry 1.0.0 and V1.1 header. Gameplay and active 64px masthead/card table retained; discovery is entry-only. See [scope and release gate](docs/tipcore-phase3.md) and [pin](vendor/tipcore-0.1.0/PIN.json).

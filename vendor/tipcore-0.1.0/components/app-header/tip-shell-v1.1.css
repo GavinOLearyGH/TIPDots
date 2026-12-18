@@ -1,0 +1,84 @@
+/* TIP Design System 1.1.0 — universal normal-mode header and optional product discovery.
+   Scope: classes opt in; no global reset, no changes to application state or game engines. */
+:root {
+  --tip-header-height:64px;
+  --tip-header-mark:36px;
+  --tip-header-title:1.25rem;
+  --tip-header-title-line:1.5rem;
+  --tip-header-subtitle:.75rem;
+  --tip-header-subtitle-line:1rem;
+  --tip-header-gap:8px;
+  --tip-header-content-gap:24px;
+  --tip-header-gutter:16px;
+  --tip-header-action:48px;
+  --tip-header-weight:800;
+}
+.tip-app-header {
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  background:var(--tip-bg);
+  color:var(--tip-text);
+  font-family:var(--tip-font-ui);
+}
+.tip-app-header__row {
+  box-sizing:border-box; width:100%; max-width:var(--tip-layout-app,560px);
+  min-height:var(--tip-header-height); margin-inline:auto;
+  padding:7px var(--tip-header-gutter);
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  align-items:center; gap:var(--tip-header-gap);
+  border-bottom:1px solid var(--tip-border-subtle);
+}
+.tip-app-header__identity {
+  min-width:0; min-height:var(--tip-header-action); display:flex;
+  align-items:center; gap:var(--tip-header-gap);
+  color:inherit; text-decoration:none;
+}
+.tip-app-header__mark {
+  inline-size:var(--tip-header-mark); block-size:var(--tip-header-mark);
+  display:grid; place-items:center; flex:none;
+  color:var(--tip-action-primary);
+}
+.tip-app-header__mark svg {width:100%;height:100%;display:block}
+.tip-app-header__copy {min-width:0;display:grid;gap:2px}
+.tip-app-header__name {
+  font-size:var(--tip-header-title); line-height:var(--tip-header-title-line);
+  font-weight:var(--tip-header-weight);overflow-wrap:anywhere;
+  letter-spacing:-.025em;
+}
+.tip-app-header__name strong {color:var(--tip-action-primary);font-weight:inherit}
+.tip-app-header__descriptor {
+  font-size:var(--tip-header-subtitle);line-height:var(--tip-header-subtitle-line);
+  color:var(--tip-muted);overflow-wrap:anywhere;
+}
+.tip-app-header__menu,.tip-product-nav__close {
+  box-sizing:border-box;min-inline-size:var(--tip-header-action);
+  min-block-size:var(--tip-header-action);display:grid;place-items:center;
+  background:var(--tip-surface);color:var(--tip-text);
+  border:1px solid var(--tip-border-control);border-radius:var(--tip-radius-md);
+  cursor:pointer;
+}
+.tip-app-header__menu[aria-expanded="true"]{color:var(--tip-action-primary);border-color:var(--tip-action-primary)}
+.tip-app-header__identity:focus-visible,.tip-app-header__menu:focus-visible,.tip-product-nav a:focus-visible,.tip-product-nav__close:focus-visible{
+ outline:2px solid var(--tip-focus);outline-offset:2px;
+}
+.tip-product-nav[hidden]{display:none!important}
+.tip-product-nav {
+ box-sizing:border-box;max-width:var(--tip-layout-app,560px);margin-inline:auto;
+ padding:12px var(--tip-header-gutter) 16px;border-bottom:1px solid var(--tip-border-subtle);
+ display:grid;gap:4px;background:var(--tip-bg);
+}
+.tip-product-nav__head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tip-product-nav__head h2{font-size:1.125rem;line-height:1.3}
+.tip-product-nav__close{font-size:1.5rem;line-height:1;flex:none}
+.tip-product-nav h3{font-size:.8125rem;line-height:1.4;color:var(--tip-muted);margin-top:8px}
+.tip-product-nav__link {
+ min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+ padding:8px 10px;color:var(--tip-text);background:var(--tip-surface);
+ border:1px solid var(--tip-border-subtle);border-radius:var(--tip-radius-md);
+ text-decoration:none;font-size:1rem;font-weight:700;overflow-wrap:anywhere;
+}
+.tip-product-nav__link small {display:block;font-size:.75rem;font-weight:400;line-height:1.4;color:var(--tip-muted)}
+.tip-product-nav__link>span:last-child{flex:none;color:var(--tip-action-primary)}
+.tip-product-nav__current{border-color:var(--tip-action-primary);background:var(--tip-surface-raised)}
+.tip-product-nav__status{font-size:.75rem;font-weight:700}
+@media(hover:hover) and (pointer:fine){.tip-product-nav a:hover{border-color:var(--tip-action-primary)}}

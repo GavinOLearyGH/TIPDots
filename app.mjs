@@ -251,14 +251,13 @@ function renderGuide(){
  document.querySelector('#guide-body').innerHTML='<p>Use each card once. The engine picks the combination of recipes worth the most net Dots. Traditional golf names are adapted to card combinations.</p>'+(isLab?'<p><strong>'+esc(RULESETS[ruleset].name)+'</strong></p>':ruleset==='classic'?'<p class="muted">Original seven-Dot rules retained for this saved match.</p>':'')+recipesFor(ruleset).map(r=>'<div class="recipe"><div><h3>'+esc(r.name)+'</h3>'+(recipeAliases[r.id]?'<p class="muted">'+esc(recipeAliases[r.id])+'</p>':'')+'<div class="recipe-types">'+r.cards.map(chip).join(' + ')+'</div></div><span class="recipe-dots">+'+r.dots+'</span></div>').join('')+'<h3>Unresolved trouble</h3><div class="penalties">'+Object.values(TYPES).filter(t=>t.penalty).map(t=>'<span>'+t.name+' '+signed(t.penalty)+'</span>').join('')+'</div><p class="muted">A completed recovery recipe replaces the trouble penalty. Unused position and skill cards score zero.</p><h3>The 72-card deck</h3><div class="recipe-types">'+Object.entries(TYPES).map(([t,d])=>'<span class="type-chip '+d.category.toLowerCase()+'">'+d.name+' × '+d.count+'</span>').join('')+'</div>';
 }
 renderGuide();
-for(const key of ['guide','rules','products']){
+for(const key of ['guide','rules']){
   const b=document.getElementById(key), dlg=document.getElementById(key+'-dialog');
   b.addEventListener('click',()=>dlg.showModal());
   dlg.querySelector('[data-close]').addEventListener('click',()=>dlg.close());
   dlg.addEventListener('click',e=>{if(e.target===dlg){const rect=dlg.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dlg.close();}});
   dlg.addEventListener('close',()=>{const trigger=key==='rules'&&mode==='menu'?document.querySelector('#welcome-rules'):b;trigger?.focus({preventScroll:true});});
 }
-document.querySelector('#products-dialog').addEventListener('click',e=>{if(e.target.closest('a')&&game&&mode!=='match'&&game.phase!=='ended'&&!confirm('Leave this hole? Progress in this preview is not saved.'))e.preventDefault();});
 document.querySelector('#restart').addEventListener('click',()=>{if(game&&confirm(isLab?'Replay this seeded deal?':'Restart this hole with a fresh deck?'))start();});
 function updateHints(){
  const content=document.querySelector('#hints-body');
