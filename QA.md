@@ -18,3 +18,13 @@ Seeded self-play: 2,000 identical basic-policy holes, alternating starter; 843 p
 - Basic opponent is intentionally simple, not optimal. Identical-policy simulations suggest games are short; test actual enjoyment, frequency of meaningful trouble choices, Water penalty, Sand Save/Great Escape reward, tie frequency, value of position vs skill, early closing pressure, human/AI win rate.
 - No card counts, penalties or scoring recipes were changed from V0.1A draft. Do not tune until playtesting feedback.
 - V0.1C: adjustable isolated test panel, seeded hands, recipe frequency/strategy testing; multi-hole rounds, multiplayer, richer artwork and effects deferred. No production deployment.
+
+## V0.1C.1 — card-table experience and playtest lab
+
+- Rules, scoring, card counts, turn limit and original standard AI unchanged (engine file unchanged). Card groups correspond to the engine's actual disjoint score explanation; resolved hazards no longer appear as unresolved penalties; live summaries continue to use revealed cards only.
+- Optional one-card recipe hints, default off, are deliberately non-prescriptive. They may overlap with completed recipes and do not predict a score or expose hidden information.
+- Persistent final-turn banner, centralized end-of-hole result, both actual final hands, itemized net score by recipe/penalty, single replay action. Animations limited to the deal, pending draw and changed cards; reduced-motion preference respected.
+- Isolated lab page: five selectable policies, deterministic unsigned 32-bit seed and starter, same-deal replay and per-hole metrics. Experimental profiles are the same planner as the extended V0.1C simulation harness. No production integrations.
+- 20 automated tests passed, including all original 16 tests plus 500 complete deterministic lab holes, identity of basic policy, hidden-card/stock-order invariance, and wrapper equivalence. No illegal moves or card conservation failures observed. Extended strategy harness available for further analysis.
+- Remaining assessment: enjoyment and comprehension of real human players, the value of a final-turn choice, opening-player edge, water-recovery usage, frequency of high-scoring trouble combinations, and tie frequency. Do not change scoring or deck quantities on simulated evidence alone.
+- Local automated responsive/browser run not completed: Chromium binary unavailable. Browser test updated for the new table/lab and retained for future execution; physical mobile/assistive QA still required.
