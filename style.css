@@ -420,3 +420,16 @@ body.table-focus .equal-route summary{min-height:48px;line-height:48px}
 }
 .pile-table .hold-row{margin-bottom:16px}
 body.table-focus .match-table .result-center #next-hole{white-space:nowrap;max-width:none}
+
+/* V0.1H.5 — a paced TIP turn and card movement without layout shifts.
+   Decorative overlays never obstruct touches or expose hidden card identities. */
+.tip-turn .turn-indicator,.tip-turn .match-turn{color:var(--gold)}
+.tip-turn .turn-dot{animation:tip-thinking 1s ease-in-out infinite}
+@keyframes tip-thinking{50%{opacity:.38}}
+.motion-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:8}
+.motion-travel{position:absolute;perspective:600px;pointer-events:none}
+.motion-inner{position:absolute;inset:0;transform-style:preserve-3d}
+.motion-layer .motion-face{inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.motion-layer .motion-reverse{transform:rotateY(180deg)}
+.motion-covered{opacity:0!important}
+@media(prefers-reduced-motion:reduce){.motion-layer{display:none}.motion-covered{opacity:1!important}.tip-turn .turn-dot{animation:none}}

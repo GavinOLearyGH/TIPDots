@@ -41,14 +41,14 @@ const assert=require('node:assert/strict');
   const afterPiles=await page.locator('.piles').boundingBox();assert.equal(beforePiles.x,afterPiles.x);assert.equal(beforePiles.y,afterPiles.y);assert.deepEqual(await page.locator('.player-grid').boundingBox(),beforeHand);
   await page.locator('[data-active-pile]').click();assert.equal(await page.locator('[data-active-pile]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),6);assert.equal(await page.locator('[data-action=swap]').count(),6);assert.equal(await page.locator('[data-action=reject]').count(),0);assert.equal(await page.locator('.active-pile .playing-card').evaluate(e=>getComputedStyle(e).outlineColor),'rgb(217, 185, 117)');assert.equal(await page.locator('[data-action=swap]').first().evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(217, 185, 117)');assert.equal(await page.locator('.active-pile .pile-count').innerText(),'✓ Selected');assert.deepEqual(await page.locator('.player-grid').boundingBox(),beforeHand);
   await page.locator('[data-active-pile]').click();assert.equal(await page.locator('[data-active-pile]').getAttribute('aria-pressed'),'false');assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),4);assert.equal(await page.locator('[data-action=reject]').count(),4);assert.equal(await page.locator('.active-pile .playing-card').evaluate(e=>getComputedStyle(e).outlineStyle),'none');
-  await page.locator('.player-grid button:not(:disabled)').first().click();await page.waitForTimeout(850);
+  await page.locator('.player-grid button:not(:disabled)').first().click();await page.locator("[data-draw=stock]:not(:disabled),#next-hole").first().waitFor();
   if(await page.locator('[data-draw=discard]:not(:disabled)').count()){
-    await page.locator('[data-draw=discard]').click();assert.equal(await page.locator('[data-active-pile]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('[data-active-pile]').isEnabled(),false);assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),6);await page.locator('.player-grid button.back:not(:disabled)').first().click();await page.waitForTimeout(850);
+    await page.locator('[data-draw=discard]').click();assert.equal(await page.locator('[data-active-pile]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('[data-active-pile]').isEnabled(),false);assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),6);await page.locator('.player-grid button.back:not(:disabled)').first().click();await page.locator("[data-draw=stock]:not(:disabled),#next-hole").first().waitFor();
   }
   for(let x=0;x<10 && !await page.locator('#next-hole').count();x++){
     await page.locator('[data-draw=stock]:not(:disabled)').click();
     await page.locator('.player-grid button.back:not(:disabled)').first().click();
-    await page.waitForTimeout(850);
+    await page.locator("[data-draw=stock]:not(:disabled),#next-hole").first().waitFor();
   }
   await page.waitForSelector('#next-hole');assert.equal(await page.locator('.player-grid .back').count(),0);assert.equal(await page.locator('.opponent-grid .back').count(),0);assert.equal(await page.locator('.compact-totals span').count(),2);
   await page.screenshot({path:'/tmp/tipdots-result.png',fullPage:true});

@@ -11,7 +11,7 @@ test("H3 retains the H1 table CSS before the appended portrait refinement",async
  const css=(await read("style.css")).toString(), boundary=css.indexOf("\n/* V0.1H.3");
  assert.ok(boundary>0);assert.equal(gitSha(Buffer.from(css.slice(0,boundary))),"36257dc9a49bc84bb7e6712a5d0f39d64da4466c");
 });
-test("reviewed H4 app presentation source",async()=>assert.equal(gitSha(await read("app.mjs")),"76fb1e73a6088f29d994f34b7a9cde40b852d2b5"));
+test("reviewed H5 app presentation source",async()=>assert.equal(gitSha(await read("app.mjs")),"23baad9f2b1a56579c5f00f5fd0b9ae54265dbcd"));
 const pin=JSON.parse((await read("vendor/tipcore-0.1.0/PIN.json")).toString());
 for(const f of [...pin.files,...pin.existingAssets])test("TIPCore pinned source "+f.path,async()=>assert.equal(gitSha(await read(f.path)),f.gitBlobSha));
 test("local registry generated exactly from pinned JSON",async()=>{assert.deepEqual(registry,JSON.parse((await read("vendor/tipcore-0.1.0/registry/products.json")).toString()));assert.deepEqual(validateRegistry(registry),[])});

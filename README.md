@@ -1,6 +1,6 @@
 # TIPDots — The Card Table
 
-**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1H.4 (balanced portrait card table; TIPCore 0.1.3 navigation) (original V0.1A/B hole engine, Play 1, Play 3, Play 6, par-36 Play 9 and playtest lab).
+**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1H.5 (paced turns and card motion; TIPCore 0.1.3 navigation) (original V0.1A/B hole engine, Play 1, Play 3, Play 6, par-36 Play 9 and playtest lab).
 
 [GitHub Pages preview](https://gavinolearygh.github.io/TIPDots/)
 
@@ -13,6 +13,13 @@ Open `index.html` through a static HTTP server. No build, server, sign-in, datab
 - First hand with six revealed cards locks. Other player gets exactly one final turn unless at the eight-turn limit. If both reach eight, reveal and score. Higher net Dots wins; ties halve the hole.
 - The scoring engine finds the best non-overlapping recipes. A matched trouble card's penalty is replaced with the recipe's listed net value. Unused trouble is negative; other unused cards are zero. Dots are not golf strokes.
 - The score shown during play is for **visible cards only**, not the final score.
+
+## V0.1H.5 — Follow TIP’s turn
+
+- TIP thinks for 900 ms, shows the card it draws for a 650 ms decision beat, then finishes the move with a 400 ms handover. No new player decision or hint is introduced.
+- Physical card motion (about 340 ms): draw travels to the Active Pile and flips, swapping moves both cards between the hand and pile, revealing flips in place, and rejected cards settle on the Active Pile. End-of-hole hidden cards are turned over.
+- Movement is decorative and respects reduced motion. The card count, controls and actual table geometry remain fixed; player controls are unavailable until TIP's move has settled.
+- Computer choices still use the same two legal decision functions and same engine; the match save supports resuming between a draw and its resolution.
 
 ## V0.1H.4 — Balanced pile strip
 

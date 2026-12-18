@@ -88,4 +88,5 @@ const expected=[
  await page.goto(new URL('lab.html',url).href);await page.waitForSelector('.player-grid');assert.equal(await page.getByRole('button',{name:'Explore TIP products'}).count(),0);assert.equal(await page.getByRole('link',{name:'Back to standard table'}).getAttribute('href'),'./');
  assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);await fs.writeFile('test-evidence/phase3-geometry.json',JSON.stringify(results,null,2));await browser.close();
  await import('./h3-mobile.mjs');
+ await import('./h5-motion.mjs');
 })().catch(e=>{console.error(e);process.exit(1)});
