@@ -122,7 +122,7 @@ const assert=require('node:assert/strict');
   assert.equal(await page.locator('#lab-comparison .comparison-result strong').count(),2);
   await page.locator('[data-preference=arnie]').click();assert.equal(await page.locator('[data-preference=arnie]').getAttribute('aria-pressed'),'true');
   await page.locator('#trial-notes').fill('Test feedback');
-  await page.locator('#copy-review').click();assert.match(await page.locator('#copy-status').innerText(),/Copied|Select and copy/);
+  await page.locator('#copy-review').click();await page.locator('#copy-status').filter({hasText:/Copied|Select and copy/}).waitFor();assert.match(await page.locator('#copy-status').innerText(),/Copied|Select and copy/);
   await page.goto(url);await page.locator('[data-mode=quick]').click();await page.waitForSelector('.player-grid');assert.equal(await page.locator('#lab-settings').count(),0);assert.equal(await page.locator('#lab-comparison').count(),0);
   await page.locator('#menu').click();
   // A previously saved v1 match remains on the seven-Dot catalogue.
