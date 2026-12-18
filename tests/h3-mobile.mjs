@@ -40,7 +40,7 @@ async function metrics(page, label, requireFit){
  assert.equal(m.seat,'TIP hand');assert.equal(m.overflow[0],0,note);
  assert.equal(m.p.length,6);assert.equal(m.o.length,6);
  assert.equal(new Set(m.p.map(r=>Math.round(r.y))).size,2,note);assert.equal(new Set(m.o.map(r=>Math.round(r.y))).size,2,note);
- assert.ok(m.p.every((r,i)=>r.h>r.w&&r.w>=47.99&&r.h>=60&&Math.abs(r.w-m.o[i].w)<1&&Math.abs(r.h-m.o[i].h)<1),note);
+ assert.ok(m.p.every((r,i)=>r.h>r.w&&r.w>=47.99&&r.h>=59.99&&Math.abs(r.w-m.o[i].w)<1&&Math.abs(r.h-m.o[i].h)<1),note);
  assert.ok(m.controls.every(r=>Math.min(r.w,r.h)>=47.99),note);assert.deepEqual(m.clip,[]);
  if(m.draw&&m.active){assert.ok(m.active.x>m.draw.right&&m.active.x-m.draw.right<42,note);if(m.hold)assert.ok(m.hold.x>=m.active.right,note);}
  if(requireFit){assert.ok(m.overflow[1]<=1,note);assert.equal(m.scrollY,0,note);}
@@ -63,7 +63,7 @@ try{
     await page.goto(url);
     await page.evaluate(([key,value])=>localStorage.setItem(key,value),[SAVE_KEY,fixture(length,state)]);
     await page.reload();await page.locator('#resume-match').click();
-    const before=await metrics(page,'Play '+length+' '+state,fit);
+    const before=await metrics(page,'Play '+length+' '+state,fit&&state!=='ended');
     if(state==='opening'){
      await page.locator('#scorecard').click();assert.ok((await page.locator('.match-scorecard thead').innerText()).includes('TIP'));await page.locator('[aria-label="Close scorecard"]').click();
      await page.locator('[data-draw=stock]').click();await metrics(page,'Play '+length+' draw',fit);

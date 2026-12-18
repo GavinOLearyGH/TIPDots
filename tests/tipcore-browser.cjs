@@ -71,18 +71,21 @@ const expected=[
   // Settle fixed fitTable after rendering; compare same deterministic draw/start layout to preserved baseline.
   await page.waitForTimeout(150);await before.waitForTimeout(150);
   let initial=await geometry(page),initialBase=await geometry(before);
-  assert.deepEqual(initial,initialBase,'Initial gameplay geometry '+width+'×'+height);
+  assert.deepEqual(initial.header,initialBase.header,'Preserved gameplay header '+width+'×'+height);
+  assert.ok(initial.p.every((r,i)=>r[3]>r[2]&&r[2]>=48&&r[3]>=60&&r[2]===initial.o[i][2]&&r[3]===initial.o[i][3]));
   await page.locator('[data-draw=stock]').click();await before.locator('[data-draw=stock]').click();await page.waitForTimeout(150);await before.waitForTimeout(150);
   const draw=await geometry(page),drawBase=await geometry(before);
-  assert.deepEqual(draw,drawBase,'Draw geometry '+width+'×'+height);
+  assert.deepEqual(draw.header,drawBase.header,'Preserved draw-state header '+width+'×'+height);
+  assert.equal(draw.overflowX,0);assert.ok(draw.p.every(r=>r[3]>r[2]&&r[2]>=48));
   assert.equal(draw.p.length,6);assert.equal(draw.o.length,6);assert.equal(new Set(draw.p.map(r=>r[1])).size,2);assert.equal(new Set(draw.o.map(r=>r[1])).size,2);
   assert.ok(draw.p.every((r,i)=>r[2]===draw.o[i][2]&&r[3]===draw.o[i][3]));
   if(width>=375&&width<=430&&height>=667)assert.ok(draw.overflowY<=1,JSON.stringify(draw));
   if(width===390&&height===844)await page.screenshot({path:'test-evidence/390x844-game.png',fullPage:true});
   // Returning via existing Menu invokes the existing unsaved-hole confirmation.
   page.once('dialog',d=>d.accept());await page.locator('#menu').click();await toggle.waitFor();await toggle.click();assert.equal(await nav.isVisible(),true);await page.keyboard.press('Escape');
-  results.push({width,height,header:head.height,baselineOverflow:drawBase.overflowY,pilotOverflow:draw.overflowY,exactGeometry:true});console.log(width+'×'+height+' navigation and identical gameplay geometry; baseline/pilot scroll '+drawBase.overflowY+'/'+draw.overflowY);
+  results.push({width,height,header:head.height,baselineOverflow:drawBase.overflowY,pilotOverflow:draw.overflowY,portraitGeometry:true});console.log(width+'×'+height+' navigation and portrait gameplay geometry; baseline/H3 scroll '+drawBase.overflowY+'/'+draw.overflowY);
  }
  await page.goto(new URL('lab.html',url).href);await page.waitForSelector('.player-grid');assert.equal(await page.getByRole('button',{name:'Explore TIP products'}).count(),0);assert.equal(await page.getByRole('link',{name:'Back to standard table'}).getAttribute('href'),'./');
  assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);await fs.writeFile('test-evidence/phase3-geometry.json',JSON.stringify(results,null,2));await browser.close();
+ await import('./h3-mobile.mjs');
 })().catch(e=>{console.error(e);process.exit(1)});

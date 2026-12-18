@@ -19,7 +19,7 @@ Open `index.html` through a static HTTP server. No build, server, sign-in, datab
 - Both players use identical centered portrait cards, with vertically arranged symbols and names, preserved hidden-card backs, trouble penalties and combination markers.
 - The opponent is named **TIP** in the table, recent moves, scorecard, rules-facing labels and results. Internal opponent identifiers and algorithms are unchanged.
 - Draw and Active Piles remain adjacent and stationary. Hold is only rendered when the existing legality predicate permits it, on the right of the Active Pile.
-- Card width follows fitted height, with a minimum 48 × 60 px hand target; the universal header and opt-in hints remain. Very short or magnified windows use natural scroll rather than clipping the cards. Guide and scorecard can scroll independently.
+- Card width follows fitted height, with a minimum 48 × 60 px hand target (52 px wide on shorter portrait screens); the universal header and opt-in hints remain. On short portrait screens, score breakdowns occupy the space beside each hand. Very short or magnified windows use natural scroll rather than clipping the cards. Guide and scorecard can scroll independently.
 - All 72 cards, eight scoring recipes, course rules, game modes, saved matches, legal actions and pinned TIPCore 0.1.3 files are preserved.
 
 ## V0.1H.1 — Single-screen symmetrical table
