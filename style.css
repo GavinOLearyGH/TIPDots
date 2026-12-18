@@ -170,65 +170,20 @@ body.playing main{padding-top:12px}
 .pile-table .move-instruction{min-height:36px}
 @media(max-width:449px){.pile-table .move-instruction{min-height:38px}}
 
-/* V0.1D.3 — compact, viewport-aware table. The instruction remains available
-   to assistive technology but has no box in the visible layout. */
+/* V0.1D.4 — restore the standard Irish Par header and relaxed table.
+   Only the visible pile instruction has been removed. */
 .pile-table{min-height:0;gap:0;padding:9px 0}
 .pile-table .pile{min-height:0}
 .pile-table .piles{min-height:0}
 body.table-focus{overflow-anchor:none}
 @media(max-width:560px){
- /* A focused table, rather than browser fullscreen, works even in Mobile Safari.
-    Deliberately keep normal overflow for short screens, enlarged text and hints. */
- body.table-focus .masthead,body.table-focus footer,body.table-focus .eyebrow{display:none}
- body.table-focus main{padding:max(4px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(4px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));min-height:100dvh}
- body.table-focus .heading{margin-bottom:4px;gap:6px}
- body.table-focus .heading h1{font-size:20px}
- body.table-focus .guide-button{font-size:13px;padding:6px 11px}
- body.table-focus .table{border-radius:12px;padding:8px;box-shadow:none}
- body.table-focus .match-bar{padding-bottom:5px;margin-bottom:5px}
- body.table-focus .match-bar-top{gap:4px}
- body.table-focus .match-standing{font-size:18px}
- body.table-focus .scorecard-button{padding:5px 10px}
- body.table-focus .match-progress{margin-top:4px;gap:3px}
- body.table-focus .match-cell{height:20px}
- body.table-focus .table-top{padding-bottom:4px;margin-bottom:5px;font-size:12px}
+ /* Keep the universal 64px masthead and product menu during play.
+    Allow natural scrolling rather than crowding the table to fit a viewport. */
+ body.table-focus main{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
  body.table-focus .final-banner{display:none}
- body.table-focus .seat-head{margin-bottom:4px;gap:4px}
- body.table-focus .opponent-grid{gap:3px}
- body.table-focus .opponent-grid .playing-card{height:clamp(48px,7dvh,58px);gap:2px}
- body.table-focus .opponent-grid .playing-card.matched{padding-top:9px}
- body.table-focus .opponent-grid .card-symbol{font-size:17px}
- body.table-focus .opponent-grid .card-name{font-size:10px;line-height:1.06}
- body.table-focus .score-chips{margin-top:3px;gap:3px;min-height:19px;font-size:10px;line-height:1.25}
- body.table-focus .earned,body.table-focus .penalty-chip,body.table-focus .no-dots{padding:2px 4px}
- body.table-focus .recipe-letter{height:14px;min-width:14px}
- body.table-focus .pile-table{padding:5px 0;margin:5px 0}
- body.table-focus .pile-table .pile{width:108px;gap:2px}
- body.table-focus .pile-table .pile-stack,body.table-focus .pile-table .pile .playing-card{width:72px;height:clamp(66px,9.5dvh,82px)}
- body.table-focus .pile-table .pile-label{font-size:12px}
- body.table-focus .pile-table .pile-count{font-size:10px;height:13px;line-height:13px}
- body.table-focus .player-grid{gap:5px}
- body.table-focus .player-grid .playing-card{height:clamp(62px,9.2dvh,79px);min-height:62px;aspect-ratio:auto;padding:5px 3px;gap:2px}
- body.table-focus .player-grid .card-symbol{font-size:23px}
- body.table-focus .player-grid .card-name{font-size:13px}
- body.table-focus .player-grid .card-category{font-size:9px}
- body.table-focus .move-history{margin-top:4px;font-size:10px;gap:0;min-height:26px}
- body.table-focus .move-history p:not(:last-child){display:none}
- body.table-focus .under-table{margin-top:0;gap:0}
- body.table-focus .under-table .text-button{font-size:12px;padding:4px 5px}
- body.table-focus .result-center{margin:5px 0;padding:7px;border-radius:8px}
- body.table-focus .result-center h2{font-size:18px;margin-bottom:2px}
- body.table-focus .result-center .reason{font-size:10px;margin-bottom:4px}
- body.table-focus .compact-totals{gap:5px}
- body.table-focus .compact-totals span{padding:2px;font-size:11px}
- body.table-focus .compact-totals strong{font-size:22px}
- /* Match standing is already immediately above, in the match bar. */
  body.table-focus .hole-match-result{display:none}
- body.table-focus .result-center button{margin-top:5px}
 }
-@media(max-width:359px){
- body.table-focus .opponent-grid .card-name{font-size:9px}
- body.table-focus .seat-name small{font-size:10px}
- body.table-focus .visible-score{font-size:10px}
- body.table-focus .under-table .text-button{font-size:11px}
+@media(max-width:449px){
+ .pile-table{padding:8px 0}
+ .pile-table .pile{min-height:0;gap:4px}
 }

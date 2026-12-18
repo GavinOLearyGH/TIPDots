@@ -9,16 +9,16 @@ const assert=require('node:assert/strict');
   for(const [width,height] of sizes){
     await page.setViewportSize({width,height});await page.goto(url);await page.locator('[data-mode=quick]').click();await page.waitForSelector('.player-grid');
     const metrics=await page.evaluate(()=>({width:innerWidth,actual:document.documentElement.scrollWidth,header:document.querySelector('.masthead').getBoundingClientRect().height,footer:document.querySelector('footer').getBoundingClientRect().height,viewport:innerHeight,documentHeight:document.documentElement.scrollHeight,slots:document.querySelectorAll('.player-grid .playing-card').length,draw:document.querySelector('[data-draw=stock]').getBoundingClientRect().height,guide:document.querySelector('#guide').getBoundingClientRect().height}));
-    assert.equal(metrics.actual,width,JSON.stringify(metrics));assert.equal(metrics.header,width<=560?0:64);if(width<=560)assert.equal(metrics.footer,0);if(width<=560&&height>=800)assert.ok(metrics.documentHeight<=height+1,JSON.stringify(metrics));assert.equal(metrics.slots,6);assert.ok(metrics.draw>=48&&metrics.guide>=48);
+    assert.equal(metrics.actual,width,JSON.stringify(metrics));assert.equal(metrics.header,64);assert.ok(metrics.footer>0);assert.equal(metrics.slots,6);assert.ok(metrics.draw>=48&&metrics.guide>=48);
     await page.locator('[data-draw=stock]').click();await page.waitForSelector('[data-active-pile][aria-pressed=false]');
     const bounds=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth,targets:[...document.querySelectorAll('[data-slot]:not(:disabled)')].map(el=>{const x=el.getBoundingClientRect();return Math.min(x.width,x.height)})}));
     assert.equal(bounds.scroll,bounds.width);assert.ok(bounds.targets.every(n=>n>=48));
-    console.log(width+'×'+height+' focused mobile / standard desktop, no horizontal overflow, legal targets ≥48px');
+    console.log(width+'×'+height+' standard Irish Par header, no horizontal overflow, legal targets ≥48px');
   }
   await page.setViewportSize({width:390,height:844});await page.goto(url);await page.locator('[data-mode=quick]').click();await page.waitForSelector('.player-grid');
   await page.screenshot({path:'/tmp/tipdots-start.png',fullPage:true});
   await page.locator('#guide').click();assert.equal(await page.locator('#guide-dialog').evaluate(e=>e.open),true);assert.equal(await page.locator('.recipe').count(),7);await page.keyboard.press('Escape');assert.equal(await page.locator('#guide-dialog').evaluate(e=>e.open),false);assert.equal(await page.evaluate(()=>document.activeElement.id),'guide');
-  assert.equal(await page.locator('.masthead').isVisible(),false);assert.equal(await page.locator('#pile-instruction').evaluate(e=>e.classList.contains('sr-only')),true);
+  assert.equal(await page.locator('.masthead').isVisible(),true);await page.locator('#products').click();assert.equal(await page.locator('[aria-current=page]').textContent(),'TIPDots Current · Playable Preview');await page.keyboard.press('Escape');assert.equal(await page.locator('#pile-instruction').evaluate(e=>e.classList.contains('sr-only')),true);
   const beforePiles=await page.locator('.piles').boundingBox(),beforeHand=await page.locator('.player-grid').boundingBox();
   await page.locator('[data-draw=stock]').click();
   assert.equal(await page.locator('[data-active-pile]').getAttribute('aria-pressed'),'false');
