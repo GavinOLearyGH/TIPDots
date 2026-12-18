@@ -1,0 +1,134 @@
+/* TIP Design System 1.0.0 — framework-independent starter */
+:root {
+  --tip-brand-green: #08763D;
+  --tip-brand-deep: #073E28;
+  --tip-brand-forest: #062C20;
+  --tip-brand-cream: #F5F2E9;
+  --tip-brand-paper: #FFFFFF;
+  --tip-brand-ink: #101713;
+  --tip-brand-sage: #5B665F;
+  --tip-brand-soft: #EEF5F0;
+  --tip-brand-line: #D1D9D3;
+  --tip-accent-gold: #D9B975;
+  --tip-accent-lime: #D7F171;
+  --tip-achievement-gold: #DFB556;
+  --tip-wars-bg: #181B1E;
+  --tip-wars-panel: #282C30;
+  --tip-wars-panel-strong: #33383E;
+  --tip-wars-text: #F4F3EF;
+  --tip-wars-muted: #BFC3C7;
+  --tip-dev-bg: #0C1914;
+  --tip-dev-panel: #14251E;
+  --tip-dev-panel-strong: #1A3027;
+  --tip-dev-text: #F5F6F1;
+  --tip-dev-muted: #9FB0A7;
+
+  --tip-font-display: Georgia, "Times New Roman", serif;
+  --tip-font-ui: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", Arial, sans-serif;
+  --tip-type-xs: .8125rem; /* 13px at default 16px */
+  --tip-type-sm: .875rem; /* 14px */
+  --tip-type-body: 1rem; /* 16px */
+  --tip-type-lg: 1.125rem;
+  --tip-type-h2: 1.375rem;
+  --tip-type-h1: 1.75rem;
+  --tip-type-editorial: clamp(2rem, 5vw, 3rem);
+  --tip-type-hero: clamp(2.5rem, 7vw, 5.5rem);
+  --tip-type-stat: clamp(1.5rem, 5vw, 4rem);
+  --tip-leading-body: 1.5;
+  --tip-leading-heading: 1.15;
+
+  --tip-space-1: .25rem; /* 4px */
+  --tip-space-2: .5rem;
+  --tip-space-3: .75rem;
+  --tip-space-4: 1rem;
+  --tip-space-5: 1.25rem;
+  --tip-space-6: 1.5rem;
+  --tip-space-8: 2rem;
+  --tip-space-12: 3rem;
+  --tip-radius-sm: 4px;
+  --tip-radius-md: 8px;
+  --tip-radius-lg: 16px;
+  --tip-radius-xl: 24px;
+  --tip-radius-pill: 999px;
+  --tip-touch-target: 48px;
+  --tip-gutter: 16px;
+  --tip-layout-app: 560px;
+  --tip-layout-game-wide: 920px;
+  --tip-layout-site: 1220px;
+  --tip-shadow-popover: 0 8px 24px rgb(0 0 0 / .16);
+  --tip-motion-fast: 150ms;
+  --tip-motion-standard: 220ms;
+  --tip-safe-top: env(safe-area-inset-top, 0px);
+  --tip-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* Theme aliases pair foreground and background. */
+[data-tip-theme="heritage"] {
+  color-scheme: light;
+  --tip-bg: var(--tip-brand-cream);
+  --tip-surface: var(--tip-brand-paper);
+  --tip-surface-raised: var(--tip-brand-soft);
+  --tip-text: var(--tip-brand-ink);
+  --tip-muted: var(--tip-brand-sage);
+  --tip-heading: var(--tip-brand-deep);
+  --tip-border-subtle: var(--tip-brand-line);
+  --tip-border-control: #79877D;
+  --tip-action-primary: var(--tip-brand-green);
+  --tip-action-text: #FFFFFF;
+  --tip-action-hover: var(--tip-brand-deep);
+  --tip-action-active: var(--tip-brand-forest);
+  --tip-focus: var(--tip-brand-deep);
+  --tip-success: #08763D;
+  --tip-warning: #80500D;
+  --tip-error: #8A332C;
+  --tip-info: #174E75;
+  --tip-verified: #08763D;
+  --tip-disabled-bg: #EEF5F0;
+  --tip-disabled-text: #5B665F;
+}
+[data-tip-theme="competition"] {
+  color-scheme: dark;
+  --tip-bg: var(--tip-wars-bg);
+  --tip-surface: var(--tip-wars-panel);
+  --tip-surface-raised: var(--tip-wars-panel-strong);
+  --tip-text: var(--tip-wars-text);
+  --tip-muted: var(--tip-wars-muted);
+  --tip-heading: var(--tip-wars-text);
+  --tip-border-subtle: #3C4045;
+  --tip-border-control: #899097;
+  --tip-action-primary: var(--tip-accent-gold);
+  --tip-action-text: #181B1E;
+  --tip-action-hover: #E5C681;
+  --tip-action-active: #C9A761;
+  --tip-focus: var(--tip-accent-gold);
+  --tip-success: #65BC93;
+  --tip-warning: #E5C681;
+  --tip-error: #D99187;
+  --tip-info: #9CC7ED;
+  --tip-verified: #65BC93;
+  --tip-disabled-bg: #33383E;
+  --tip-disabled-text: #BFC3C7;
+}
+[data-tip-theme="development"] {
+  color-scheme: dark;
+  --tip-bg: var(--tip-dev-bg);
+  --tip-surface: var(--tip-dev-panel);
+  --tip-surface-raised: var(--tip-dev-panel-strong);
+  --tip-text: var(--tip-dev-text);
+  --tip-muted: var(--tip-dev-muted);
+  --tip-heading: var(--tip-dev-text);
+  --tip-border-subtle: #35453B;
+  --tip-border-control: #829087;
+  --tip-action-primary: var(--tip-accent-lime);
+  --tip-action-text: #102016;
+  --tip-action-hover: #E2F68D;
+  --tip-action-active: #BDD65C;
+  --tip-focus: var(--tip-accent-lime);
+  --tip-success: #65BC93;
+  --tip-warning: #E5C681;
+  --tip-error: #D99187;
+  --tip-info: #9CC7ED;
+  --tip-verified: #65BC93;
+  --tip-disabled-bg: #1A3027;
+  --tip-disabled-text: #9FB0A7;
+}

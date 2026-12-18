@@ -5,16 +5,34 @@ const url=process.env.TIPDOTS_URL||'http://127.0.0.1:8765/';
 const baseline=process.env.TIPDOTS_BASELINE_URL||'http://127.0.0.1:8766/';
 const sizes=[[320,568],[360,640],[375,667],[390,700],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]];
 const expected=[
- ['theirishpar','https://www.theirishpar.com/'],
- ['tipdaily','https://www.theirishpar.com/DailyChallenge/'],
- ['tipwars','https://gavinolearygh.github.io/TIPWars/'],
- ['tipdots',null],
- ['special-events','https://www.theirishpar.com/games/#events'],
- ['tgn','https://www.theirishpar.com/DailyChallenge/#tgn'],
- ['tipstudio','https://www.theirishpar.com/studio/'],
- ['tipcoach','https://gavinolearygh.github.io/TIPOS_V3.0/'],
- ['tip7','https://gavinolearygh.github.io/TIP7_v0.1/'],
- ['tip9','https://gavinolearygh.github.io/TIP9_v0.1/']
+  [
+    "tipdaily",
+    "https://www.theirishpar.com/DailyChallenge/"
+  ],
+  [
+    "tipwars",
+    "https://gavinolearygh.github.io/TIPWars/"
+  ],
+  [
+    "tipdots",
+    null
+  ],
+  [
+    "tipstudio",
+    "https://gavinolearygh.github.io/TIPStudio/"
+  ],
+  [
+    "tipcoach",
+    "https://gavinolearygh.github.io/TIPOS_V3.0/"
+  ],
+  [
+    "tip7",
+    "https://gavinolearygh.github.io/TIP7_v0.1/"
+  ],
+  [
+    "tip9",
+    "https://gavinolearygh.github.io/TIP9_v0.1/"
+  ]
 ];
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
@@ -40,7 +58,7 @@ const expected=[
   await toggle.click();assert.equal(await nav.isVisible(),true);assert.equal(await toggle.getAttribute('aria-expanded'),'true');
   const items=await nav.locator('.tip-product-nav__link').evaluateAll(es=>es.map(e=>({href:e.getAttribute('href'),current:e.getAttribute('aria-current'),target:e.getAttribute('target'),size:e.getBoundingClientRect().height})));
   assert.deepEqual(items.map(x=>x.href),expected.map(x=>x[1]));
-  assert.equal(items.filter(x=>x.current==='page').length,1);assert.equal(items[3].current,'page');
+  assert.equal(items.filter(x=>x.current==='page').length,1);assert.equal(items[2].current,'page');
   assert.ok(items.every(x=>x.target===null&&x.size>=48));
   assert.deepEqual(await nav.locator('h3').allTextContents(),['TIP Games · Play the Game','TIP Studio · Build the Bag','TIPOS · Build the Player']);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
