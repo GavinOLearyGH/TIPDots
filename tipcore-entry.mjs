@@ -1,5 +1,7 @@
 /* Navigation-only integration. Does not import, read or mutate match or engine state. */
 import {mountProductHeader} from "./vendor/tipcore-0.1.0/components/product-menu/product-menu.mjs";
+import {registry} from "./vendor/tipcore-0.1.0/registry/products.generated.mjs";
+import {registryForHost} from "./vendor/tipcore-routing-0.1.2/preview-routing.mjs";
 const root=document.getElementById("tipcore-entry");
 if(root){
   const isPlaying=()=>document.body.classList.contains("playing");
@@ -8,7 +10,7 @@ if(root){
     const notice=document.getElementById("save-status");
     return !notice||notice.hidden||window.confirm("This device could not restore or save the match. Leave TIPDots anyway?");
   };
-  const mounted=mountProductHeader(root,{currentId:"tipdots",environment:"public",homeHref:"#tipcore-entry",beforeNavigate:allowLeave,discoveryEnabled:!isPlaying()});
+  const mounted=mountProductHeader(root,{currentId:"tipdots",environment:"public",registryData:registryForHost(registry),homeHref:"#tipcore-entry",beforeNavigate:allowLeave,discoveryEnabled:!isPlaying()});
   document.body.classList.add("tipcore-ready");
   let playing=isPlaying();
   new MutationObserver(()=>{

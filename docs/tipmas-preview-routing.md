@@ -1,0 +1,3 @@
+# TIPmas preview navigation correction
+
+Baseline 826f02a93edb790ed640a98c7d3bd4dfc155f6d8. At user request, the exact GitHub Pages host now uses the registered TIPDaily preview and labels that menu entry Playable Preview. All other menu entries remain as previously approved. The canonical live URL remains the fallback on production, local and non-Pages hosts. No changes to TIPDaily, TIPmas, gameplay, player storage, or production. No automatic timed cutover. Existing TIPCore 0.1.0 pinned menu and registry are unchanged; the additional policy is pinned to TIPCore 0.1.2 (3ac74a5c34f5949854562bf408b4768d6a7ba888).

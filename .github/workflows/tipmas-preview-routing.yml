@@ -1,0 +1,48 @@
+name: TIPmas preview routing validation
+on:
+  push:
+    branches: [tipmas-preview-routing]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Engine, match, lab and immutable source checks
+        run: node --test tests/*.test.mjs
+      - name: Install pinned browser test tool
+        run: |
+          npm install --no-save --no-package-lock playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Serve candidate and immutable V0.1H.1 baseline
+        run: |
+          git worktree add --detach /tmp/tipdots-baseline 1dad4ca99c6a913206f320b66dcc8b7e3a693656
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/tipdots-http.log 2>&1 &
+          python3 -m http.server 8766 --directory /tmp/tipdots-baseline --bind 127.0.0.1 > /tmp/tipdots-baseline-http.log 2>&1 &
+          for port in 8765 8766; do
+            for i in {1..20}; do curl -fsS "http://127.0.0.1:$port/" >/dev/null && break; sleep 1; done
+            curl -fsS "http://127.0.0.1:$port/" >/dev/null
+          done
+      - name: Compare entry navigation and baseline compact table
+        run: node tests/tipcore-browser.cjs
+      - name: Original end-to-end game, match persistence and lab
+        run: node tests/browser.cjs
+      - name: Upload pilot comparison evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tipcore-phase3-evidence
+          path: |
+            test-evidence/
+            /tmp/tipdots-start.png
+            /tmp/tipdots-result.png
+          if-no-files-found: warn
+      - name: Verify Pages-only TIPDaily discovery and live fallback
+        run: node tests/tipmas-preview-routing.mjs

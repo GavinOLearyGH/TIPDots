@@ -1,0 +1,11 @@
+{
+  "tipCoreVersion": "0.1.2",
+  "component": "TIPDaily preview-routing",
+  "sourceCommit": "3ac74a5c34f5949854562bf408b4768d6a7ba888",
+  "sourcePath": "registry/preview-routing.mjs",
+  "gitBlobSha": "0c4dbba9a2ef84d4d58068239b4cb8f8ad7dccad",
+  "host": "gavinolearygh.github.io",
+  "menuBundle": "0.1.0",
+  "registryVersion": "1.0.0",
+  "purpose": "TIPmas release hold; explicit manual cutover only"
+}
