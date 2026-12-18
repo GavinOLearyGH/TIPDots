@@ -123,7 +123,16 @@ const assert=require('node:assert/strict');
   await page.locator('[data-preference=arnie]').click();assert.equal(await page.locator('[data-preference=arnie]').getAttribute('aria-pressed'),'true');
   await page.locator('#trial-notes').fill('Test feedback');
   await page.locator('#copy-review').click();await page.locator('#copy-status').filter({hasText:/Copied|Select and copy/}).waitFor();assert.match(await page.locator('#copy-status').innerText(),/Copied|Select and copy/);
+  // I.1: same seeded deal, stronger lab-only opponent, existing result surface.
+  await page.selectOption('#profile','strategic');await page.locator('#lab-settings button[type=submit]').click();
+  assert.match(await page.locator('#lab-note').innerText(),/Strategic TIP/);
+  assert.equal(await page.locator('.player-grid').innerText(),opening);
+  await finishLab();
+  assert.match(await page.locator('#lab-comparison').innerText(),/Strategic TIP/);
+  const labImports=[];const track=r=>{if(/lab-intelligence|strategic-policy/.test(r.url()))labImports.push(r.url());};
+  page.on('request',track);
   await page.goto(url);await page.locator('[data-mode=quick]').click();await page.waitForSelector('.player-grid');assert.equal(await page.locator('#lab-settings').count(),0);assert.equal(await page.locator('#lab-comparison').count(),0);
+  page.off('request',track);assert.deepEqual(labImports,[]);
   await page.locator('#menu').click();
   // A previously saved v1 match remains on the seven-Dot catalogue.
   await page.evaluate(()=>localStorage.setItem('tipdots.match.v1',JSON.stringify({version:1,opening:0,holes:[{seed:16,moves:[],pending:null}]})));
