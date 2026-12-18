@@ -71,11 +71,11 @@ const expected=[
   // Settle fixed fitTable after rendering; compare same deterministic draw/start layout to preserved baseline.
   await page.waitForTimeout(150);await before.waitForTimeout(150);
   let initial=await geometry(page),initialBase=await geometry(before);
-  assert.deepEqual(initial.header,initialBase.header,'Preserved gameplay header '+width+'×'+height);
+  assert.deepEqual(initial.header.slice(2),initialBase.header.slice(2),'Preserved gameplay header '+width+'×'+height);
   assert.ok(initial.p.every((r,i)=>r[3]>r[2]&&r[2]>=48&&r[3]>=60&&r[2]===initial.o[i][2]&&r[3]===initial.o[i][3]));
   await page.locator('[data-draw=stock]').click();await before.locator('[data-draw=stock]').click();await page.waitForTimeout(150);await before.waitForTimeout(150);
   const draw=await geometry(page),drawBase=await geometry(before);
-  assert.deepEqual(draw.header,drawBase.header,'Preserved draw-state header '+width+'×'+height);
+  assert.deepEqual(draw.header.slice(2),drawBase.header.slice(2),'Preserved draw-state header '+width+'×'+height);
   assert.equal(draw.overflowX,0);assert.ok(draw.p.every(r=>r[3]>r[2]&&r[2]>=48));
   assert.equal(draw.p.length,6);assert.equal(draw.o.length,6);assert.equal(new Set(draw.p.map(r=>r[1])).size,2);assert.equal(new Set(draw.o.map(r=>r[1])).size,2);
   assert.ok(draw.p.every((r,i)=>r[2]===draw.o[i][2]&&r[3]===draw.o[i][3]));

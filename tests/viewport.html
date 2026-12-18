@@ -4,7 +4,7 @@
 <div class="panel"><h1>TIPDots viewport QA · V0.1H.3</h1><p>Resize the actual card table and check each gameplay state. Start Play 1 for unsaved testing; the embedded table shares your device's saved match.</p>
 <label for="size">Browser viewport (CSS pixels)</label><select id="size"><option>320×568</option><option>360×640</option><option>375×667</option><option>390×700</option><option selected>390×844</option><option>430×932</option><option>667×375</option><option>768×1024</option></select>
 <button id="measure">Measure now</button><pre id="report" role="status">Loading table…</pre><small>Checks real layout dimensions, not a simulation. A nonzero vertical excess means scrolling is needed. Very short windows intentionally retain natural scrolling rather than clipping content. Modal dialogs may scroll.</small></div>
-<iframe id="table" title="TIPDots test viewport" width="390" height="844" src="../?v=0.1h.3-r2"></iframe>
+<iframe id="table" title="TIPDots test viewport" width="390" height="844" src="../?v=0.1h.3-r3"></iframe>
 <script>
 const frame=document.getElementById('table'),size=document.getElementById('size'),report=document.getElementById('report');
 function measure(){

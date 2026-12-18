@@ -1,3 +1,11 @@
+## V0.1H.3 · Portrait table verification (2026-12-18)
+
+- 97/97 Node tests pass, including 71 rules/gameplay/scoring tests and immutable engine/architecture checks. All nine rules, match, course, interaction and lab modules retain their original blob hashes.
+- Live Chromium viewport QA verified Play 1 at 360×640, 375×667, 390×700, 390×844 and 430×932; initial Play 9 at the same five dimensions after moving score chips beside both hands for short portrait viewports. Zero measured vertical overflow in Play 9, identical two-row portrait hands, 48 px minimum visible action.
+- At 360×640, played a Play 9 hole through stock draw, Active Pile selection/deselection, three reveals, final-card Hold, selection cancellation, a legal Hold, TIP reply, no second Hold, end-of-hole result, scorecard with TIP heading and the next hole. Zero measured overflow in the observed states.
+- Very short 320×568 and landscape screens retain scrolling to avoid clipping or undersized cards. Browser testing is a measured simulated viewport, not a physical iPhone/Safari test.
+- Existing TIPCore navigation tests compare header dimensions rather than vertical scroll offset or the deliberately changed card geometry. Dedicated H3 browser regression is included in the existing pipeline.
+
 # TIPDots V0.1 — initial QA and balance review
 
 ## Rules evidence

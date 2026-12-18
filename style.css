@@ -391,6 +391,9 @@ body.table-focus .equal-route summary{min-height:48px;line-height:48px}
   align-items:center;
  }
  body.table-focus .seat-head{grid-area:heading}
+ body.table-focus .seat .player-grid .card-name,body.table-focus .seat .opponent-grid .card-name{
+  font-size:clamp(9px,calc(var(--hand-card-w) * .183),11px);letter-spacing:-.18px;
+ }
  body.table-focus .seat .player-grid,body.table-focus .seat .opponent-grid{grid-area:hand;gap:4px}
  body.table-focus .seat .score-chips{grid-area:chips;flex-direction:column;align-items:stretch;justify-content:center;min-width:0;min-height:0;gap:2px;margin:0 0 0 5px}
  body.table-focus .seat .earned,body.table-focus .seat .penalty-chip,body.table-focus .seat .no-dots{flex-wrap:wrap;max-width:100%;padding:2px;overflow-wrap:anywhere;gap:2px}
