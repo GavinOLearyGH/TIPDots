@@ -24,7 +24,7 @@ export function saveComparison(store,settings,game,hintsUsed){
 }
 export function feedbackText(settings,pair,profileName){
  const label=r=>r==='classic'?'Classic':'Arnie';
- const lines=['TIPDots V0.1G · Human playtest','Seed '+settings.seed+' · '+profileName+' · '+(settings.starter===0?'You start':'Computer starts'), 'Par '+(settings.par??4)+' · Hold '+(settings.holdOnce?'once':'off')];
+ const lines=['TIPDots V0.1H · Human playtest','Seed '+settings.seed+' · '+profileName+' · '+(settings.starter===0?'You start':'Computer starts'), 'Par '+(settings.par??4)+' · Hold '+(settings.holdOnce?'once':'off')];
  for(const r of ['classic','arnie']){
   const row=pair[r]; if(!row){lines.push(label(r)+': not completed');continue;}
   const result=row.winner===0?'Won':row.winner===1?'Lost':'Halved';

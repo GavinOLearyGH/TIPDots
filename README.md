@@ -1,6 +1,6 @@
 # TIPDots — The Card Table
 
-**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1F.1 (original V0.1A/B hole engine, Play 1, Play 3, Play 6, Play 9 and isolated lab).
+**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1H (original V0.1A/B hole engine, Play 1, Play 3, Play 6, par-36 Play 9 and playtest lab).
 
 [GitHub Pages preview](https://gavinolearygh.github.io/TIPDots/)
 
@@ -8,20 +8,28 @@ Open `index.html` through a static HTTP server. No build, server, sign-in, datab
 
 ## Play
 
-- Six cards each, two revealed, human vs basic computer. Play 1 starts with the human; matches randomly select their first player. Subsequent holes alternate the starter.
+- Six cards each, two revealed in Play 1/3/6, human vs basic computer. Play 1 starts with the human; matches randomly select their first player. Subsequent holes alternate the starter.
 - Choose the stock or face-up discard. Swap the drawn card with any slot (incoming card is revealed, replaced card is discarded). A stock draw can instead be rejected by revealing a hidden card; discard-pile draws must be swapped.
 - First hand with six revealed cards locks. Other player gets exactly one final turn unless at the eight-turn limit. If both reach eight, reveal and score. Higher net Dots wins; ties halve the hole.
 - The scoring engine finds the best non-overlapping recipes. A matched trouble card's penalty is replaced with the recipe's listed net value. Unused trouble is negative; other unused cards are zero. Dots are not golf strokes.
 - The score shown during play is for **visible cards only**, not the final score.
 
-## V0.1G — Playtest Lab only: Hold Once and par visibility
+## V0.1H — Par 36 and final-card Hold
 
-- [Open the V0.1G Playtest Lab](https://gavinolearygh.github.io/TIPDots/lab.html). The standard Play 1/3/6/9 table remains V0.1F.1 with no changes to its engine, deck, scoring, matches or interface.
+New Play 9 matches use the fixed course: **4, 4, 3, 5, 4, 4, 3, 5, 4** (36). Par 3/4/5 start with 3/2/1 visible cards per player, respectively. Fresh shuffled deck per hole, alternating starter, same eight-turn limit and match-play finish. The scorecard displays par; par never changes Dots.
+
+**Hold is a late-hole option only:** with exactly five cards revealed, after a stock draw, you may leave the card on the Active Pile and keep all six slots unchanged. One use per player per hole; it consumes a normal turn. Hold is never legal from the Active Pile, on turn eight or the opponent-triggered final reply. Select the Active Pile to swap, or leave it unselected to reveal or Hold. The button is never presented earlier in the hand. The computer may Hold instead of rejecting a stock draw when visibly behind. The lab uses the same Hold gate.
+
+New course matches use v4 saves; pre-existing v1/v2/v3 matches retain their original course, deck, catalogue and gameplay. New Play 1/3/6 remain unchanged. No change to the 72 cards or eight scoring recipes. See [QA](QA.md) for automated results.
+
+## V0.1G — Historical lab experiment: Hold Once and par visibility
+
+- [Open the current Playtest Lab](https://gavinolearygh.github.io/TIPDots/lab.html). At V0.1G, the standard table remained V0.1F.1; the deployed lab now uses the V0.1H final-card restriction.
 - Choose Par 3 (three initially revealed cards per player), Par 4 (two), or Par 5 (one). Each retains the six-card hand, eight-turn limit and first-to-reveal-six ending rule. With the same seed, all physical starting cards and deck order remain identical; face-up positions form nested masks. Par is never used to calculate Dots.
 - Choose Hold Off or Hold Once. Once per player per hole, after drawing from the Draw Pile, tap Hold to discard without changing or revealing a hand card. It consumes a turn, hands the face-up card to the Active Pile, and is unavailable after use, on the final reply, or on the last nominal turn. A direct Active Pile draw still must be swapped. The original engine is unmodified; the lab-only wrapper supplies the non-terminal Hold action and initial visibility.
 - Lab defaults to current eight-Dot scoring, Par 4 and Hold Once. To reproduce the original experience choose Hold Off and Par 4; Classic seven-Dot scoring remains available. Hold-aware opponents add only a legal Hold option, and the original strategies remain unchanged with Hold off. Quick Finisher never holds. Standard considers Hold only when it would otherwise reject a stock draw, reveal its final card, and is visibly behind.
 - Settings apply only on Deal. Completed same-seed results are separated by opponent, starter, scoring catalogue, par and Hold setting. The Lab retains the scoring-comparison workflow and adds a completed-hole trial table and copied feedback; nothing is saved or posted. No new strategic hints.
-- [Visibility and Hold trial data](studies/VISIBILITY-TRIAL-REVIEW.md) document 18,000 additional simulated holes. No course routing, new scoring recipes, par-based turn caps or main-game rollout yet.
+- [Visibility and Hold trial data](studies/VISIBILITY-TRIAL-REVIEW.md) document 18,000 additional simulated holes. This historical study used an earlier unrestricted-in-hand Hold trial; V0.1H supersedes that rule.
 
 ## V0.1F.1 — Four game lengths
 

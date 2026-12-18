@@ -1,12 +1,13 @@
 import {TYPES,RULESETS,STANDARD_RULESET,recipesFor,newHole,act,playComputerTurn,scoreHand,visibleCards,revealCount,signed,seededRng} from './engine.mjs?v=0.1f';
 import {equalArnieRoute} from './score-explanation.mjs?v=0.1f';
 import {pileInteraction} from './pile-interaction.mjs?v=0.1f';
-import {createMatch,currentHole,advanceMatch,matchStatus,serializeMatch,restoreMatch,scorecardRows,standingText,SAVE_KEY} from './match.mjs?v=0.1f.1';
+import {createMatch,currentHole,advanceMatch,matchStatus,serializeMatch,restoreMatch,scorecardRows,standingText,SAVE_KEY,COURSE_ID,COURSE_PAR} from './match.mjs?v=0.1h';
+import {canHold,holdsUsed,variantAct,playCourseTurn} from './course-rules.mjs?v=0.1h';
 const root=document.querySelector('#game');
 const isLab=document.body.dataset.mode==='lab';
 const lab=isLab?await import('./lab-strategies.mjs?v=0.1g'):null;
-const trial=isLab?await import('./lab-trials.mjs?v=0.1g'):null;
-const review=isLab?await import('./lab-review.mjs?v=0.1g'):null;
+const trial=isLab?await import('./lab-course-trials.mjs?v=0.1h'):null;
+const review=isLab?await import('./lab-review.mjs?v=0.1h'):null;
 const comparisons=new Map();let recordedGame=null,hintsUsed=false;
 let settings={seed:101,profile:'basic',starter:0,ruleset:'arnie',par:4,holdOnce:true},hints=false;
 const makeHole=starter=>isLab?trial.newTrialHole({...settings,starter}):newHole({starter,ruleset:STANDARD_RULESET});
@@ -26,7 +27,7 @@ function updateStorageNotice(){
 function updateMenu(){
  const button=document.querySelector('#resume-match');if(!button)return;
  button.hidden=!savedMatch;
- if(savedMatch){const st=matchStatus(savedMatch);button.querySelector('strong').textContent=st.complete?'View last match':'Resume Play '+savedMatch.length;document.querySelector('#resume-detail').textContent=(st.complete?'Play '+savedMatch.length+' · '+st.result:'Hole '+st.hole+' of '+savedMatch.length+' · '+st.standing)+(savedMatch.ruleset==='classic'?' · Original rules':'');}
+ if(savedMatch){const st=matchStatus(savedMatch);button.querySelector('strong').textContent=st.complete?'View last match':'Resume Play '+savedMatch.length;document.querySelector('#resume-detail').textContent=(st.complete?'Play '+savedMatch.length+' · '+st.result:'Hole '+st.hole+' of '+savedMatch.length+' · '+st.standing)+(savedMatch.course===COURSE_ID?' · Par 36':savedMatch.ruleset==='classic'?' · Original rules':savedMatch.length===9?' · Original table':'');}
  updateStorageNotice();
 }
 function showMenu(focus=false){
@@ -40,7 +41,7 @@ function showMenu(focus=false){
 function openGame(nextMode,resume=false,length=9){
  clearTimeout(timer);timer=null;mode=nextMode;wantsSwap=false;
  if(mode==='match'){
-  if(!resume)savedMatch=createMatch({length});
+  if(!resume)savedMatch=createMatch({length,...(length===9?{course:COURSE_ID}:{})});
   game=currentHole(savedMatch);hole=savedMatch.holes.length;starter=game.starter;persist();
  }else{hole=1;starter=0;game=makeHole(starter);}
  document.body.classList.add('playing','table-focus');document.querySelector('#mode-picker').hidden=true;
@@ -103,11 +104,12 @@ function middle(effect,view){
   const showPending=effect==='draw'&&view.pending&&game.source==='stock';
   const cardEffect=showPending?'active-flip':effect==='move'?'discard-enter':'';
   const activeCard=active?face(active,{effect:cardEffect}):null;
-  const holdControl=isLab&&game.trial.holdOnce?'<div class="hold-row">'+(view.human&&trial.canHold(game)?'<button type="button" class="hold-button" id="hold" aria-label="Hold once — discard without revealing">Hold</button>':'<span class="hold-status">'+(trial.holdsUsed(game,0)?'Hold used':game.finisher!==null||game.players[0].turns>=game.maxTurns-1?'Hold unavailable':view.pending&&game.source==='discard'?'Hold unavailable on Active Pile':'Hold available')+'</span>')+'</div>':'';
+  const holdWindow=game.trial?.holdOnce&&revealCount(game.players[0])===5&&game.finisher===null&&game.players[0].turns<game.maxTurns-1;
+  const holdControl=holdWindow?'<div class="hold-row">'+(view.human&&canHold(game)&&!view.selected?'<button type="button" class="hold-button" id="hold" aria-label="Hold once — discard without revealing">Hold</button>':'<span class="hold-status">'+(holdsUsed(game,0)?'Hold used':view.pending&&game.source==='discard'?'Hold unavailable on Active Pile':view.human&&!view.pending?'Hold available after draw':'')+'</span>')+'</div>':'';
   return '<section class="middle move-area pile-table" aria-label="Play area"><div class="piles">'+
     '<button type="button" class="pile draw-pile" data-draw="stock" aria-describedby="pile-instruction" aria-label="Draw from Draw Pile, '+game.stock.length+' cards remaining" '+(view.draw?'':'disabled')+'>'+stack(face(null,{hidden:true,deck:true}),game.stock.length)+'<span class="pile-label">Draw Pile</span><span class="pile-count">'+game.stock.length+' cards</span></button>'+
     '<button type="button" class="pile active-pile'+(view.selected?' selected':'')+'" data-active-pile data-draw="discard" aria-describedby="pile-instruction" aria-label="'+esc(activeLabel)+'"'+activeAttrs+' '+(activeEnabled?'':'disabled')+'>'+stack(activeCard,view.activeCount)+'<span class="pile-label">Active Pile</span><span class="pile-count'+(view.selected?' active-selected':view.pending?' active-unselected':'')+'">'+(view.selected?'✓ Selected':view.pending?'Tap to select':'&nbsp;')+'</span></button>'+
-    '</div>'+holdControl+'<p class="sr-only" id="pile-instruction" aria-live="polite">'+esc(view.instruction+(isLab&&view.human&&trial.canHold(game)?' Or tap Hold to leave your hand unchanged.':''))+'</p></section>';
+    '</div>'+holdControl+'<p class="sr-only" id="pile-instruction" aria-live="polite">'+esc(view.instruction+(view.human&&canHold(game)&&!view.selected?' Or tap Hold to leave your hand unchanged.':''))+'</p></section>';
 }
 function matchBar(){
  const st=matchStatus(savedMatch);
@@ -116,13 +118,13 @@ function matchBar(){
   const label=r?(r.point>0?'won':r.point<0?'lost':'halved'):i===hole-1&&!st.complete?'current':'not played';
   return '<span class="match-cell '+cls+'" aria-label="Hole '+(i+1)+': '+label+'">'+(r?(r.point>0?'W':r.point<0?'L':'H'):i+1)+'</span>';
  }).join('');
- return '<div class="match-bar"><div class="match-bar-top"><div><span class="hole-label">Hole '+hole+' of '+savedMatch.length+(savedMatch.ruleset==='classic'?' · Original rules':'')+'</span><strong class="match-standing">'+esc(st.complete?st.result:st.standing)+'</strong></div><button type="button" class="scorecard-button" id="scorecard">Scorecard</button></div><div class="match-progress" style="--match-length:'+savedMatch.length+'" aria-label="Match progress">'+cells+'</div></div>';
+ return '<div class="match-bar"><div class="match-bar-top"><div><span class="hole-label">Hole '+hole+' of '+savedMatch.length+(savedMatch.course===COURSE_ID?' · Par '+game.trial.par:savedMatch.ruleset==='classic'?' · Original rules':'')+'</span><strong class="match-standing">'+esc(st.complete?st.result:st.standing)+'</strong></div><button type="button" class="scorecard-button" id="scorecard">Scorecard</button></div><div class="match-progress" style="--match-length:'+savedMatch.length+'" aria-label="Match progress">'+cells+'</div></div>';
 }
 function updateScorecard(){
  if(mode!=='match')return;
- const st=matchStatus(savedMatch),rows=scorecardRows(savedMatch);
- document.querySelector('#scorecard-title').textContent='Play '+savedMatch.length+' scorecard';
- document.querySelector('#scorecard-body').innerHTML='<div class="scorecard-summary"><strong>'+esc(st.complete?st.result:st.standing)+'</strong><p>'+st.rows.length+(st.rows.length===1?' hole':' holes')+' completed · '+(st.complete&&st.remaining?st.remaining+' unplayed · Match decided':st.remaining+' remaining')+'</p><div class="scorecard-record"><span><b>'+st.won+'</b> Won</span><span><b>'+st.halved+'</b> Halved</span><span><b>'+st.lost+'</b> Lost</span></div></div><table class="match-scorecard"><thead><tr><th scope="col">Hole</th><th scope="col">You</th><th scope="col">Computer</th><th scope="col">Match</th></tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+r.hole+'</th><td class="'+(r.point===1?'winner-score':'')+'">'+(r.dots?signed(r.dots[0]):'—')+'</td><td class="'+(r.point===-1?'winner-score':'')+'">'+(r.dots?signed(r.dots[1]):'—')+'</td><td>'+standingText(r.lead)+'</td></tr>').join('')+'<tr class="scorecard-total"><th scope="row">Dots</th><td>'+signed(st.totals[0])+'</td><td>'+signed(st.totals[1])+'</td><td>—</td></tr></tbody></table><p class="muted">Holes won decide the match. Total Dots are for reference only.</p>';
+ const st=matchStatus(savedMatch),rows=scorecardRows(savedMatch),course=savedMatch.course===COURSE_ID;
+ document.querySelector('#scorecard-title').textContent='Play '+savedMatch.length+' scorecard'+(course?' · Par '+COURSE_PAR:'');
+ document.querySelector('#scorecard-body').innerHTML='<div class="scorecard-summary"><strong>'+esc(st.complete?st.result:st.standing)+'</strong><p>'+st.rows.length+(st.rows.length===1?' hole':' holes')+' completed · '+(st.complete&&st.remaining?st.remaining+' unplayed · Match decided':st.remaining+' remaining')+'</p><div class="scorecard-record"><span><b>'+st.won+'</b> Won</span><span><b>'+st.halved+'</b> Halved</span><span><b>'+st.lost+'</b> Lost</span></div></div><table class="match-scorecard"><thead><tr><th scope="col">Hole</th>'+(course?'<th scope="col">Par</th>':'')+'<th scope="col">You</th><th scope="col">Computer</th><th scope="col">Match</th></tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+r.hole+'</th>'+(course?'<td>'+r.par+'</td>':'')+'<td class="'+(r.point===1?'winner-score':'')+'">'+(r.dots?signed(r.dots[0]):'—')+'</td><td class="'+(r.point===-1?'winner-score':'')+'">'+(r.dots?signed(r.dots[1]):'—')+'</td><td>'+standingText(r.lead)+'</td></tr>').join('')+'<tr class="scorecard-total"><th scope="row">Dots</th>'+(course?'<td>'+COURSE_PAR+'</td>':'')+'<td>'+signed(st.totals[0])+'</td><td>'+signed(st.totals[1])+'</td><td>—</td></tr></tbody></table><p class="muted">Holes won decide the match. Total Dots are for reference only.</p>';
 }
 function openScorecard(){updateScorecard();document.querySelector('#scorecard-dialog').showModal();}
 function resultPanel(){
@@ -170,7 +172,7 @@ function render({focus=false,effect=''}={}){
 function schedule(){
   clearTimeout(timer);timer=null;
   if(game&&game.phase!=='ended'&&game.active===1) timer=setTimeout(()=>{
-    timer=null;if(isLab)trial.playTrialTurn(game,settings.profile);else playComputerTurn(game);persist();wantsSwap=false;render({focus:true,effect:'move'});schedule();
+    timer=null;if(isLab)trial.playTrialTurn(game,settings.profile);else if(game.trial?.holdOnce)playCourseTurn(game);else playComputerTurn(game);persist();wantsSwap=false;render({focus:true,effect:'move'});schedule();
   },650);
 }
 function start(next=false){
@@ -195,7 +197,7 @@ root.addEventListener('click',e=>{
   if(b.id==='next-hole'){start(true);window.scrollTo({top:0,behavior:'instant'});return;}
   if(game.active!==0||game.phase==='ended')return;
   const view=pileInteraction(game,wantsSwap);
-  if(isLab&&b.id==='hold'&&trial.canHold(game)){trial.trialAct(game,{type:'hold'});wantsSwap=false;render({focus:true,effect:'move'});schedule();return;}
+  if(b.id==='hold'&&canHold(game)&&!view.selected){variantAct(game,{type:'hold'});wantsSwap=false;persist();render({focus:true,effect:'move'});schedule();return;}
   if(b.dataset.draw==='stock'&&view.draw){act(game,view.draw);wantsSwap=false;persist();render({focus:true,effect:'draw'});return;}
   if(b.hasAttribute('data-active-pile')){
     if(view.take){act(game,view.take);wantsSwap=false;persist();render({focus:true,effect:'draw'});return;}
