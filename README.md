@@ -1,18 +1,27 @@
 # TIPDots — The Card Table
 
-**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1C.1 (original V0.1A/B engine, revised table and isolated lab).
+**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1D.1 (original V0.1A/B hole engine, Quick Hole, Play 9 and isolated lab).
 
 [GitHub Pages preview](https://gavinolearygh.github.io/TIPDots/)
 
-Open `index.html` through a static HTTP server. No build, server, sign-in, database, or other product integration is required. A refresh starts a fresh hole; no scores are posted.
+Open `index.html` through a static HTTP server. No build, server, sign-in, database, or other product integration is required. Quick Hole is unsaved. Play 9 is saved locally and can be resumed from the menu. No scores are posted.
 
 ## Play
 
-- Six cards each, two revealed, human vs basic computer. The human starts the first hole; subsequent holes alternate the starter.
+- Six cards each, two revealed, human vs basic computer. Quick Hole starts with the human; Play 9 randomly selects its first player. Subsequent holes alternate the starter.
 - Choose the stock or face-up discard. Swap the drawn card with any slot (incoming card is revealed, replaced card is discarded). A stock draw can instead be rejected by revealing a hidden card; discard-pile draws must be swapped.
 - First hand with six revealed cards locks. Other player gets exactly one final turn unless at the eight-turn limit. If both reach eight, reveal and score. Higher net Dots wins; ties halve the hole.
 - The scoring engine finds the best non-overlapping recipes. A matched trouble card's penalty is replaced with the recipe's listed net value. Unused trouble is negative; other unused cards are zero. Dots are not golf strokes.
 - The score shown during play is for **visible cards only**, not the final score.
+
+## V0.1D.1 — Quick Hole and Play 9
+
+- Quick Hole preserves the original one-hole experience and alternating replay starter.
+- Play 9 uses match play (one hole won or lost, ties halve), a new shuffled deck every hole and an alternating starter; the match ends when the lead exceeds holes remaining or nine holes have been completed. All square after nine halves the match. Cumulative Dots are reference only, not a tiebreaker.
+- A compact match status strip and numbered scorecard show hole outcomes, both net Dot totals, and the match standing. Early-ended matches leave unplayed holes blank.
+- Play 9 saves on this device after each legal engine transition, including a pending draw. The versioned save replays seeds and legal action history through the original hole engine. Resuming or refreshing cannot duplicate a scored hole. Quick Hole and the lab do not overwrite the saved match; starting a new Play 9 replaces the prior save with confirmation if incomplete. The displayed play/reveal choice returns to its default on resume; the drawn card itself is preserved.
+- The draw/resolve area now has explicit Play & Swap and Discard & Reveal choices, with the legal default play selected, only applicable controls shown, and a contextual instruction next to the hand. The actual action and legal moves are unchanged.
+- Active game header and mobile card layout are compact; touch targets remain at least 48 CSS px. Both actual hands remain visible on completion.
 
 ## V0.1C.1 table and playtest lab
 
@@ -50,10 +59,11 @@ Repeated recipes are allowed with distinct physical cards. No positional scoring
 ## Tests
 
 ```sh
-node --test tests/rules.test.mjs tests/lab.test.mjs
+node --test tests/rules.test.mjs tests/lab.test.mjs tests/match.test.mjs
 python3 -m http.server 8765
 # Optional browser QA: install Playwright in a local development environment, then:
 node tests/browser.cjs
 ```
 
 For extended strategy simulations: `node tests/strategy-review.mjs`. Browser test accepts `TIPDOTS_URL` and `CHROMIUM_PATH` environment overrides. See [QA and balance notes](QA.md).
+

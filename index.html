@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="./assets/favicon-32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="./assets/favicon-48.png" sizes="48x48">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" sizes="180x180">
-<link rel="stylesheet" href="./style.css?v=0.1c1">
+<link rel="stylesheet" href="./style.css?v=0.1d1">
 </head>
 <body>
 <header class="masthead">
@@ -36,11 +36,18 @@
 </header>
 <main>
   <section class="heading" aria-label="Game information">
-    <div><p class="eyebrow">PLAYABLE PREVIEW · V0.1C.1</p><h1>Trouble is opportunity.</h1><p class="intro">Make combinations. Turn trouble into Dots.</p></div>
+    <div><p class="eyebrow">PLAYABLE PREVIEW · V0.1D.1</p><h1 id="page-heading">Trouble is opportunity.</h1><p class="intro">Make combinations. Turn trouble into Dots.</p></div>
     <button class="secondary guide-button" id="guide">Dot guide</button>
   </section>
-  <div id="game" aria-label="Card table"></div>
-  <div class="under-table"><button class="text-button" id="hints" aria-pressed="false">Recipe hints: off</button><button class="text-button" id="rules">How to play</button><button class="text-button" id="restart">Restart hole</button></div>
+  <section id="mode-picker" class="mode-picker" aria-label="Choose a game">
+    <button id="resume-match" class="mode-option resume" hidden><span><strong>Resume Play 9</strong><small id="resume-detail"></small></span><span aria-hidden="true">›</span></button>
+    <button class="mode-option" data-mode="quick"><span><strong>Quick Hole</strong><small>One hole against the computer</small></span><span aria-hidden="true">›</span></button>
+    <button class="mode-option main-mode" data-mode="match"><span><strong>Play 9</strong><small>Match play · Up to nine holes</small></span><span aria-hidden="true">›</span></button>
+    <button class="text-button" id="welcome-rules">How to play</button>
+  </section>
+  <div id="game" aria-label="Card table" hidden></div>
+  <div class="under-table" id="game-controls" hidden><button class="text-button" id="hints" aria-pressed="false">Recipe hints: off</button><button class="text-button" id="rules">How to play</button><button class="text-button" id="restart">Restart hole</button><button class="text-button" id="menu">Menu</button></div>
+  <p id="save-status" class="save-status" role="status" hidden></p>
   <footer><a href="./lab.html">Playtest lab</a><br>The Irish Par · Golf. Beyond the Course.</footer>
 </main>
 <dialog id="guide-dialog" aria-labelledby="guide-title"><div class="dialog-header"><h2 id="guide-title">Dot guide</h2><button class="icon-btn" data-close aria-label="Close guide">×</button></div><div class="dialog-content" id="guide-body"></div></dialog>
@@ -48,8 +55,10 @@
   <p>Earn the most net Dots by combining your six cards. Two start face up.</p>
   <ol class="steps"><li><strong>Draw.</strong> Take a mystery card from the deck or the known top discard.</li><li><strong>Swap or reveal.</strong> Tap any of your cards to swap it with the drawn card. A swap turns the incoming card face up. If you drew from the deck, you may instead reject it and reveal one hidden card. A card from the discard pile must be swapped.</li><li><strong>Make combinations.</strong> Cards can pair up anywhere in your hand. Each physical card is used at most once; the game finds the best legal score.</li><li><strong>Finish.</strong> First to reveal six cards locks their hand. The opponent gets one final turn unless they have already reached eight turns. Unrevealed cards turn over and count at the end. Most net Dots wins; ties halve the hole.</li></ol>
   <p>Unused position and skill cards are worth zero. Unused trouble incurs its printed penalty. Recovery recipes replace that penalty with their listed net Dots.</p>
-  <p class="muted">This is a standalone one-hole preview, with a basic opponent and a provisional eight-turn limit per player. Nothing is posted or shared.</p>
+  <h3>Play 9</h3><p>Win a hole by earning more Dots. Equal Dots halve the hole. A fresh deck is shuffled every hole and the first player alternates. Win when your lead exceeds the holes remaining, or finish ahead after nine. All square after nine is a halved match. Total Dots are shown for reference only.</p>
+  <p class="muted">Play 9 saves on this device. No sign-in, posting or sharing.</p>
 </div></dialog>
+<dialog id="scorecard-dialog" aria-labelledby="scorecard-title"><div class="dialog-header"><h2 id="scorecard-title">Match scorecard</h2><button class="icon-btn" data-close aria-label="Close scorecard">×</button></div><div class="dialog-content" id="scorecard-body"></div></dialog>
 <dialog id="products-dialog" aria-labelledby="products-title"><div class="dialog-header"><h2 id="products-title">Explore The Irish Par</h2><button class="icon-btn" data-close aria-label="Close products">×</button></div><div class="dialog-content product-links">
   <a href="https://www.theirishpar.com/">The Irish Par <small>Golf. Beyond the Course.</small></a>
   <h3>TIP Games</h3>
@@ -62,6 +71,7 @@
   <a href="https://gavinolearygh.github.io/TIP9_v0.1/">TIP9 <small>Swing &amp; Skill</small></a>
 </div></dialog>
 <noscript><p>TIPDots requires JavaScript to play.</p></noscript>
-<script type="module" src="./app.mjs?v=0.1c1"></script>
+<script type="module" src="./app.mjs?v=0.1d1"></script>
 </body>
 </html>
+

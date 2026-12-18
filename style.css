@@ -45,3 +45,103 @@ footer a{display:inline-flex;align-items:center;justify-content:center;min-heigh
 .draw-in,.slot-enter,.discard-enter{animation:card-enter .2s ease-out both}
 @media(max-width:449px){main{padding-top:16px}.heading{margin-bottom:12px}.player-grid .playing-card{aspect-ratio:auto;height:88px;min-height:88px}.player-grid .card-symbol{font-size:27px}.player-grid .card-name{font-size:13px}.player-grid .card-category{font-size:9px}.middle{margin:9px 0}.table-top{margin-bottom:8px}.seat-name{font-size:14px}.seat-name small{font-size:10px}.visible-score{font-size:11px}.visible-score strong{font-size:15px}.ended .player-grid .playing-card{height:76px;min-height:76px}.ended .player-grid .card-symbol{font-size:23px}.result-center{padding:10px}.result-center h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+
+/* V0.1D.1 — mode entry, match progression and explicit card decisions. */
+[hidden]{display:none!important}
+.mode-picker{display:grid;gap:12px;margin:18px 0}
+.mode-option{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;padding:17px 16px;min-height:84px;border:1px solid #9aaca0;border-radius:12px;background:white;color:var(--heritage)}
+.mode-option strong{font-size:20px;line-height:1.2;display:block}
+.mode-option small{display:block;font-size:13px;color:var(--sage);margin-top:5px}
+.mode-option>span:last-child{font-size:26px}
+.mode-option.main-mode{background:var(--heritage);color:white;border-color:var(--heritage)}
+.mode-option.main-mode small{color:#dbeadd}
+.mode-option.resume{background:#eef5f0;border:2px solid var(--green)}
+body.playing .heading{margin-bottom:10px}
+body.playing .heading .intro{display:none}
+body.playing .heading .eyebrow{font-size:10px;margin-bottom:2px;letter-spacing:.035em}
+body.playing .heading h1{font-size:21px}
+body.playing main{padding-top:12px}
+.match-bar{margin-bottom:9px;border-bottom:1px solid #6f947f;padding-bottom:9px}
+.match-bar-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hole-label{display:block;font-size:12px;color:#d1e4d7}
+.match-standing{font-size:21px;line-height:1.15;display:block;color:#fff}
+.scorecard-button{color:white;background:transparent;border:1px solid #a2c5b1;border-radius:8px;padding:8px 11px;font-weight:700;font-size:12px;white-space:nowrap}
+.match-progress{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-top:7px}
+.match-cell{height:25px;display:grid;place-items:center;border-radius:4px;background:#24513c;color:#dbeadd;font-size:11px;font-weight:750}
+.match-cell.won{background:#dcebd9;color:#073e28}
+.match-cell.lost{background:#f7e9e5;color:#8a332c}
+.match-cell.halved{background:#789383;color:#071e15}
+.match-cell.current{background:var(--gold);color:var(--forest);outline:1px solid var(--gold);outline-offset:1px}
+.match-table .table-top{font-size:12px;padding-bottom:6px;margin-bottom:7px}
+.move-area{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;min-height:204px;padding:7px 0;margin:9px 0}
+.move-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:13px;line-height:1.2}
+.move-head strong{color:white}
+.move-head span{font-size:11px;color:#d1e4d7;text-align:right}
+.move-area .piles,.move-area .pending-layout{min-height:128px;height:auto;flex:1;align-items:center}
+.move-area .pile{min-height:126px;justify-content:center}
+.move-area .pile .playing-card{height:84px;width:72px;gap:3px}
+.move-area .pile .card-symbol{font-size:25px}
+.move-area .pile .card-name{font-size:11px}
+.move-area .pile .card-category{font-size:8px}
+.move-area .pile-label{font-size:12px}
+.move-area .pending-layout{justify-content:center;gap:12px}
+.drawn-card{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}
+.drawn-card small{color:#d1e4d7;text-align:center;font-size:11px}
+.drawn-card .playing-card{width:82px;height:100px}
+.pending-actions{flex:1;max-width:250px;gap:5px;min-width:0}
+.pending-actions .choice{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:48px;width:100%;border-radius:7px;border:1px solid #a2c5b1;background:transparent;color:#fff;padding:5px 8px;text-align:left}
+.pending-actions .choice strong{font-size:13px;line-height:1.25}
+.pending-actions .choice small{font-size:11px;color:#dbeadd;line-height:1.2}
+.pending-actions .choice.chosen{color:var(--forest);background:var(--gold);border-color:var(--gold)}
+.pending-actions .choice.chosen small{color:#173c2a}
+.choice-note{font-size:11px;line-height:1.3}
+.move-instruction{font-size:12px;line-height:1.4;min-height:34px;color:#fff;padding:6px 8px;background:#153f2e;border-radius:6px;margin-top:auto}
+.reveal-mode .player-grid .playing-card:disabled:not(.back){opacity:.6}
+.move-history{margin-top:8px;font-size:11px;line-height:1.3;color:#d1e4d7;display:grid;gap:3px}
+.hole-match-result{background:#e2eddf;border-radius:7px;margin:8px 0 0;padding:8px}
+.hole-match-result strong{display:block;font-size:18px;color:var(--heritage)}
+.hole-match-result small{font-size:12px;color:var(--sage)}
+.scorecard-summary{text-align:center;border-radius:10px;background:var(--soft);padding:14px;color:var(--heritage)}
+.scorecard-summary>strong{font-size:24px}
+.scorecard-summary p{font-size:12px;margin:5px 0 10px}
+.scorecard-record{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.scorecard-record span{background:white;border-radius:7px;padding:6px;font-size:12px}
+.scorecard-record b{display:block;font-size:20px}
+.match-scorecard{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.match-scorecard th,.match-scorecard td{border-bottom:1px solid var(--line);padding:9px 5px;text-align:right}
+.match-scorecard th:first-child{text-align:left}
+.match-scorecard thead{color:var(--sage);font-size:12px}
+.match-scorecard tbody th{font-weight:600}
+.match-scorecard .winner-score{color:var(--green);font-weight:800;background:#eef5f0}
+.scorecard-total{font-weight:800;color:var(--heritage)}
+.save-status{font-size:12px;color:var(--danger);margin:8px 0}
+.under-table{gap:2px;flex-wrap:wrap}
+.under-table .text-button{padding-inline:5px}
+@media(max-width:449px){
+ body.playing main{padding-top:10px}
+ body.playing .heading{margin-bottom:8px}
+ .table{padding:10px}
+ .table-top{padding-bottom:6px}
+ .match-bar{margin-bottom:7px;padding-bottom:7px}
+ .match-bar-top{gap:4px}
+ .match-standing{font-size:19px}
+ .match-cell{height:22px}
+ .opponent-grid{gap:4px}
+ .opponent-grid .playing-card{height:58px}
+ .opponent-grid .card-name{font-size:10px}
+ .score-chips{margin-top:5px;gap:3px;font-size:10px;min-height:20px}
+ .earned,.penalty-chip,.no-dots{padding:3px 4px}
+ .player-grid .playing-card{height:79px;min-height:79px}
+ .player-grid .card-symbol{font-size:24px}
+ .move-area{min-height:190px;margin:7px 0;padding:6px 0;gap:5px}
+ .move-area .piles,.move-area .pending-layout{min-height:120px}
+ .move-area .pile{min-height:120px}
+ .drawn-card .playing-card{height:95px;width:74px}
+ .pending-actions .choice{padding-inline:6px}
+ .move-instruction{font-size:11px;min-height:32px}
+ .move-history{font-size:10px}
+ .final-banner{padding:5px 7px;margin-bottom:7px}
+ .ended .player-grid .playing-card{height:76px;min-height:76px}
+}
+@media(max-width:359px){.opponent-grid{gap:3px}.opponent-grid .card-name{font-size:9px}.move-area .pending-layout{gap:8px}.pending-actions .choice strong{font-size:12px}.pending-actions .choice small{font-size:10px}.heading h1{font-size:20px}.match-scorecard{font-size:12px}.match-scorecard th,.match-scorecard td{padding:8px 3px}}

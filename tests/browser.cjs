@@ -7,7 +7,7 @@ const assert=require('node:assert/strict');
   const url=process.env.TIPDOTS_URL||'http://127.0.0.1:8765/';
   const sizes=[[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]];
   for(const [width,height] of sizes){
-    await page.setViewportSize({width,height});await page.goto(url);await page.waitForSelector('.player-grid');
+    await page.setViewportSize({width,height});await page.goto(url);await page.locator('[data-mode=quick]').click();await page.waitForSelector('.player-grid');
     const metrics=await page.evaluate(()=>({width:innerWidth,actual:document.documentElement.scrollWidth,header:document.querySelector('.header-row').getBoundingClientRect().height+1,slots:document.querySelectorAll('.player-grid .playing-card').length,draw:document.querySelector('[data-draw=stock]').getBoundingClientRect().height,guide:document.querySelector('#guide').getBoundingClientRect().height}));
     assert.equal(metrics.actual,width,JSON.stringify(metrics));assert.equal(metrics.header,64);assert.equal(metrics.slots,6);assert.ok(metrics.draw>=48&&metrics.guide>=48);
     await page.locator('[data-draw=stock]').click();await page.waitForSelector('.pending-layout');
@@ -15,11 +15,11 @@ const assert=require('node:assert/strict');
     assert.equal(bounds.scroll,bounds.width);assert.ok(bounds.targets.every(n=>n>=48));
     console.log(width+'×'+height+' header 64px, no horizontal overflow, legal targets ≥48px');
   }
-  await page.setViewportSize({width:390,height:844});await page.goto(url);await page.waitForSelector('.player-grid');
+  await page.setViewportSize({width:390,height:844});await page.goto(url);await page.locator('[data-mode=quick]').click();await page.waitForSelector('.player-grid');
   await page.screenshot({path:'/tmp/tipdots-start.png',fullPage:true});
   await page.locator('#guide').click();assert.equal(await page.locator('#guide-dialog').evaluate(e=>e.open),true);assert.equal(await page.locator('.recipe').count(),7);await page.keyboard.press('Escape');assert.equal(await page.locator('#guide-dialog').evaluate(e=>e.open),false);assert.equal(await page.evaluate(()=>document.activeElement.id),'guide');
   await page.locator('#products').click();assert.equal(await page.locator('[aria-current=page]').textContent(),'TIPDots Current · Playable Preview');await page.keyboard.press('Escape');
-  await page.locator('[data-draw=stock]').click();await page.locator('#reject').click();assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),4);
+  await page.locator('[data-draw=stock]').click();await page.locator('#reject').click();assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),4);assert.match(await page.locator('.move-instruction').innerText(),/Tap a hidden card/);await page.locator('[data-choice=play]').click();assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),6);await page.locator('#reject').click();
   await page.locator('.player-grid button:not(:disabled)').first().click();await page.waitForTimeout(850);
   if(await page.locator('[data-draw=discard]:not(:disabled)').count()){
     await page.locator('[data-draw=discard]').click();assert.equal(await page.locator('#reject').count(),0);await page.locator('.player-grid button.back:not(:disabled)').first().click();await page.waitForTimeout(850);
@@ -42,7 +42,26 @@ const assert=require('node:assert/strict');
   const deal=await page.locator('.player-grid').innerText();
   assert.match(await page.locator('#lab-note').innerText(),/2026.*Patient strategist/);
   await page.locator('#lab-settings button').click();assert.equal(await page.locator('.player-grid').innerText(),deal);
-  await page.goto(url);await page.waitForSelector('.player-grid');assert.equal(await page.locator('#lab-settings').count(),0);
+  await page.goto(url);await page.locator('[data-mode=quick]').click();await page.waitForSelector('.player-grid');assert.equal(await page.locator('#lab-settings').count(),0);
+  await page.locator('#menu').click();await page.locator('[data-mode=match]').click();
+  await page.locator('[data-draw=stock]:not(:disabled)').waitFor();
+  await page.locator('[data-draw=stock]').click();
+  const pending=await page.locator('.drawn-card').innerText(),hand=await page.locator('.player-grid').innerText();
+  await page.reload();await page.locator('#resume-match').click();
+  assert.equal(await page.locator('.drawn-card').innerText(),pending);assert.equal(await page.locator('.player-grid').innerText(),hand);
+  for(let turn=0;turn<144&&!await page.locator('#finish-scorecard').count();turn++){
+    if(await page.locator('#next-hole').count()){await page.locator('#next-hole').click();continue;}
+    const ready=page.locator('[data-draw=stock]:not(:disabled),.player-grid button:not(:disabled),#next-hole,#finish-scorecard').first();
+    await ready.waitFor({state:'visible'});
+    if(await page.locator('[data-draw=stock]:not(:disabled)').count()){await page.locator('[data-draw=stock]').click();}
+    else if(await page.locator('.player-grid button.back:not(:disabled)').count()){await page.locator('.player-grid button.back:not(:disabled)').first().click();}
+    else if(await page.locator('.player-grid button:not(:disabled)').count()){await page.locator('.player-grid button:not(:disabled)').first().click();}
+  }
+  await page.locator('#finish-scorecard').click();assert.equal(await page.locator('#scorecard-dialog').evaluate(e=>e.open),true);
+  assert.equal(await page.locator('.match-scorecard tbody tr').count(),10);assert.match(await page.locator('.scorecard-summary').innerText(),/wins|win |halved/);
+  await page.locator('[aria-label="Close scorecard"]').click();await page.locator('#menu').click();
+  assert.match(await page.locator('#resume-match').innerText(),/View last match/);
   assert.deepEqual(errors,[]);console.log('PASS: guide and product menu, Escape/focus return, stock reject-reveal, discard swap, end results, replay, no JS console errors');
   await browser.close();
 })().catch(e=>{console.error(e);process.exit(1);});
+
