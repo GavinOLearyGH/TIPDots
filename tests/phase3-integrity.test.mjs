@@ -1,13 +1,17 @@
 import test from "node:test";import assert from "node:assert/strict";import {readFile} from "node:fs/promises";import {createHash} from "node:crypto";
 import {validateRegistry,menuModel,destination} from "../vendor/tipcore-0.1.0/registry/registry.mjs";
 import {registry} from "../vendor/tipcore-0.1.0/registry/products.generated.mjs";
-const files=[{"path":"course-rules.mjs","sha":"12727a05be4339f158111dc092d0b5096912c1f2"},{"path":"engine.mjs","sha":"922a41c8d0cb889e3e390f5eee4e84c9eb4a8bab"},{"path":"lab-course-trials.mjs","sha":"e26bcf1cef99e1d35e2bae973cf90a35f07eca35"},{"path":"lab-review.mjs","sha":"6503eb1d67e2b853a7555833534864e871bfa5e9"},{"path":"lab-strategies.mjs","sha":"41483ad6c9c37e885cd5ac20c522fbfa51a37cd4"},{"path":"lab-trials.mjs","sha":"dbe49c4edaa1060372365a53f704a0676cd79621"},{"path":"match.mjs","sha":"8edf94a39e3d7d2b3b61667f80f51cdccd5b9922"},{"path":"pile-interaction.mjs","sha":"ac152064cb3f86e8b169b3a5cff55daab7a43a87"},{"path":"score-explanation.mjs","sha":"77f62eb61ed65b8ce129a8cb3f402f25186c0c41"},{"path":"style.css","sha":"36257dc9a49bc84bb7e6712a5d0f39d64da4466c"}];
-const baseApp="c0767c4008150153715bbf8d68d28350b55dc574";
-const removedGuard="document.querySelector('#products-dialog').addEventListener('click',e=>{if(e.target.closest('a')&&game&&mode!=='match'&&game.phase!=='ended'&&!confirm('Leave this hole? Progress in this preview is not saved.'))e.preventDefault();});\n";
+const files=[{"path":"course-rules.mjs","sha":"12727a05be4339f158111dc092d0b5096912c1f2"},{"path":"engine.mjs","sha":"922a41c8d0cb889e3e390f5eee4e84c9eb4a8bab"},{"path":"lab-course-trials.mjs","sha":"e26bcf1cef99e1d35e2bae973cf90a35f07eca35"},{"path":"lab-review.mjs","sha":"6503eb1d67e2b853a7555833534864e871bfa5e9"},{"path":"lab-strategies.mjs","sha":"41483ad6c9c37e885cd5ac20c522fbfa51a37cd4"},{"path":"lab-trials.mjs","sha":"dbe49c4edaa1060372365a53f704a0676cd79621"},{"path":"match.mjs","sha":"8edf94a39e3d7d2b3b61667f80f51cdccd5b9922"},{"path":"pile-interaction.mjs","sha":"ac152064cb3f86e8b169b3a5cff55daab7a43a87"},{"path":"score-explanation.mjs","sha":"77f62eb61ed65b8ce129a8cb3f402f25186c0c41"}];
 const read=p=>readFile(new URL("../"+p,import.meta.url));
 const gitSha=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
 for(const f of files)test("unchanged engine/table source "+f.path,async()=>assert.equal(gitSha(await read(f.path)),f.sha));
-test("app difference is strictly legacy menu wiring removal",async()=>{const app=(await read("app.mjs")).toString();const reconstructed=app.replace("['guide','rules']","['guide','rules','products']").replace("document.querySelector('#restart').addEventListener",removedGuard+"document.querySelector('#restart').addEventListener");assert.equal(gitSha(Buffer.from(reconstructed)),baseApp)});
+// The presentation layer is now deliberately updated for V0.1H.3; the original
+// immutable rules and pinned TIPCore historical checks above/below still apply.
+test("H3 retains the H1 table CSS before the appended portrait refinement",async()=>{
+ const css=(await read("style.css")).toString(), boundary=css.indexOf("\n/* V0.1H.3");
+ assert.ok(boundary>0);assert.equal(gitSha(Buffer.from(css.slice(0,boundary))),"36257dc9a49bc84bb7e6712a5d0f39d64da4466c");
+});
+test("reviewed H3 app presentation source",async()=>assert.equal(gitSha(await read("app.mjs")),"b85970b098a334cc470637abab83baebe27916c7"));
 const pin=JSON.parse((await read("vendor/tipcore-0.1.0/PIN.json")).toString());
 for(const f of [...pin.files,...pin.existingAssets])test("TIPCore pinned source "+f.path,async()=>assert.equal(gitSha(await read(f.path)),f.gitBlobSha));
 test("local registry generated exactly from pinned JSON",async()=>{assert.deepEqual(registry,JSON.parse((await read("vendor/tipcore-0.1.0/registry/products.json")).toString()));assert.deepEqual(validateRegistry(registry),[])});

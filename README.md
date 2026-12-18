@@ -1,6 +1,6 @@
 # TIPDots — The Card Table
 
-**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1H.2 (TIPCore navigation pilot; gameplay V0.1H.1) (original V0.1A/B hole engine, Play 1, Play 3, Play 6, par-36 Play 9 and playtest lab).
+**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1H.3 (portrait card table; TIPCore 0.1.3 navigation) (original V0.1A/B hole engine, Play 1, Play 3, Play 6, par-36 Play 9 and playtest lab).
 
 [GitHub Pages preview](https://gavinolearygh.github.io/TIPDots/)
 
@@ -13,6 +13,14 @@ Open `index.html` through a static HTTP server. No build, server, sign-in, datab
 - First hand with six revealed cards locks. Other player gets exactly one final turn unless at the eight-turn limit. If both reach eight, reveal and score. Higher net Dots wins; ties halve the hole.
 - The scoring engine finds the best non-overlapping recipes. A matched trouble card's penalty is replaced with the recipe's listed net value. Unused trouble is negative; other unused cards are zero. Dots are not golf strokes.
 - The score shown during play is for **visible cards only**, not the final score.
+
+## V0.1H.3 — Portrait card table
+
+- Both players use identical centered portrait cards, with vertically arranged symbols and names, preserved hidden-card backs, trouble penalties and combination markers.
+- The opponent is named **TIP** in the table, recent moves, scorecard, rules-facing labels and results. Internal opponent identifiers and algorithms are unchanged.
+- Draw and Active Piles remain adjacent and stationary. Hold is only rendered when the existing legality predicate permits it, on the right of the Active Pile.
+- Card width follows fitted height, with a minimum 48 × 60 px hand target; the universal header and opt-in hints remain. Very short or magnified windows use natural scroll rather than clipping the cards. Guide and scorecard can scroll independently.
+- All 72 cards, eight scoring recipes, course rules, game modes, saved matches, legal actions and pinned TIPCore 0.1.3 files are preserved.
 
 ## V0.1H.1 — Single-screen symmetrical table
 

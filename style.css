@@ -332,3 +332,50 @@ body.table-focus .equal-route summary{min-height:48px;line-height:48px}
  body.table-focus .match-cell{height:15px}
  body.table-focus .move-history{min-height:26px;margin-top:3px}
 }
+
+/* V0.1H.3 — portrait card faces, identical centered hands, adjacent physical piles.
+   Height drives width so fitTable retains portrait geometry and >=48px targets. */
+:root{
+ --hand-h:clamp(60px,calc((100dvh - 390px)/4),84px);
+ --pile-h:clamp(60px,10dvh,88px);
+}
+.table{
+ --hand-card-w:max(48px,calc(var(--fit-card,var(--hand-h)) * .79));
+ --pile-card-w:max(48px,calc(var(--fit-pile,var(--pile-h)) * .78));
+}
+.player-grid,.opponent-grid{
+ grid-template-columns:repeat(3,var(--hand-card-w));justify-content:center;gap:6px;
+}
+.player-grid .playing-card,.opponent-grid .playing-card,.ended .player-grid .playing-card,
+.player-grid .playing-card.matched,.opponent-grid .playing-card.matched{
+ flex-direction:column;gap:3px;padding:12px 2px 3px;
+ border-radius:6px;line-height:1.05;justify-content:center;
+}
+.player-grid .card-symbol,.opponent-grid .card-symbol,
+.player-grid .back .card-symbol,.opponent-grid .back .card-symbol,.ended .player-grid .card-symbol{
+ font-size:clamp(16px,calc(var(--fit-card,var(--hand-h)) * .30),25px);
+ line-height:1;flex:none;
+}
+.player-grid .card-name,.opponent-grid .card-name,
+.player-grid .back .card-name,.opponent-grid .back .card-name{
+ font-size:clamp(10px,calc(var(--fit-card,var(--hand-h)) * .16),12px);
+ line-height:1.05;overflow-wrap:normal;white-space:normal;text-align:center;
+}
+.player-grid .card-penalty,.opponent-grid .card-penalty{font-size:10px;top:3px;left:3px}
+.player-grid .group-tag,.opponent-grid .group-tag{right:2px;top:2px}
+.player-grid .playing-card.back,.opponent-grid .playing-card.back{padding-top:3px}
+.pile-table .piles{
+ grid-template-columns:minmax(0,1fr) max(72px,var(--pile-card-w)) max(72px,var(--pile-card-w)) minmax(0,1fr);
+ grid-template-areas:". draw active hold";gap:6px;align-items:center;
+}
+.pile-table .pile-stack,.pile-table .pile .playing-card{width:var(--pile-card-w)}
+.pile-table .pile .playing-card{padding:10px 2px 3px}
+.pile-table .pile-label{font-size:11px}
+.pile-table .hold-button{min-width:48px;max-width:68px}
+.pile-table .hold-row{justify-content:flex-start;width:auto;justify-self:center}
+@media(max-height:690px) and (orientation:portrait){
+ body.table-focus{--hand-h:clamp(60px,calc((100dvh - 387px)/4),72px);--pile-h:clamp(60px,10dvh,72px)}
+ body.table-focus .player-grid,body.table-focus .opponent-grid{gap:4px}
+ body.table-focus .table{padding:6px}
+}
+.player-grid .card-name,.opponent-grid .card-name{overflow-wrap:anywhere}

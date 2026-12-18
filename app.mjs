@@ -89,11 +89,11 @@ function seat(i,effect,interaction){
     result=game.phase==='ended'?game.results[i]:scoreHand(shown,game.ruleset), groups=new Map(),
     allowed=new Map(interaction.slots.map(a=>[a.index,a.type]));
   result.recipes.forEach((r,j)=>r.cardIds.forEach(id=>groups.set(id,{letter:String.fromCharCode(65+j),name:r.name})));
-  return '<section aria-label="'+(own?'Your':'Computer')+' hand"><div class="seat-head"><div class="seat-name">'+(own?'You':'Computer')+' <small>'+revealCount(p)+'/6 revealed'+(game.phase!=='ended'&&game.finisher===i?' · locked':'')+'</small></div><span class="visible-score">'+(game.phase==='ended'?'Final Dots':'Visible Dots')+' <strong>'+signed(result.total)+'</strong></span></div><div class="'+(own?'player-grid':'opponent-grid')+'">'+p.slots.map((s,index)=>face(s.card,{hidden:!s.revealed,group:s.revealed?groups.get(s.card.id):null,button:own,index,enabled:own&&allowed.has(index),action:own?(allowed.get(index)||''):'',effect:effect==='deal'?'deal-in':effect==='move'&&game.lastMove?.player===i&&game.lastMove?.index===index?'slot-enter':'',delay:index*24})).join('')+'</div>'+scoreChips(result)+equalRoute(shown,result)+(own?hintPanel(shown):'')+'</section>';
+  return '<section aria-label="'+(own?'Your':'TIP')+' hand"><div class="seat-head"><div class="seat-name">'+(own?'You':'TIP')+' <small>'+revealCount(p)+'/6 revealed'+(game.phase!=='ended'&&game.finisher===i?' · locked':'')+'</small></div><span class="visible-score">'+(game.phase==='ended'?'Final Dots':'Visible Dots')+' <strong>'+signed(result.total)+'</strong></span></div><div class="'+(own?'player-grid':'opponent-grid')+'">'+p.slots.map((s,index)=>face(s.card,{hidden:!s.revealed,group:s.revealed?groups.get(s.card.id):null,button:own,index,enabled:own&&allowed.has(index),action:own?(allowed.get(index)||''):'',effect:effect==='deal'?'deal-in':effect==='move'&&game.lastMove?.player===i&&game.lastMove?.index===index?'slot-enter':'',delay:index*24})).join('')+'</div>'+scoreChips(result)+equalRoute(shown,result)+(own?hintPanel(shown):'')+'</section>';
 }
 function moveText(m){
   if(!m)return '';
-  const who=m.player===0?'You':'Computer';
+  const who=m.player===0?'You':'TIP';
   if(m.type==='hold')return who+': held · discarded '+cardName(m.outgoing)+'.';
   if(m.type==='swap')return who+': played '+cardName(m.incoming)+' · discarded '+cardName(m.outgoing)+'.';
   return who+': discarded '+cardName(m.outgoing)+' · revealed '+cardName(m.revealed)+'.';
@@ -107,8 +107,7 @@ function middle(effect,view){
   const showPending=effect==='draw'&&view.pending&&game.source==='stock';
   const cardEffect=showPending?'active-flip':effect==='move'?'discard-enter':'';
   const activeCard=active?face(active,{effect:cardEffect}):null;
-  const holdWindow=game.trial?.holdOnce&&revealCount(game.players[0])===5&&game.finisher===null&&game.players[0].turns<game.maxTurns-1;
-  const holdControl=holdWindow?'<div class="hold-row">'+(view.human&&canHold(game)&&!view.selected?'<button type="button" class="hold-button" id="hold" aria-label="Hold once — discard without revealing">Hold</button>':'<span class="hold-status">'+(holdsUsed(game,0)?'Hold used':view.pending&&game.source==='discard'?'Hold unavailable on Active Pile':view.human&&!view.pending?'Hold available after draw':'')+'</span>')+'</div>':'';
+  const holdControl=view.human&&canHold(game)&&!view.selected?'<div class="hold-row"><button type="button" class="hold-button" id="hold" aria-label="Hold once — discard without revealing">Hold</button></div>':'';
   return '<section class="middle move-area pile-table" aria-label="Play area"><div class="piles">'+
     '<button type="button" class="pile draw-pile" data-draw="stock" aria-describedby="pile-instruction" aria-label="Draw from Draw Pile, '+game.stock.length+' cards remaining" '+(view.draw?'':'disabled')+'>'+stack(face(null,{hidden:true,deck:true}),game.stock.length)+'<span class="pile-label">Draw Pile</span><span class="pile-count">'+game.stock.length+' cards</span></button>'+
     '<button type="button" class="pile active-pile'+(view.selected?' selected':'')+'" data-active-pile data-draw="discard" aria-describedby="pile-instruction" aria-label="'+esc(activeLabel)+'"'+activeAttrs+' '+(activeEnabled?'':'disabled')+'>'+stack(activeCard,view.activeCount)+'<span class="pile-label">Active Pile</span><span class="pile-count'+(view.selected?' active-selected':view.pending?' active-unselected':'')+'">'+(view.selected?'✓ Selected':view.pending?'Tap to select':'&nbsp;')+'</span></button>'+
@@ -121,24 +120,24 @@ function matchBar(turnText,active){
   const label=r?(r.point>0?'won':r.point<0?'lost':'halved'):i===hole-1&&!st.complete?'current':'not played';
   return '<span class="match-cell '+cls+'" aria-label="Hole '+(i+1)+': '+label+'">'+(r?(r.point>0?'W':r.point<0?'L':'H'):i+1)+'</span>';
  }).join('');
- return '<div class="match-bar"><div class="match-bar-top"><div><span class="hole-label">Hole '+hole+' of '+savedMatch.length+(savedMatch.course===COURSE_ID?' · Par '+game.trial.par:savedMatch.ruleset==='classic'?' · Original rules':'')+'</span><strong class="match-standing">'+esc(st.complete?st.result:st.standing)+'</strong><span class="match-turn">'+esc(turnText)+' · '+esc(active)+'</span></div><button type="button" class="scorecard-button" id="scorecard">Scorecard</button></div><div class="match-progress" style="--match-length:'+savedMatch.length+'" aria-label="Match progress">'+cells+'</div></div>';
+ return '<div class="match-bar"><div class="match-bar-top"><div><span class="hole-label">Hole '+hole+' of '+savedMatch.length+(savedMatch.course===COURSE_ID?' · Par '+game.trial.par:savedMatch.ruleset==='classic'?' · Original rules':'')+'</span><strong class="match-standing">'+esc(st.complete?st.result.replace(/^Computer\b/,'TIP'):st.standing)+'</strong><span class="match-turn">'+esc(turnText)+' · '+esc(active)+'</span></div><button type="button" class="scorecard-button" id="scorecard">Scorecard</button></div><div class="match-progress" style="--match-length:'+savedMatch.length+'" aria-label="Match progress">'+cells+'</div></div>';
 }
 function updateScorecard(){
  if(mode!=='match')return;
  const st=matchStatus(savedMatch),rows=scorecardRows(savedMatch),course=savedMatch.course===COURSE_ID;
  document.querySelector('#scorecard-title').textContent='Play '+savedMatch.length+' scorecard'+(course?' · Par '+COURSE_PAR:'');
- document.querySelector('#scorecard-body').innerHTML='<div class="scorecard-summary"><strong>'+esc(st.complete?st.result:st.standing)+'</strong><p>'+st.rows.length+(st.rows.length===1?' hole':' holes')+' completed · '+(st.complete&&st.remaining?st.remaining+' unplayed · Match decided':st.remaining+' remaining')+'</p><div class="scorecard-record"><span><b>'+st.won+'</b> Won</span><span><b>'+st.halved+'</b> Halved</span><span><b>'+st.lost+'</b> Lost</span></div></div><table class="match-scorecard"><thead><tr><th scope="col">Hole</th>'+(course?'<th scope="col">Par</th>':'')+'<th scope="col">You</th><th scope="col">Computer</th><th scope="col">Match</th></tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+r.hole+'</th>'+(course?'<td>'+r.par+'</td>':'')+'<td class="'+(r.point===1?'winner-score':'')+'">'+(r.dots?signed(r.dots[0]):'—')+'</td><td class="'+(r.point===-1?'winner-score':'')+'">'+(r.dots?signed(r.dots[1]):'—')+'</td><td>'+standingText(r.lead)+'</td></tr>').join('')+'<tr class="scorecard-total"><th scope="row">Dots</th>'+(course?'<td>'+COURSE_PAR+'</td>':'')+'<td>'+signed(st.totals[0])+'</td><td>'+signed(st.totals[1])+'</td><td>—</td></tr></tbody></table><p class="muted">Holes won decide the match. Total Dots are for reference only.</p>';
+ document.querySelector('#scorecard-body').innerHTML='<div class="scorecard-summary"><strong>'+esc(st.complete?st.result.replace(/^Computer\b/,'TIP'):st.standing)+'</strong><p>'+st.rows.length+(st.rows.length===1?' hole':' holes')+' completed · '+(st.complete&&st.remaining?st.remaining+' unplayed · Match decided':st.remaining+' remaining')+'</p><div class="scorecard-record"><span><b>'+st.won+'</b> Won</span><span><b>'+st.halved+'</b> Halved</span><span><b>'+st.lost+'</b> Lost</span></div></div><table class="match-scorecard"><thead><tr><th scope="col">Hole</th>'+(course?'<th scope="col">Par</th>':'')+'<th scope="col">You</th><th scope="col">TIP</th><th scope="col">Match</th></tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+r.hole+'</th>'+(course?'<td>'+r.par+'</td>':'')+'<td class="'+(r.point===1?'winner-score':'')+'">'+(r.dots?signed(r.dots[0]):'—')+'</td><td class="'+(r.point===-1?'winner-score':'')+'">'+(r.dots?signed(r.dots[1]):'—')+'</td><td>'+standingText(r.lead)+'</td></tr>').join('')+'<tr class="scorecard-total"><th scope="row">Dots</th>'+(course?'<td>'+COURSE_PAR+'</td>':'')+'<td>'+signed(st.totals[0])+'</td><td>'+signed(st.totals[1])+'</td><td>—</td></tr></tbody></table><p class="muted">Holes won decide the match. Total Dots are for reference only.</p>';
 }
 function openScorecard(){updateScorecard();document.querySelector('#scorecard-dialog').showModal();}
 function resultPanel(){
-  const title=game.winner===null?'Hole halved':game.winner===0?'You win the hole':'Computer wins the hole';
+  const title=game.winner===null?'Hole halved':game.winner===0?'You win the hole':'TIP wins the hole';
   const reason=game.reason==='turn-limit'?'Turn limit reached · All cards counted':'Final turn complete · All cards counted';
-  const labStats=isLab?'<p class="lab-result">Seed '+settings.seed+' · '+esc(lab.PROFILES[settings.profile])+' · '+esc(RULESETS[settings.ruleset].name)+'<br>Par '+settings.par+' · Hold '+(settings.holdOnce?'once':'off')+' · Used: '+trial.holdsUsed(game,0)+' / '+trial.holdsUsed(game,1)+'<br>Turns: you '+game.players[0].turns+', computer '+game.players[1].turns+' · First finish: '+(game.finisher===null?'Neither':game.finisher===0?'You':'Computer')+'<br>Recipes: you '+game.results[0].recipes.length+', computer '+game.results[1].recipes.length+'</p>':'';
+  const labStats=isLab?'<p class="lab-result">Seed '+settings.seed+' · '+esc(lab.PROFILES[settings.profile])+' · '+esc(RULESETS[settings.ruleset].name)+'<br>Par '+settings.par+' · Hold '+(settings.holdOnce?'once':'off')+' · Used: '+trial.holdsUsed(game,0)+' / '+trial.holdsUsed(game,1)+'<br>Turns: you '+game.players[0].turns+', TIP '+game.players[1].turns+' · First finish: '+(game.finisher===null?'Neither':game.finisher===0?'You':'TIP')+'<br>Recipes: you '+game.results[0].recipes.length+', TIP '+game.results[1].recipes.length+'</p>':'';
   const st=mode==='match'?matchStatus(savedMatch):null;
-  const matchResult=st?'<div class="hole-match-result"><strong>'+esc(st.complete?st.result:st.standing)+'</strong><small>'+(st.complete?'Match complete':st.remaining+(st.remaining===1?' hole remaining':' holes remaining'))+'</small></div>':'';
+  const matchResult=st?'<div class="hole-match-result"><strong>'+esc(st.complete?st.result.replace(/^Computer\b/,'TIP'):st.standing)+'</strong><small>'+(st.complete?'Match complete':st.remaining+(st.remaining===1?' hole remaining':' holes remaining'))+'</small></div>':'';
   const paired=isLab?'<button class="primary" id="compare-deal">Try same deal · '+(settings.ruleset==='classic'?'Arnie':'Classic')+'</button>':'';
   const action=st?.complete?'<button class="primary" id="finish-scorecard">View match scorecard</button>': '<button class="'+(isLab?'secondary':'primary')+'" id="next-hole">'+(isLab?'Replay same deal':st?'Next hole · '+(hole+1)+' of '+savedMatch.length:'Play again')+'</button>';
-  return '<section class="result result-center" aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">'+title+'</h2><p class="reason">'+reason+'</p><div class="compact-totals"><span>You <strong>'+signed(game.results[0].total)+'</strong></span><span>Computer <strong>'+signed(game.results[1].total)+'</strong></span></div>'+matchResult+labStats+paired+action+'</section>';
+  return '<section class="result result-center" aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">'+title+'</h2><p class="reason">'+reason+'</p><div class="compact-totals"><span>You <strong>'+signed(game.results[0].total)+'</strong></span><span>TIP <strong>'+signed(game.results[1].total)+'</strong></span></div>'+matchResult+labStats+paired+action+'</section>';
 }
 function renderComparison(){
  if(!isLab)return;
@@ -154,7 +153,7 @@ function renderComparison(){
  const feedback=completed?'<fieldset class="trial-vote"><legend>Which was more enjoyable?</legend><div class="trial-vote-options">'+[['classic','Classic'],['arnie','Arnie'],['tie','No preference']].map(([v,label])=>'<button type="button" class="secondary" data-preference="'+v+'" aria-pressed="'+(pair.preference===v)+'">'+label+'</button>').join('')+'</div></fieldset><label class="trial-notes-label">Notes (optional)<textarea id="trial-notes" rows="2" maxlength="1000" placeholder="What influenced your decisions?">'+esc(pair.notes||'')+'</textarea></label>':'';
  const trials=review.trialRows(comparisons,settings).map(({par,holdOnce,row})=>'<tr><th scope="row">Par '+par+'</th><td>'+(holdOnce?'Once':'Off')+'</td><td>'+signed(row.scores[0])+' / '+signed(row.scores[1])+'</td><td>'+row.turns.join(' / ')+'</td><td>'+row.holds.join(' / ')+'</td></tr>').join('');
  panel.hidden=false;
- panel.innerHTML='<h2>Same-deal scoring comparison</h2><p class="lab-note">Par '+settings.par+' · Hold '+(settings.holdOnce?'once':'off')+' · Seed '+settings.seed+' · '+esc(lab.PROFILES[settings.profile])+' · '+(settings.starter===0?'You start':'Computer starts')+'</p><div class="comparison-grid">'+cols+'</div><p class="lab-note">Your Dots / computer Dots · same starting cards, different play.</p>'+feedback+'<button type="button" class="secondary" id="copy-review">Copy playtest feedback</button><p id="copy-status" role="status" class="lab-note"></p><textarea id="review-fallback" rows="5" aria-label="Playtest feedback to copy" readonly hidden></textarea><small class="lab-note">Results stay in this tab until reload or close. Nothing is posted.</small><h2>Hole trials · '+esc(RULESETS[settings.ruleset].name)+'</h2><p class="lab-note">Same seed, opponent and starter. You / computer.</p><table class="match-scorecard trial-table"><thead><tr><th scope="col">Hole</th><th scope="col">Hold</th><th scope="col">Dots</th><th scope="col">Turns</th><th scope="col">Holds used</th></tr></thead><tbody>'+trials+'</tbody></table>';
+ panel.innerHTML='<h2>Same-deal scoring comparison</h2><p class="lab-note">Par '+settings.par+' · Hold '+(settings.holdOnce?'once':'off')+' · Seed '+settings.seed+' · '+esc(lab.PROFILES[settings.profile])+' · '+(settings.starter===0?'You start':'TIP starts')+'</p><div class="comparison-grid">'+cols+'</div><p class="lab-note">Your Dots / TIP Dots · same starting cards, different play.</p>'+feedback+'<button type="button" class="secondary" id="copy-review">Copy playtest feedback</button><p id="copy-status" role="status" class="lab-note"></p><textarea id="review-fallback" rows="5" aria-label="Playtest feedback to copy" readonly hidden></textarea><small class="lab-note">Results stay in this tab until reload or close. Nothing is posted.</small><h2>Hole trials · '+esc(RULESETS[settings.ruleset].name)+'</h2><p class="lab-note">Same seed, opponent and starter. You / TIP.</p><table class="match-scorecard trial-table"><thead><tr><th scope="col">Hole</th><th scope="col">Hold</th><th scope="col">Dots</th><th scope="col">Turns</th><th scope="col">Holds used</th></tr></thead><tbody>'+trials+'</tbody></table>';
 }
 // Fit the actual rendered table to the dynamic browser viewport. Keep a natural
 // scroll fallback for unusually short or magnified windows rather than clip.
@@ -168,12 +167,12 @@ function fitTable(){
  if(!card)return;
  const overflow=()=>Math.max(0,document.querySelector('main').getBoundingClientRect().bottom+window.scrollY-height);
  let cardHeight=card.offsetHeight,pileHeight=pile?.offsetHeight??0;
- if(overflow()>1&&cardHeight>48){
-  cardHeight=Math.max(48,Math.floor(cardHeight-Math.ceil(overflow()/4)));
+ if(overflow()>1&&cardHeight>60){
+  cardHeight=Math.max(60,Math.floor(cardHeight-Math.ceil(overflow()/4)));
   body.style.setProperty('--fit-card',cardHeight+'px');
  }
- if(overflow()>1&&pileHeight>56){
-  body.style.setProperty('--fit-pile',Math.max(56,Math.floor(pileHeight-Math.ceil(overflow())))+'px');
+ if(overflow()>1&&pileHeight>60){
+  body.style.setProperty('--fit-pile',Math.max(60,Math.floor(pileHeight-Math.ceil(overflow())))+'px');
  }
 }
 if(!isLab){
@@ -182,11 +181,11 @@ if(!isLab){
 }
 function render({focus=false,effect=''}={}){
   if(!game)return;
-  const ended=game.phase==='ended',active=ended?'Complete':game.active===0?(game.finisher!==null?'Your final turn':'Your turn'):(game.finisher!==null?'Computer’s final turn':'Computer’s turn'),final=!ended&&game.finisher!==null;
+  const ended=game.phase==='ended',active=ended?'Complete':game.active===0?(game.finisher!==null?'Your final turn':'Your turn'):(game.finisher!==null?'TIP’s final turn':'TIP’s turn'),final=!ended&&game.finisher!==null;
   const view=pileInteraction(game,wantsSwap);
   const actions=ended?'':game.history.slice(-2).map(m=>'<p>'+esc(moveText(m))+'</p>').join('');
   const turnText=ended?'All cards counted':'Turn '+Math.min(game.players[game.active].turns+1,game.maxTurns)+'/'+game.maxTurns;
-  root.innerHTML='<div class="table'+(ended?' ended':'')+(mode==='match'?' match-table':'')+'">'+(mode==='match'?matchBar(turnText,active):'')+'<div class="table-top"><span>'+(mode==='match'?'':isLab?'Par '+settings.par+' · ':('Hole '+hole+' · '))+(ended?'All cards counted':'Turn '+Math.min(game.players[game.active].turns+1,game.maxTurns)+'/'+game.maxTurns)+'</span><span class="turn-indicator"><span class="turn-dot" aria-hidden="true"></span>'+active+'</span></div>'+(final?'<div class="final-banner" role="status">Final turn · '+(game.active===0?'Your last move':'Computer’s last move')+'</div>':'')+seat(1,effect,view)+middle(effect,view)+seat(0,effect,view)+(!ended?'<div class="move-history" aria-label="Recent moves">'+actions+'</div>':'')+'</div>';
+  root.innerHTML='<div class="table'+(ended?' ended':'')+(mode==='match'?' match-table':'')+'">'+(mode==='match'?matchBar(turnText,active):'')+'<div class="table-top"><span>'+(mode==='match'?'':isLab?'Par '+settings.par+' · ':('Hole '+hole+' · '))+(ended?'All cards counted':'Turn '+Math.min(game.players[game.active].turns+1,game.maxTurns)+'/'+game.maxTurns)+'</span><span class="turn-indicator"><span class="turn-dot" aria-hidden="true"></span>'+active+'</span></div>'+(final?'<div class="final-banner" role="status">Final turn · '+(game.active===0?'Your last move':'TIP’s last move')+'</div>':'')+seat(1,effect,view)+middle(effect,view)+seat(0,effect,view)+(!ended?'<div class="move-history" aria-label="Recent moves">'+actions+'</div>':'')+'</div>';
   renderComparison();
   root.classList.toggle('reveal-mode',view.pending&&!view.selected);
   document.querySelector('#restart').hidden=ended||mode==='match';
@@ -276,7 +275,7 @@ function syncLabForm(){
  const form=document.querySelector('#lab-settings');
  for(const name of ['seed','profile','starter','ruleset','par'])form.elements[name].value=settings[name];
  form.elements.holdOnce.value=settings.holdOnce?'once':'off';
- document.querySelector('#lab-note').textContent='Active deal: seed '+settings.seed+' · '+lab.PROFILES[settings.profile]+' · '+(settings.starter===0?'You start':'Computer starts')+' · '+RULESETS[settings.ruleset].name+' · Par '+settings.par+' · Hold '+(settings.holdOnce?'once':'off');
+ document.querySelector('#lab-note').textContent='Active deal: seed '+settings.seed+' · '+lab.PROFILES[settings.profile]+' · '+(settings.starter===0?'You start':'TIP starts')+' · '+RULESETS[settings.ruleset].name+' · Par '+settings.par+' · Hold '+(settings.holdOnce?'once':'off');
 }
 if(isLab){
  const form=document.querySelector('#lab-settings'),panel=document.querySelector('#lab-comparison');
@@ -302,7 +301,7 @@ if(isLab){
    panel.querySelectorAll('[data-preference]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.preference===pair.preference)));
   }
   if(b.id==='copy-review'){
-   const text=review.feedbackText(settings,pair,lab.PROFILES[settings.profile])+'\n\nHole trials · '+RULESETS[settings.ruleset].name+'\n'+review.trialRows(comparisons,settings).map(({par,holdOnce,row})=>'Par '+par+' · Hold '+(holdOnce?'once':'off')+' · Dots '+row.scores.map(signed).join(' / ')+' · Turns '+row.turns.join(' / ')+' · Holds '+row.holds.join(' / ')).join('\n'),status=panel.querySelector('#copy-status');
+   const text=review.feedbackText(settings,pair,lab.PROFILES[settings.profile]).replace(/\bComputer\b/g,'TIP')+'\n\nHole trials · '+RULESETS[settings.ruleset].name+'\n'+review.trialRows(comparisons,settings).map(({par,holdOnce,row})=>'Par '+par+' · Hold '+(holdOnce?'once':'off')+' · Dots '+row.scores.map(signed).join(' / ')+' · Turns '+row.turns.join(' / ')+' · Holds '+row.holds.join(' / ')).join('\n'),status=panel.querySelector('#copy-status');
    try{await navigator.clipboard.writeText(text);status.textContent='Copied. Paste your feedback into the TIPDots chat.';}
    catch{const fallback=panel.querySelector('#review-fallback');fallback.hidden=false;fallback.value=text;fallback.focus();fallback.select();status.textContent='Select and copy this feedback.';}
   }
