@@ -1,20 +1,27 @@
 # TIPDots — The Card Table
 
-**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1F (original V0.1A/B hole engine, Quick Hole, Play 9 and isolated lab).
+**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1F.1 (original V0.1A/B hole engine, Play 1, Play 3, Play 6, Play 9 and isolated lab).
 
 [GitHub Pages preview](https://gavinolearygh.github.io/TIPDots/)
 
-Open `index.html` through a static HTTP server. No build, server, sign-in, database, or other product integration is required. Quick Hole is unsaved. Play 9 is saved locally and can be resumed from the menu. No scores are posted.
+Open `index.html` through a static HTTP server. No build, server, sign-in, database, or other product integration is required. Play 1 is unsaved. One Play 3, Play 6 or Play 9 match is saved locally and can be resumed from the menu. No scores are posted.
 
 ## Play
 
-- Six cards each, two revealed, human vs basic computer. Quick Hole starts with the human; Play 9 randomly selects its first player. Subsequent holes alternate the starter.
+- Six cards each, two revealed, human vs basic computer. Play 1 starts with the human; matches randomly select their first player. Subsequent holes alternate the starter.
 - Choose the stock or face-up discard. Swap the drawn card with any slot (incoming card is revealed, replaced card is discarded). A stock draw can instead be rejected by revealing a hidden card; discard-pile draws must be swapped.
 - First hand with six revealed cards locks. Other player gets exactly one final turn unless at the eight-turn limit. If both reach eight, reveal and score. Higher net Dots wins; ties halve the hole.
 - The scoring engine finds the best non-overlapping recipes. A matched trouble card's penalty is replaced with the recipe's listed net value. Unused trouble is negative; other unused cards are zero. Dots are not golf strokes.
 - The score shown during play is for **visible cards only**, not the final score.
 
-## V0.1F — Eight standard Dots
+## V0.1F.1 — Four game lengths
+
+- **Play 1:** the original Quick Hole, with an immediate result and Play again. A replay is a new single hole and alternates the starter. It does not replace the saved match.
+- **Play 3, Play 6, Play 9:** match play over up to the selected number of holes. The chosen length determines the exact progress strip, scorecard, next-hole action, resume label, remaining holes and early-clinch threshold. All square at the end is halved; total Dots never break a tie.
+- The existing single local save slot is retained. New short matches use version 3 with explicit length and catalogue; previous v1/v2 nine-hole saves restore and serialize in their original formats without changing their scoring. Starting another match requires confirmation if the existing one is unfinished.
+- Play 18 deferred. All eight scoring recipes, 72-card deck, standard computer policy, draw/swap/reveal interactions, hole ending rules, and isolated lab settings are unchanged. No Tactician profile introduced.
+
+## V0.1F — Eight standard Dots (historical)
 
 - New Quick Hole and Play 9 games now include **Arnie (Rough + Recovery + Green, +2 net Dots)** alongside the original seven. No deck/recipe values, gameplay rules, base opponent algorithm or match-play format changed. Guides, visible points, hints and final results follow the active scoring catalogue.
 - Existing v1 Play 9 saves are original Classic scoring for all remaining holes. New v2 saves explicitly identify Arnie catalogue, using the same device storage key so old saves are discoverable. The original seven-Dot match is identified by “Original rules”; no historical result is rescored. The lab still compares Classic and Arnie. Programmatic `scoreHand` and `newHole` without a catalogue retain their legacy defaults for deterministic historical research; standard play explicitly selects `STANDARD_RULESET`.

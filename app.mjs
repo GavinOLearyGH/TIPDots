@@ -1,7 +1,7 @@
 import {TYPES,RULESETS,STANDARD_RULESET,recipesFor,newHole,act,playComputerTurn,scoreHand,visibleCards,revealCount,signed,seededRng} from './engine.mjs?v=0.1f';
 import {equalArnieRoute} from './score-explanation.mjs?v=0.1f';
 import {pileInteraction} from './pile-interaction.mjs?v=0.1f';
-import {createMatch,currentHole,advanceMatch,matchStatus,serializeMatch,restoreMatch,scorecardRows,standingText,SAVE_KEY} from './match.mjs?v=0.1f';
+import {createMatch,currentHole,advanceMatch,matchStatus,serializeMatch,restoreMatch,scorecardRows,standingText,SAVE_KEY} from './match.mjs?v=0.1f.1';
 const root=document.querySelector('#game');
 const isLab=document.body.dataset.mode==='lab';
 const lab=isLab?await import('./lab-strategies.mjs?v=0.1f'):null;
@@ -25,7 +25,7 @@ function updateStorageNotice(){
 function updateMenu(){
  const button=document.querySelector('#resume-match');if(!button)return;
  button.hidden=!savedMatch;
- if(savedMatch){const st=matchStatus(savedMatch);button.querySelector('strong').textContent=st.complete?'View last match':'Resume Play 9';document.querySelector('#resume-detail').textContent=(st.complete?st.result:'Hole '+st.hole+' of 9 · '+st.standing)+(savedMatch.ruleset==='classic'?' · Original rules':'');}
+ if(savedMatch){const st=matchStatus(savedMatch);button.querySelector('strong').textContent=st.complete?'View last match':'Resume Play '+savedMatch.length;document.querySelector('#resume-detail').textContent=(st.complete?'Play '+savedMatch.length+' · '+st.result:'Hole '+st.hole+' of '+savedMatch.length+' · '+st.standing)+(savedMatch.ruleset==='classic'?' · Original rules':'');}
  updateStorageNotice();
 }
 function showMenu(focus=false){
@@ -36,15 +36,15 @@ function showMenu(focus=false){
  if(focus)document.querySelector('[data-mode="quick"]').focus({preventScroll:true});
  window.scrollTo({top:0,behavior:'instant'});
 }
-function openGame(nextMode,resume=false){
+function openGame(nextMode,resume=false,length=9){
  clearTimeout(timer);timer=null;mode=nextMode;wantsSwap=false;
  if(mode==='match'){
-  if(!resume)savedMatch=createMatch();
+  if(!resume)savedMatch=createMatch({length});
   game=currentHole(savedMatch);hole=savedMatch.holes.length;starter=game.starter;persist();
  }else{hole=1;starter=0;game=makeHole(starter);}
  document.body.classList.add('playing','table-focus');document.querySelector('#mode-picker').hidden=true;
  root.hidden=false;document.querySelector('#game-controls').hidden=false;
- document.querySelector('#page-heading').textContent=mode==='match'?'Play 9':'Quick Hole';renderGuide();
+ document.querySelector('#page-heading').textContent=mode==='match'?'Play '+savedMatch.length:'Play 1';renderGuide();
  render({focus:true,effect:resume?'':'deal'});schedule();window.scrollTo({top:0,behavior:'instant'});
 }
 
@@ -108,16 +108,17 @@ function middle(effect,view){
 }
 function matchBar(){
  const st=matchStatus(savedMatch);
- const cells=Array.from({length:9},(_,i)=>{
+ const cells=Array.from({length:savedMatch.length},(_,i)=>{
   const r=st.rows[i],cls=r?(r.point>0?'won':r.point<0?'lost':'halved'):i===hole-1&&!st.complete?'current':'';
   const label=r?(r.point>0?'won':r.point<0?'lost':'halved'):i===hole-1&&!st.complete?'current':'not played';
   return '<span class="match-cell '+cls+'" aria-label="Hole '+(i+1)+': '+label+'">'+(r?(r.point>0?'W':r.point<0?'L':'H'):i+1)+'</span>';
  }).join('');
- return '<div class="match-bar"><div class="match-bar-top"><div><span class="hole-label">Hole '+hole+' of 9'+(savedMatch.ruleset==='classic'?' · Original rules':'')+'</span><strong class="match-standing">'+esc(st.complete?st.result:st.standing)+'</strong></div><button type="button" class="scorecard-button" id="scorecard">Scorecard</button></div><div class="match-progress" aria-label="Match progress">'+cells+'</div></div>';
+ return '<div class="match-bar"><div class="match-bar-top"><div><span class="hole-label">Hole '+hole+' of '+savedMatch.length+(savedMatch.ruleset==='classic'?' · Original rules':'')+'</span><strong class="match-standing">'+esc(st.complete?st.result:st.standing)+'</strong></div><button type="button" class="scorecard-button" id="scorecard">Scorecard</button></div><div class="match-progress" style="--match-length:'+savedMatch.length+'" aria-label="Match progress">'+cells+'</div></div>';
 }
 function updateScorecard(){
  if(mode!=='match')return;
  const st=matchStatus(savedMatch),rows=scorecardRows(savedMatch);
+ document.querySelector('#scorecard-title').textContent='Play '+savedMatch.length+' scorecard';
  document.querySelector('#scorecard-body').innerHTML='<div class="scorecard-summary"><strong>'+esc(st.complete?st.result:st.standing)+'</strong><p>'+st.rows.length+(st.rows.length===1?' hole':' holes')+' completed · '+(st.complete&&st.remaining?st.remaining+' unplayed · Match decided':st.remaining+' remaining')+'</p><div class="scorecard-record"><span><b>'+st.won+'</b> Won</span><span><b>'+st.halved+'</b> Halved</span><span><b>'+st.lost+'</b> Lost</span></div></div><table class="match-scorecard"><thead><tr><th scope="col">Hole</th><th scope="col">You</th><th scope="col">Computer</th><th scope="col">Match</th></tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+r.hole+'</th><td class="'+(r.point===1?'winner-score':'')+'">'+(r.dots?signed(r.dots[0]):'—')+'</td><td class="'+(r.point===-1?'winner-score':'')+'">'+(r.dots?signed(r.dots[1]):'—')+'</td><td>'+standingText(r.lead)+'</td></tr>').join('')+'<tr class="scorecard-total"><th scope="row">Dots</th><td>'+signed(st.totals[0])+'</td><td>'+signed(st.totals[1])+'</td><td>—</td></tr></tbody></table><p class="muted">Holes won decide the match. Total Dots are for reference only.</p>';
 }
 function openScorecard(){updateScorecard();document.querySelector('#scorecard-dialog').showModal();}
@@ -128,7 +129,7 @@ function resultPanel(){
   const st=mode==='match'?matchStatus(savedMatch):null;
   const matchResult=st?'<div class="hole-match-result"><strong>'+esc(st.complete?st.result:st.standing)+'</strong><small>'+(st.complete?'Match complete':st.remaining+(st.remaining===1?' hole remaining':' holes remaining'))+'</small></div>':'';
   const paired=isLab?'<button class="primary" id="compare-deal">Try same deal · '+(settings.ruleset==='classic'?'Arnie':'Classic')+'</button>':'';
-  const action=st?.complete?'<button class="primary" id="finish-scorecard">View match scorecard</button>': '<button class="'+(isLab?'secondary':'primary')+'" id="next-hole">'+(isLab?'Replay same catalogue':st?'Next hole · '+(hole+1)+' of 9':'Play another hole')+'</button>';
+  const action=st?.complete?'<button class="primary" id="finish-scorecard">View match scorecard</button>': '<button class="'+(isLab?'secondary':'primary')+'" id="next-hole">'+(isLab?'Replay same catalogue':st?'Next hole · '+(hole+1)+' of '+savedMatch.length:'Play again')+'</button>';
   return '<section class="result result-center" aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">'+title+'</h2><p class="reason">'+reason+'</p><div class="compact-totals"><span>You <strong>'+signed(game.results[0].total)+'</strong></span><span>Computer <strong>'+signed(game.results[1].total)+'</strong></span></div>'+matchResult+labStats+paired+action+'</section>';
 }
 function renderComparison(){
@@ -174,7 +175,7 @@ function start(next=false){
     if(!next)return;
     advanceMatch(savedMatch);hole=savedMatch.holes.length;game=currentHole(savedMatch);starter=game.starter;persist();
   }else{
-    if(next&&!isLab){hole++;starter=1-starter;}
+    if(next&&!isLab){hole=1;starter=1-starter;}
     if(isLab)starter=settings.starter;
     game=makeHole(starter);
   }
@@ -267,12 +268,13 @@ else {
   if(b.id==='resume-match'&&savedMatch){openGame('match',true);return;}
   if(b.dataset.mode==='quick'){openGame('quick');return;}
   if(b.dataset.mode==='match'){
-   if(savedMatch&&!matchStatus(savedMatch).complete&&!confirm('Start a new match? The saved match will be replaced.'))return;
-   openGame('match');
+   const length=Number(b.dataset.length);
+   if(savedMatch&&!matchStatus(savedMatch).complete&&!confirm('Start Play '+length+'? Your saved Play '+savedMatch.length+' match will be replaced.'))return;
+   openGame('match',false,length);
   }
  });
  document.querySelector('#menu').addEventListener('click',()=>{
-  if(mode==='quick'&&game.phase!=='ended'&&(game.history.length||game.pending)&&!confirm('Leave this quick hole? It will not be saved.'))return;
+  if(mode==='quick'&&game.phase!=='ended'&&(game.history.length||game.pending)&&!confirm('Leave this hole? It will not be saved.'))return;
   persist();showMenu(true);
  });
  const dlg=document.querySelector('#scorecard-dialog');

@@ -45,7 +45,7 @@ const assert=require('node:assert/strict');
   }
   await page.waitForSelector('#next-hole');assert.equal(await page.locator('.player-grid .back').count(),0);assert.equal(await page.locator('.opponent-grid .back').count(),0);assert.equal(await page.locator('.compact-totals span').count(),2);
   await page.screenshot({path:'/tmp/tipdots-result.png',fullPage:true});
-  await page.locator('#next-hole').click();await page.waitForTimeout(800);assert.match(await page.locator('.table-top').textContent(),/Hole 2/);assert.equal(await page.locator('#next-hole').count(),0);assert.equal(await page.evaluate(()=>scrollY),0);
+  await page.locator('#next-hole').click();await page.waitForTimeout(800);assert.match(await page.locator('.table-top').textContent(),/Hole 1/);assert.equal(await page.locator('#next-hole').count(),0);assert.equal(await page.evaluate(()=>scrollY),0);
   await page.goto(new URL('lab.html',url).href);
   await page.waitForSelector('.player-grid');
   assert.equal(await page.locator('#hints').getAttribute('aria-pressed'),'false');
@@ -98,7 +98,7 @@ const assert=require('node:assert/strict');
   assert.match(await page.locator('.hole-label').innerText(),/Original rules/);
   await page.locator('#guide').click();assert.equal(await page.locator('.recipe').count(),7);await page.keyboard.press('Escape');
   await page.locator('#menu').click();await page.evaluate(()=>localStorage.removeItem('tipdots.match.v1'));await page.reload();
-  assert.equal(await page.locator('.masthead').isVisible(),true);await page.locator('#products').click();assert.equal(await page.locator('[aria-current=page]').textContent(),'TIPDots Current · Playable Preview');await page.keyboard.press('Escape');await page.locator('[data-mode=match]').click();
+  assert.equal(await page.locator('.masthead').isVisible(),true);await page.locator('#products').click();assert.equal(await page.locator('[aria-current=page]').textContent(),'TIPDots Current · Playable Preview');await page.keyboard.press('Escape');await page.locator('[data-length=9]').click();
   await page.locator('#guide').click();assert.equal(await page.locator('.recipe').count(),8);await page.keyboard.press('Escape');
   await page.locator('[data-draw=stock]:not(:disabled)').waitFor();
   await page.locator('[data-draw=stock]').click();
@@ -117,6 +117,35 @@ const assert=require('node:assert/strict');
   assert.equal(await page.locator('.match-scorecard tbody tr').count(),10);assert.match(await page.locator('.scorecard-summary').innerText(),/wins|win |halved/);
   await page.locator('[aria-label="Close scorecard"]').click();await page.locator('#menu').click();
   assert.match(await page.locator('#resume-match').innerText(),/View last match/);
+  assert.deepEqual(await page.locator('#mode-picker [data-mode] strong').allTextContents(),['Play 1','Play 3','Play 6','Play 9']);
+  for(const length of [3,6]){
+    await page.locator('[data-length="'+length+'"]').click();
+    assert.equal(await page.locator('#page-heading').innerText(),'Play '+length);
+    assert.equal(await page.locator('.match-cell').count(),length);
+    await page.locator('#scorecard').click();
+    assert.equal(await page.locator('.match-scorecard tbody tr').count(),length+1);
+    await page.locator('[aria-label="Close scorecard"]').click();
+    await page.locator('[data-draw=stock]:not(:disabled)').click();
+    const pending=await page.locator('[data-active-pile] .playing-card').innerText();
+    await page.reload();assert.match(await page.locator('#resume-match').innerText(),new RegExp('Resume Play '+length));
+    await page.locator('#resume-match').click();
+    assert.equal(await page.locator('[data-active-pile] .playing-card').innerText(),pending);
+    assert.equal(await page.locator('.match-cell').count(),length);
+    for(let turn=0;turn<20*length&&!await page.locator('#finish-scorecard').count();turn++){
+      await page.locator('[data-draw=stock]:not(:disabled),.player-grid button:not(:disabled),#next-hole,#finish-scorecard').first().waitFor({state:'visible'});
+      if(await page.locator('#finish-scorecard').count())break;
+      if(await page.locator('#next-hole').count()){
+        assert.match(await page.locator('#next-hole').innerText(),new RegExp('of '+length));
+        await page.locator('#next-hole').click();continue;
+      }
+      if(await page.locator('[data-draw=stock]:not(:disabled)').count())await page.locator('[data-draw=stock]').click();
+      else await page.locator('.player-grid button.back:not(:disabled),.player-grid button:not(:disabled)').first().click();
+    }
+    await page.locator('#finish-scorecard').click();
+    assert.equal(await page.locator('.match-scorecard tbody tr').count(),length+1);
+    await page.locator('[aria-label="Close scorecard"]').click();await page.locator('#menu').click();
+    assert.match(await page.locator('#resume-match').innerText(),new RegExp('Play '+length));
+  }
   assert.deepEqual(errors,[]);console.log('PASS: guide and product menu, Escape/focus return, direct pile selection, stock reveal, Active Pile swap, end results, replay, no JS console errors');
   await browser.close();
 })().catch(e=>{console.error(e);process.exit(1);});

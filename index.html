@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="./assets/favicon-32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="./assets/favicon-48.png" sizes="48x48">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" sizes="180x180">
-<link rel="stylesheet" href="./style.css?v=0.1f">
+<link rel="stylesheet" href="./style.css?v=0.1f.1">
 </head>
 <body>
 <header class="masthead">
@@ -36,13 +36,15 @@
 </header>
 <main>
   <section class="heading" aria-label="Game information">
-    <div><p class="eyebrow">PLAYABLE PREVIEW · V0.1F</p><h1 id="page-heading">Trouble is opportunity.</h1><p class="intro">Make combinations. Turn trouble into Dots.</p></div>
+    <div><p class="eyebrow">PLAYABLE PREVIEW · V0.1F.1</p><h1 id="page-heading">Trouble is opportunity.</h1><p class="intro">Make combinations. Turn trouble into Dots.</p></div>
     <button class="secondary guide-button" id="guide">Dot guide</button>
   </section>
   <section id="mode-picker" class="mode-picker" aria-label="Choose a game">
     <button id="resume-match" class="mode-option resume" hidden><span><strong>Resume Play 9</strong><small id="resume-detail"></small></span><span aria-hidden="true">›</span></button>
-    <button class="mode-option" data-mode="quick"><span><strong>Quick Hole</strong><small>One hole against the computer</small></span><span aria-hidden="true">›</span></button>
-    <button class="mode-option main-mode" data-mode="match"><span><strong>Play 9</strong><small>Match play · Up to nine holes</small></span><span aria-hidden="true">›</span></button>
+    <button class="mode-option" data-mode="quick"><span><strong>Play 1</strong><small>One hole against the computer</small></span><span aria-hidden="true">›</span></button>
+    <button class="mode-option" data-mode="match" data-length="3"><span><strong>Play 3</strong><small>Match play · Up to three holes</small></span><span aria-hidden="true">›</span></button>
+    <button class="mode-option" data-mode="match" data-length="6"><span><strong>Play 6</strong><small>Match play · Up to six holes</small></span><span aria-hidden="true">›</span></button>
+    <button class="mode-option main-mode" data-mode="match" data-length="9"><span><strong>Play 9</strong><small>Match play · Up to nine holes</small></span><span aria-hidden="true">›</span></button>
     <button class="text-button" id="welcome-rules">How to play</button>
   </section>
   <div id="game" aria-label="Card table" hidden></div>
@@ -55,8 +57,8 @@
   <p>Earn the most net Dots by combining your six cards. Two start face up.</p>
   <ol class="steps"><li><strong>Draw.</strong> Tap the Draw Pile or the face-up Active Pile. A drawn card turns over on the Active Pile.</li><li><strong>Swap or reveal.</strong> Select the Active Pile, then tap any card in your hand to swap. Your replaced card goes face up on the Active Pile. If you drew from the Draw Pile, leave the Active Pile unselected and tap a hidden card to reveal it. The drawn card stays on the Active Pile. A card taken directly from the Active Pile must be swapped.</li><li><strong>Make combinations.</strong> Cards can pair up anywhere in your hand. Each physical card is used at most once; the game finds the best legal score.</li><li><strong>Finish.</strong> First to reveal six cards locks their hand. The opponent gets one final turn unless they have already reached eight turns. Unrevealed cards turn over and count at the end. Most net Dots wins; ties halve the hole.</li></ol>
   <p>Unused position and skill cards are worth zero. Unused trouble incurs its printed penalty. Recovery recipes replace that penalty with their listed net Dots.</p>
-  <h3>Play 9</h3><p>Win a hole by earning more Dots. Equal Dots halve the hole. A fresh deck is shuffled every hole and the first player alternates. Win when your lead exceeds the holes remaining, or finish ahead after nine. All square after nine is a halved match. Total Dots are shown for reference only.</p>
-  <p class="muted">Play 9 saves on this device. No sign-in, posting or sharing.</p>
+  <h3>Match play · Play 3, 6 or 9</h3><p>Win a hole by earning more Dots. Equal Dots halve the hole. A fresh deck is shuffled every hole and the first player alternates. Win when your lead exceeds the holes remaining, or finish ahead after the chosen number of holes. All square at the end is a halved match. Total Dots are shown for reference only.</p>
+  <p class="muted">Play 1 is a single unsaved hole. One Play 3, 6 or 9 match can be saved on this device at a time. No sign-in, posting or sharing.</p>
 </div></dialog>
 <dialog id="scorecard-dialog" aria-labelledby="scorecard-title"><div class="dialog-header"><h2 id="scorecard-title">Match scorecard</h2><button class="icon-btn" data-close aria-label="Close scorecard">×</button></div><div class="dialog-content" id="scorecard-body"></div></dialog>
 <dialog id="products-dialog" aria-labelledby="products-title"><div class="dialog-header"><h2 id="products-title">Explore The Irish Par</h2><button class="icon-btn" data-close aria-label="Close products">×</button></div><div class="dialog-content product-links">
@@ -71,7 +73,7 @@
   <a href="https://gavinolearygh.github.io/TIP9_v0.1/">TIP9 <small>Swing &amp; Skill</small></a>
 </div></dialog>
 <noscript><p>TIPDots requires JavaScript to play.</p></noscript>
-<script type="module" src="./app.mjs?v=0.1f"></script>
+<script type="module" src="./app.mjs?v=0.1f.1"></script>
 </body>
 </html>
 
