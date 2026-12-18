@@ -1,0 +1,1825 @@
+{
+  "version": "V0.1F.1",
+  "ruleset": "arnie",
+  "schedules": 1000,
+  "scheduleSeedBase": 27001000,
+  "physicallySimulated": 57000,
+  "profiles": [
+    "random",
+    "rush",
+    "cautious",
+    "basic",
+    "builder",
+    "patient"
+  ],
+  "lengths": [
+    1,
+    3,
+    6,
+    9
+  ],
+  "patientVsBuilder": {
+    "1": {
+      "changed": 144,
+      "better": 95,
+      "worse": 49,
+      "decisiveReverse": 57
+    },
+    "3": {
+      "changed": 178,
+      "better": 132,
+      "worse": 46,
+      "decisiveReverse": 57
+    },
+    "6": {
+      "changed": 219,
+      "better": 166,
+      "worse": 53,
+      "decisiveReverse": 51
+    },
+    "9": {
+      "changed": 220,
+      "better": 172,
+      "worse": 48,
+      "decisiveReverse": 72
+    }
+  },
+  "summary": {
+    "random": {
+      "modes": {
+        "1": {
+          "outcomes": {
+            "win": 75,
+            "halve": 49,
+            "loss": 876
+          },
+          "starter": [
+            {
+              "win": 75,
+              "halve": 49,
+              "loss": 876
+            },
+            {
+              "win": 0,
+              "halve": 0,
+              "loss": 0
+            }
+          ],
+          "holes": 1000,
+          "turns": 10381,
+          "early": 0,
+          "decidingHole": 1000,
+          "halvedWithDifferentDots": 0,
+          "matchVsDotsDifferent": 0,
+          "matchVsDotsOpposite": 0,
+          "allSquareEnteringLast": 1000,
+          "oneDownEnteringLast": 0,
+          "oneDownSalvaged": 0,
+          "afterFirstDown": 0,
+          "afterFirstDownRecovered": 0,
+          "playedHoleOutcomes": {
+            "win": 75,
+            "halve": 49,
+            "loss": 876
+          },
+          "ownDots": -1193,
+          "opponentDots": 3814,
+          "hiddenAtEnd": 828,
+          "finishFlip": 75
+        },
+        "3": {
+          "outcomes": {
+            "win": 11,
+            "halve": 15,
+            "loss": 974
+          },
+          "starter": [
+            {
+              "win": 7,
+              "halve": 11,
+              "loss": 482
+            },
+            {
+              "win": 4,
+              "halve": 4,
+              "loss": 492
+            }
+          ],
+          "holes": 2223,
+          "turns": 22173,
+          "early": 777,
+          "decidingHole": 223,
+          "halvedWithDifferentDots": 12,
+          "matchVsDotsDifferent": 19,
+          "matchVsDotsOpposite": 6,
+          "allSquareEnteringLast": 132,
+          "oneDownEnteringLast": 84,
+          "oneDownSalvaged": 3,
+          "afterFirstDown": 887,
+          "afterFirstDownRecovered": 7,
+          "playedHoleOutcomes": {
+            "win": 155,
+            "halve": 104,
+            "loss": 1964
+          },
+          "ownDots": -2710,
+          "opponentDots": 8662,
+          "hiddenAtEnd": 1908,
+          "finishFlip": 176
+        },
+        "6": {
+          "outcomes": {
+            "win": 1,
+            "halve": 2,
+            "loss": 997
+          },
+          "starter": [
+            {
+              "win": 1,
+              "halve": 1,
+              "loss": 498
+            },
+            {
+              "win": 0,
+              "halve": 1,
+              "loss": 499
+            }
+          ],
+          "holes": 4319,
+          "turns": 43105,
+          "early": 958,
+          "decidingHole": 42,
+          "halvedWithDifferentDots": 2,
+          "matchVsDotsDifferent": 3,
+          "matchVsDotsOpposite": 1,
+          "allSquareEnteringLast": 4,
+          "oneDownEnteringLast": 35,
+          "oneDownSalvaged": 0,
+          "afterFirstDown": 887,
+          "afterFirstDownRecovered": 1,
+          "playedHoleOutcomes": {
+            "win": 305,
+            "halve": 213,
+            "loss": 3801
+          },
+          "ownDots": -5263,
+          "opponentDots": 16597,
+          "hiddenAtEnd": 3731,
+          "finishFlip": 356
+        },
+        "9": {
+          "outcomes": {
+            "win": 0,
+            "halve": 0,
+            "loss": 1000
+          },
+          "starter": [
+            {
+              "win": 0,
+              "halve": 0,
+              "loss": 500
+            },
+            {
+              "win": 0,
+              "halve": 0,
+              "loss": 500
+            }
+          ],
+          "holes": 5639,
+          "turns": 56265,
+          "early": 997,
+          "decidingHole": 3,
+          "halvedWithDifferentDots": 0,
+          "matchVsDotsDifferent": 0,
+          "matchVsDotsOpposite": 0,
+          "allSquareEnteringLast": 0,
+          "oneDownEnteringLast": 3,
+          "oneDownSalvaged": 0,
+          "afterFirstDown": 887,
+          "afterFirstDownRecovered": 0,
+          "playedHoleOutcomes": {
+            "win": 399,
+            "halve": 274,
+            "loss": 4966
+          },
+          "ownDots": -6695,
+          "opponentDots": 21712,
+          "hiddenAtEnd": 4879,
+          "finishFlip": 457
+        }
+      },
+      "actions": [
+        {
+          "turns": 46665,
+          "stock": 23481,
+          "discard": 23184,
+          "swapHidden": 17452,
+          "swapVisible": 22040,
+          "reject": 7173,
+          "troubleOffered": 25402,
+          "troubleTaken": 12668,
+          "takenTroubleMatched": 1639,
+          "takenTroubleRetained": 9036,
+          "opportunity2": 16458,
+          "opportunity2Taken": 8112,
+          "opportunity2Gain": 8888,
+          "fiveRevealedAhead": 305,
+          "fiveRevealedAheadFinish": 59,
+          "fiveRevealedBehind": 2614,
+          "fiveRevealedBehindFinish": 627,
+          "firstFinishes": 748,
+          "firstFinisherWins": 52,
+          "firstFinisherHalves": 36,
+          "firstFinisherLoses": 660,
+          "turnLimit": 21,
+          "catalogue": {
+            "Arnie": 582,
+            "Fishie": 602,
+            "Sandy": 981,
+            "Birdie": 924,
+            "Greenie": 1426,
+            "Barkie": 895,
+            "Up & Down": 783,
+            "Scramble": 812
+          },
+          "scores": {
+            "0": 906,
+            "1": 941,
+            "2": 868,
+            "3": 730,
+            "4": 416,
+            "5": 165,
+            "6": 98,
+            "7": 40,
+            "8": 10,
+            "-2": 847,
+            "-1": 731,
+            "-3": 796,
+            "-7": 347,
+            "-6": 452,
+            "-4": 693,
+            "-5": 568,
+            "-9": 112,
+            "-8": 189,
+            "-11": 14,
+            "-10": 72,
+            "-12": 4,
+            "-13": 1
+          }
+        },
+        {
+          "turns": 42930,
+          "stock": 27824,
+          "discard": 15106,
+          "swapHidden": 28121,
+          "swapVisible": 7296,
+          "reject": 7513,
+          "troubleOffered": 15362,
+          "troubleTaken": 3241,
+          "takenTroubleMatched": 2457,
+          "takenTroubleRetained": 2487,
+          "opportunity2": 8858,
+          "opportunity2Taken": 8837,
+          "opportunity2Gain": 22650,
+          "fiveRevealedAhead": 7796,
+          "fiveRevealedAheadFinish": 7303,
+          "fiveRevealedBehind": 555,
+          "fiveRevealedBehindFinish": 452,
+          "firstFinishes": 8246,
+          "firstFinisherWins": 7253,
+          "firstFinisherHalves": 403,
+          "firstFinisherLoses": 590,
+          "turnLimit": 21,
+          "catalogue": {
+            "Up & Down": 3029,
+            "Arnie": 778,
+            "Greenie": 3079,
+            "Fishie": 257,
+            "Scramble": 1389,
+            "Birdie": 2690,
+            "Barkie": 1230,
+            "Sandy": 1895
+          },
+          "scores": {
+            "0": 239,
+            "1": 331,
+            "2": 873,
+            "3": 2022,
+            "4": 2468,
+            "5": 1557,
+            "6": 893,
+            "7": 455,
+            "8": 67,
+            "-1": 74,
+            "-3": 3,
+            "-2": 18
+          }
+        }
+      ],
+      "paired": {
+        "1": {
+          "changed": 621,
+          "better": 55,
+          "worse": 566,
+          "decisiveReverse": 424
+        },
+        "3": {
+          "changed": 555,
+          "better": 11,
+          "worse": 544,
+          "decisiveReverse": 367
+        },
+        "6": {
+          "changed": 562,
+          "better": 2,
+          "worse": 560,
+          "decisiveReverse": 376
+        },
+        "9": {
+          "changed": 548,
+          "better": 0,
+          "worse": 548,
+          "decisiveReverse": 421
+        }
+      }
+    },
+    "rush": {
+      "modes": {
+        "1": {
+          "outcomes": {
+            "win": 353,
+            "halve": 150,
+            "loss": 497
+          },
+          "starter": [
+            {
+              "win": 353,
+              "halve": 150,
+              "loss": 497
+            },
+            {
+              "win": 0,
+              "halve": 0,
+              "loss": 0
+            }
+          ],
+          "holes": 1000,
+          "turns": 8000,
+          "early": 0,
+          "decidingHole": 1000,
+          "halvedWithDifferentDots": 0,
+          "matchVsDotsDifferent": 0,
+          "matchVsDotsOpposite": 0,
+          "allSquareEnteringLast": 1000,
+          "oneDownEnteringLast": 0,
+          "oneDownSalvaged": 0,
+          "afterFirstDown": 0,
+          "afterFirstDownRecovered": 0,
+          "playedHoleOutcomes": {
+            "win": 353,
+            "halve": 150,
+            "loss": 497
+          },
+          "ownDots": 2454,
+          "opponentDots": 3125,
+          "hiddenAtEnd": 591,
+          "finishFlip": 143
+        },
+        "3": {
+          "outcomes": {
+            "win": 271,
+            "halve": 137,
+            "loss": 592
+          },
+          "starter": [
+            {
+              "win": 146,
+              "halve": 70,
+              "loss": 284
+            },
+            {
+              "win": 125,
+              "halve": 67,
+              "loss": 308
+            }
+          ],
+          "holes": 2596,
+          "turns": 21552,
+          "early": 404,
+          "decidingHole": 596,
+          "halvedWithDifferentDots": 116,
+          "matchVsDotsDifferent": 177,
+          "matchVsDotsOpposite": 43,
+          "allSquareEnteringLast": 368,
+          "oneDownEnteringLast": 140,
+          "oneDownSalvaged": 38,
+          "afterFirstDown": 540,
+          "afterFirstDownRecovered": 97,
+          "playedHoleOutcomes": {
+            "win": 858,
+            "halve": 346,
+            "loss": 1392
+          },
+          "ownDots": 6375,
+          "opponentDots": 8792,
+          "hiddenAtEnd": 1034,
+          "finishFlip": 227
+        },
+        "6": {
+          "outcomes": {
+            "win": 204,
+            "halve": 154,
+            "loss": 642
+          },
+          "starter": [
+            {
+              "win": 99,
+              "halve": 76,
+              "loss": 325
+            },
+            {
+              "win": 105,
+              "halve": 78,
+              "loss": 317
+            }
+          ],
+          "holes": 5258,
+          "turns": 43620,
+          "early": 535,
+          "decidingHole": 465,
+          "halvedWithDifferentDots": 141,
+          "matchVsDotsDifferent": 202,
+          "matchVsDotsOpposite": 43,
+          "allSquareEnteringLast": 123,
+          "oneDownEnteringLast": 215,
+          "oneDownSalvaged": 73,
+          "afterFirstDown": 540,
+          "afterFirstDownRecovered": 130,
+          "playedHoleOutcomes": {
+            "win": 1693,
+            "halve": 716,
+            "loss": 2849
+          },
+          "ownDots": 12755,
+          "opponentDots": 17936,
+          "hiddenAtEnd": 2068,
+          "finishFlip": 453
+        },
+        "9": {
+          "outcomes": {
+            "win": 176,
+            "halve": 107,
+            "loss": 717
+          },
+          "starter": [
+            {
+              "win": 89,
+              "halve": 51,
+              "loss": 360
+            },
+            {
+              "win": 87,
+              "halve": 56,
+              "loss": 357
+            }
+          ],
+          "holes": 7629,
+          "turns": 63283,
+          "early": 665,
+          "decidingHole": 335,
+          "halvedWithDifferentDots": 100,
+          "matchVsDotsDifferent": 160,
+          "matchVsDotsOpposite": 45,
+          "allSquareEnteringLast": 111,
+          "oneDownEnteringLast": 130,
+          "oneDownSalvaged": 42,
+          "afterFirstDown": 540,
+          "afterFirstDownRecovered": 106,
+          "playedHoleOutcomes": {
+            "win": 2409,
+            "halve": 1040,
+            "loss": 4180
+          },
+          "ownDots": 18473,
+          "opponentDots": 26354,
+          "hiddenAtEnd": 2974,
+          "finishFlip": 663
+        }
+      },
+      "actions": [
+        {
+          "turns": 36000,
+          "stock": 28433,
+          "discard": 7567,
+          "swapHidden": 22485,
+          "swapVisible": 0,
+          "reject": 13515,
+          "troubleOffered": 20429,
+          "troubleTaken": 2099,
+          "takenTroubleMatched": 1929,
+          "takenTroubleRetained": 2099,
+          "opportunity2": 9390,
+          "opportunity2Taken": 5203,
+          "opportunity2Gain": 12062,
+          "fiveRevealedAhead": 2400,
+          "fiveRevealedAheadFinish": 2400,
+          "fiveRevealedBehind": 3626,
+          "fiveRevealedBehindFinish": 3626,
+          "firstFinishes": 7136,
+          "firstFinisherWins": 2331,
+          "firstFinisherHalves": 969,
+          "firstFinisherLoses": 3836,
+          "turnLimit": 0,
+          "catalogue": {
+            "Up & Down": 1495,
+            "Arnie": 833,
+            "Greenie": 2376,
+            "Sandy": 1905,
+            "Barkie": 1784,
+            "Scramble": 1564,
+            "Fishie": 703,
+            "Birdie": 1821
+          },
+          "scores": {
+            "0": 612,
+            "1": 1158,
+            "2": 1169,
+            "3": 1544,
+            "4": 1422,
+            "5": 818,
+            "6": 618,
+            "7": 395,
+            "8": 79,
+            "-1": 377,
+            "-6": 47,
+            "-3": 200,
+            "-2": 298,
+            "-5": 81,
+            "-7": 34,
+            "-4": 135,
+            "-13": 1,
+            "-8": 6,
+            "-10": 2,
+            "-9": 4
+          }
+        },
+        {
+          "turns": 38636,
+          "stock": 25456,
+          "discard": 13180,
+          "swapHidden": 24365,
+          "swapVisible": 7203,
+          "reject": 7068,
+          "troubleOffered": 16710,
+          "troubleTaken": 3357,
+          "takenTroubleMatched": 2462,
+          "takenTroubleRetained": 2576,
+          "opportunity2": 7647,
+          "opportunity2Taken": 7627,
+          "opportunity2Gain": 19645,
+          "fiveRevealedAhead": 1161,
+          "fiveRevealedAheadFinish": 1091,
+          "fiveRevealedBehind": 569,
+          "fiveRevealedBehindFinish": 465,
+          "firstFinishes": 1864,
+          "firstFinisherWins": 1091,
+          "firstFinisherHalves": 257,
+          "firstFinisherLoses": 516,
+          "turnLimit": 0,
+          "catalogue": {
+            "Barkie": 1127,
+            "Up & Down": 2678,
+            "Greenie": 2977,
+            "Birdie": 2415,
+            "Scramble": 1335,
+            "Sandy": 1876,
+            "Arnie": 781,
+            "Fishie": 363
+          },
+          "scores": {
+            "0": 377,
+            "1": 506,
+            "2": 1127,
+            "3": 1966,
+            "4": 2314,
+            "5": 1343,
+            "6": 724,
+            "7": 303,
+            "8": 53,
+            "-1": 163,
+            "-3": 31,
+            "-2": 77,
+            "-5": 4,
+            "-4": 10,
+            "-6": 2
+          }
+        }
+      ],
+      "paired": {
+        "1": {
+          "changed": 388,
+          "better": 132,
+          "worse": 256,
+          "decisiveReverse": 210
+        },
+        "3": {
+          "changed": 440,
+          "better": 132,
+          "worse": 308,
+          "decisiveReverse": 216
+        },
+        "6": {
+          "changed": 492,
+          "better": 120,
+          "worse": 372,
+          "decisiveReverse": 210
+        },
+        "9": {
+          "changed": 462,
+          "better": 81,
+          "worse": 381,
+          "decisiveReverse": 270
+        }
+      }
+    },
+    "cautious": {
+      "modes": {
+        "1": {
+          "outcomes": {
+            "win": 464,
+            "halve": 175,
+            "loss": 361
+          },
+          "starter": [
+            {
+              "win": 464,
+              "halve": 175,
+              "loss": 361
+            },
+            {
+              "win": 0,
+              "halve": 0,
+              "loss": 0
+            }
+          ],
+          "holes": 1000,
+          "turns": 9327,
+          "early": 0,
+          "decidingHole": 1000,
+          "halvedWithDifferentDots": 0,
+          "matchVsDotsDifferent": 0,
+          "matchVsDotsOpposite": 0,
+          "allSquareEnteringLast": 1000,
+          "oneDownEnteringLast": 0,
+          "oneDownSalvaged": 0,
+          "afterFirstDown": 0,
+          "afterFirstDownRecovered": 0,
+          "playedHoleOutcomes": {
+            "win": 464,
+            "halve": 175,
+            "loss": 361
+          },
+          "ownDots": 3750,
+          "opponentDots": 3405,
+          "hiddenAtEnd": 454,
+          "finishFlip": 125
+        },
+        "3": {
+          "outcomes": {
+            "win": 408,
+            "halve": 183,
+            "loss": 409
+          },
+          "starter": [
+            {
+              "win": 222,
+              "halve": 91,
+              "loss": 187
+            },
+            {
+              "win": 186,
+              "halve": 92,
+              "loss": 222
+            }
+          ],
+          "holes": 2640,
+          "turns": 24516,
+          "early": 360,
+          "decidingHole": 640,
+          "halvedWithDifferentDots": 134,
+          "matchVsDotsDifferent": 186,
+          "matchVsDotsOpposite": 29,
+          "allSquareEnteringLast": 339,
+          "oneDownEnteringLast": 154,
+          "oneDownSalvaged": 63,
+          "afterFirstDown": 401,
+          "afterFirstDownRecovered": 125,
+          "playedHoleOutcomes": {
+            "win": 1092,
+            "halve": 472,
+            "loss": 1076
+          },
+          "ownDots": 9204,
+          "opponentDots": 9235,
+          "hiddenAtEnd": 1257,
+          "finishFlip": 331
+        },
+        "6": {
+          "outcomes": {
+            "win": 419,
+            "halve": 182,
+            "loss": 399
+          },
+          "starter": [
+            {
+              "win": 207,
+              "halve": 93,
+              "loss": 200
+            },
+            {
+              "win": 212,
+              "halve": 89,
+              "loss": 199
+            }
+          ],
+          "holes": 5379,
+          "turns": 49877,
+          "early": 446,
+          "decidingHole": 554,
+          "halvedWithDifferentDots": 159,
+          "matchVsDotsDifferent": 253,
+          "matchVsDotsOpposite": 54,
+          "allSquareEnteringLast": 174,
+          "oneDownEnteringLast": 193,
+          "oneDownSalvaged": 78,
+          "afterFirstDown": 401,
+          "afterFirstDownRecovered": 162,
+          "playedHoleOutcomes": {
+            "win": 2243,
+            "halve": 916,
+            "loss": 2220
+          },
+          "ownDots": 19012,
+          "opponentDots": 19081,
+          "hiddenAtEnd": 2461,
+          "finishFlip": 611
+        },
+        "9": {
+          "outcomes": {
+            "win": 436,
+            "halve": 143,
+            "loss": 421
+          },
+          "starter": [
+            {
+              "win": 227,
+              "halve": 75,
+              "loss": 198
+            },
+            {
+              "win": 209,
+              "halve": 68,
+              "loss": 223
+            }
+          ],
+          "holes": 7924,
+          "turns": 73392,
+          "early": 571,
+          "decidingHole": 429,
+          "halvedWithDifferentDots": 130,
+          "matchVsDotsDifferent": 232,
+          "matchVsDotsOpposite": 71,
+          "allSquareEnteringLast": 172,
+          "oneDownEnteringLast": 120,
+          "oneDownSalvaged": 54,
+          "afterFirstDown": 401,
+          "afterFirstDownRecovered": 161,
+          "playedHoleOutcomes": {
+            "win": 3317,
+            "halve": 1335,
+            "loss": 3272
+          },
+          "ownDots": 28141,
+          "opponentDots": 28182,
+          "hiddenAtEnd": 3639,
+          "finishFlip": 927
+        }
+      },
+      "actions": [
+        {
+          "turns": 41844,
+          "stock": 28452,
+          "discard": 13392,
+          "swapHidden": 24790,
+          "swapVisible": 8746,
+          "reject": 8308,
+          "troubleOffered": 23983,
+          "troubleTaken": 3589,
+          "takenTroubleMatched": 2826,
+          "takenTroubleRetained": 2843,
+          "opportunity2": 6730,
+          "opportunity2Taken": 6248,
+          "opportunity2Gain": 16006,
+          "fiveRevealedAhead": 2305,
+          "fiveRevealedAheadFinish": 2100,
+          "fiveRevealedBehind": 1577,
+          "fiveRevealedBehindFinish": 1323,
+          "firstFinishes": 4209,
+          "firstFinisherWins": 2011,
+          "firstFinisherHalves": 710,
+          "firstFinisherLoses": 1488,
+          "turnLimit": 4,
+          "catalogue": {
+            "Birdie": 2365,
+            "Fishie": 407,
+            "Barkie": 1513,
+            "Up & Down": 2586,
+            "Scramble": 1281,
+            "Arnie": 731,
+            "Greenie": 2682,
+            "Sandy": 1817
+          },
+          "scores": {
+            "0": 348,
+            "1": 551,
+            "2": 1044,
+            "3": 1904,
+            "4": 2378,
+            "5": 1267,
+            "6": 825,
+            "7": 387,
+            "8": 65,
+            "-2": 75,
+            "-1": 118,
+            "-3": 27,
+            "-4": 7,
+            "-6": 2,
+            "-5": 2
+          }
+        },
+        {
+          "turns": 41551,
+          "stock": 28959,
+          "discard": 12592,
+          "swapHidden": 25502,
+          "swapVisible": 7925,
+          "reject": 8124,
+          "troubleOffered": 23032,
+          "troubleTaken": 4293,
+          "takenTroubleMatched": 3012,
+          "takenTroubleRetained": 3108,
+          "opportunity2": 7098,
+          "opportunity2Taken": 7085,
+          "opportunity2Gain": 18232,
+          "fiveRevealedAhead": 2386,
+          "fiveRevealedAheadFinish": 2281,
+          "fiveRevealedBehind": 1860,
+          "fiveRevealedBehindFinish": 1516,
+          "firstFinishes": 4791,
+          "firstFinisherWins": 2210,
+          "firstFinisherHalves": 808,
+          "firstFinisherLoses": 1773,
+          "turnLimit": 4,
+          "catalogue": {
+            "Barkie": 1226,
+            "Up & Down": 2419,
+            "Greenie": 2814,
+            "Birdie": 2374,
+            "Fishie": 412,
+            "Scramble": 1416,
+            "Sandy": 1907,
+            "Arnie": 879
+          },
+          "scores": {
+            "0": 341,
+            "1": 504,
+            "2": 1056,
+            "3": 1987,
+            "4": 2413,
+            "5": 1315,
+            "6": 758,
+            "7": 360,
+            "8": 53,
+            "-1": 123,
+            "-2": 59,
+            "-3": 19,
+            "-4": 7,
+            "-6": 2,
+            "-5": 3
+          }
+        }
+      ],
+      "paired": {
+        "1": {
+          "changed": 272,
+          "better": 145,
+          "worse": 127,
+          "decisiveReverse": 129
+        },
+        "3": {
+          "changed": 348,
+          "better": 196,
+          "worse": 152,
+          "decisiveReverse": 136
+        },
+        "6": {
+          "changed": 394,
+          "better": 225,
+          "worse": 169,
+          "decisiveReverse": 116
+        },
+        "9": {
+          "changed": 377,
+          "better": 209,
+          "worse": 168,
+          "decisiveReverse": 155
+        }
+      }
+    },
+    "basic": {
+      "modes": {
+        "1": {
+          "outcomes": {
+            "win": 451,
+            "halve": 168,
+            "loss": 381
+          },
+          "starter": [
+            {
+              "win": 451,
+              "halve": 168,
+              "loss": 381
+            },
+            {
+              "win": 0,
+              "halve": 0,
+              "loss": 0
+            }
+          ],
+          "holes": 1000,
+          "turns": 9178,
+          "early": 0,
+          "decidingHole": 1000,
+          "halvedWithDifferentDots": 0,
+          "matchVsDotsDifferent": 0,
+          "matchVsDotsOpposite": 0,
+          "allSquareEnteringLast": 1000,
+          "oneDownEnteringLast": 0,
+          "oneDownSalvaged": 0,
+          "afterFirstDown": 0,
+          "afterFirstDownRecovered": 0,
+          "playedHoleOutcomes": {
+            "win": 451,
+            "halve": 168,
+            "loss": 381
+          },
+          "ownDots": 3655,
+          "opponentDots": 3386,
+          "hiddenAtEnd": 460,
+          "finishFlip": 116
+        },
+        "3": {
+          "outcomes": {
+            "win": 378,
+            "halve": 177,
+            "loss": 445
+          },
+          "starter": [
+            {
+              "win": 204,
+              "halve": 98,
+              "loss": 198
+            },
+            {
+              "win": 174,
+              "halve": 79,
+              "loss": 247
+            }
+          ],
+          "holes": 2649,
+          "turns": 24329,
+          "early": 351,
+          "decidingHole": 649,
+          "halvedWithDifferentDots": 129,
+          "matchVsDotsDifferent": 175,
+          "matchVsDotsOpposite": 26,
+          "allSquareEnteringLast": 341,
+          "oneDownEnteringLast": 164,
+          "oneDownSalvaged": 66,
+          "afterFirstDown": 424,
+          "afterFirstDownRecovered": 111,
+          "playedHoleOutcomes": {
+            "win": 1052,
+            "halve": 455,
+            "loss": 1142
+          },
+          "ownDots": 9114,
+          "opponentDots": 9257,
+          "hiddenAtEnd": 1231,
+          "finishFlip": 316
+        },
+        "6": {
+          "outcomes": {
+            "win": 377,
+            "halve": 184,
+            "loss": 439
+          },
+          "starter": [
+            {
+              "win": 188,
+              "halve": 92,
+              "loss": 220
+            },
+            {
+              "win": 189,
+              "halve": 92,
+              "loss": 219
+            }
+          ],
+          "holes": 5369,
+          "turns": 49299,
+          "early": 469,
+          "decidingHole": 531,
+          "halvedWithDifferentDots": 164,
+          "matchVsDotsDifferent": 243,
+          "matchVsDotsOpposite": 42,
+          "allSquareEnteringLast": 163,
+          "oneDownEnteringLast": 191,
+          "oneDownSalvaged": 83,
+          "afterFirstDown": 424,
+          "afterFirstDownRecovered": 160,
+          "playedHoleOutcomes": {
+            "win": 2173,
+            "halve": 898,
+            "loss": 2298
+          },
+          "ownDots": 18538,
+          "opponentDots": 18926,
+          "hiddenAtEnd": 2458,
+          "finishFlip": 613
+        },
+        "9": {
+          "outcomes": {
+            "win": 421,
+            "halve": 127,
+            "loss": 452
+          },
+          "starter": [
+            {
+              "win": 220,
+              "halve": 72,
+              "loss": 208
+            },
+            {
+              "win": 201,
+              "halve": 55,
+              "loss": 244
+            }
+          ],
+          "holes": 7949,
+          "turns": 72819,
+          "early": 572,
+          "decidingHole": 428,
+          "halvedWithDifferentDots": 113,
+          "matchVsDotsDifferent": 222,
+          "matchVsDotsOpposite": 77,
+          "allSquareEnteringLast": 139,
+          "oneDownEnteringLast": 135,
+          "oneDownSalvaged": 51,
+          "afterFirstDown": 424,
+          "afterFirstDownRecovered": 159,
+          "playedHoleOutcomes": {
+            "win": 3239,
+            "halve": 1320,
+            "loss": 3390
+          },
+          "ownDots": 27547,
+          "opponentDots": 27925,
+          "hiddenAtEnd": 3684,
+          "finishFlip": 924
+        }
+      },
+      "actions": [
+        {
+          "turns": 41238,
+          "stock": 28971,
+          "discard": 12267,
+          "swapHidden": 25141,
+          "swapVisible": 7927,
+          "reject": 8170,
+          "troubleOffered": 23772,
+          "troubleTaken": 4306,
+          "takenTroubleMatched": 3011,
+          "takenTroubleRetained": 3127,
+          "opportunity2": 6942,
+          "opportunity2Taken": 6927,
+          "opportunity2Gain": 17798,
+          "fiveRevealedAhead": 2403,
+          "fiveRevealedAheadFinish": 2264,
+          "fiveRevealedBehind": 1720,
+          "fiveRevealedBehindFinish": 1422,
+          "firstFinishes": 4526,
+          "firstFinisherWins": 2094,
+          "firstFinisherHalves": 744,
+          "firstFinisherLoses": 1688,
+          "turnLimit": 2,
+          "catalogue": {
+            "Birdie": 2261,
+            "Fishie": 392,
+            "Barkie": 1371,
+            "Up & Down": 2433,
+            "Greenie": 2823,
+            "Arnie": 824,
+            "Sandy": 1773,
+            "Scramble": 1415
+          },
+          "scores": {
+            "0": 363,
+            "1": 558,
+            "2": 1080,
+            "3": 2041,
+            "4": 2292,
+            "5": 1187,
+            "6": 802,
+            "7": 342,
+            "8": 68,
+            "-2": 78,
+            "-1": 143,
+            "-7": 2,
+            "-3": 30,
+            "-5": 4,
+            "-4": 9,
+            "-8": 1
+          }
+        },
+        {
+          "turns": 41262,
+          "stock": 28915,
+          "discard": 12347,
+          "swapHidden": 25101,
+          "swapVisible": 7925,
+          "reject": 8236,
+          "troubleOffered": 23713,
+          "troubleTaken": 4401,
+          "takenTroubleMatched": 3116,
+          "takenTroubleRetained": 3218,
+          "opportunity2": 7029,
+          "opportunity2Taken": 7016,
+          "opportunity2Gain": 18013,
+          "fiveRevealedAhead": 2345,
+          "fiveRevealedAheadFinish": 2230,
+          "fiveRevealedBehind": 1682,
+          "fiveRevealedBehindFinish": 1352,
+          "firstFinishes": 4474,
+          "firstFinisherWins": 2142,
+          "firstFinisherHalves": 757,
+          "firstFinisherLoses": 1575,
+          "turnLimit": 2,
+          "catalogue": {
+            "Barkie": 1264,
+            "Up & Down": 2358,
+            "Greenie": 2768,
+            "Birdie": 2303,
+            "Scramble": 1445,
+            "Sandy": 1893,
+            "Arnie": 887,
+            "Fishie": 414
+          },
+          "scores": {
+            "0": 368,
+            "1": 508,
+            "2": 1103,
+            "3": 1991,
+            "4": 2306,
+            "5": 1310,
+            "6": 746,
+            "7": 370,
+            "8": 63,
+            "-1": 118,
+            "-2": 71,
+            "-3": 31,
+            "-5": 4,
+            "-4": 8,
+            "-6": 3
+          }
+        }
+      ],
+      "paired": {
+        "1": {
+          "changed": 0,
+          "better": 0,
+          "worse": 0,
+          "decisiveReverse": 0
+        },
+        "3": {
+          "changed": 0,
+          "better": 0,
+          "worse": 0,
+          "decisiveReverse": 0
+        },
+        "6": {
+          "changed": 0,
+          "better": 0,
+          "worse": 0,
+          "decisiveReverse": 0
+        },
+        "9": {
+          "changed": 0,
+          "better": 0,
+          "worse": 0,
+          "decisiveReverse": 0
+        }
+      }
+    },
+    "builder": {
+      "modes": {
+        "1": {
+          "outcomes": {
+            "win": 528,
+            "halve": 161,
+            "loss": 311
+          },
+          "starter": [
+            {
+              "win": 528,
+              "halve": 161,
+              "loss": 311
+            },
+            {
+              "win": 0,
+              "halve": 0,
+              "loss": 0
+            }
+          ],
+          "holes": 1000,
+          "turns": 9034,
+          "early": 0,
+          "decidingHole": 1000,
+          "halvedWithDifferentDots": 0,
+          "matchVsDotsDifferent": 0,
+          "matchVsDotsOpposite": 0,
+          "allSquareEnteringLast": 1000,
+          "oneDownEnteringLast": 0,
+          "oneDownSalvaged": 0,
+          "afterFirstDown": 0,
+          "afterFirstDownRecovered": 0,
+          "playedHoleOutcomes": {
+            "win": 528,
+            "halve": 161,
+            "loss": 311
+          },
+          "ownDots": 3985,
+          "opponentDots": 3376,
+          "hiddenAtEnd": 468,
+          "finishFlip": 109
+        },
+        "3": {
+          "outcomes": {
+            "win": 476,
+            "halve": 172,
+            "loss": 352
+          },
+          "starter": [
+            {
+              "win": 265,
+              "halve": 85,
+              "loss": 150
+            },
+            {
+              "win": 211,
+              "halve": 87,
+              "loss": 202
+            }
+          ],
+          "holes": 2634,
+          "turns": 23991,
+          "early": 366,
+          "decidingHole": 634,
+          "halvedWithDifferentDots": 140,
+          "matchVsDotsDifferent": 211,
+          "matchVsDotsOpposite": 36,
+          "allSquareEnteringLast": 365,
+          "oneDownEnteringLast": 130,
+          "oneDownSalvaged": 63,
+          "afterFirstDown": 375,
+          "afterFirstDownRecovered": 134,
+          "playedHoleOutcomes": {
+            "win": 1217,
+            "halve": 421,
+            "loss": 996
+          },
+          "ownDots": 9976,
+          "opponentDots": 9310,
+          "hiddenAtEnd": 1157,
+          "finishFlip": 268
+        },
+        "6": {
+          "outcomes": {
+            "win": 503,
+            "halve": 167,
+            "loss": 330
+          },
+          "starter": [
+            {
+              "win": 258,
+              "halve": 77,
+              "loss": 165
+            },
+            {
+              "win": 245,
+              "halve": 90,
+              "loss": 165
+            }
+          ],
+          "holes": 5358,
+          "turns": 48750,
+          "early": 477,
+          "decidingHole": 523,
+          "halvedWithDifferentDots": 142,
+          "matchVsDotsDifferent": 234,
+          "matchVsDotsOpposite": 63,
+          "allSquareEnteringLast": 148,
+          "oneDownEnteringLast": 177,
+          "oneDownSalvaged": 78,
+          "afterFirstDown": 375,
+          "afterFirstDownRecovered": 188,
+          "playedHoleOutcomes": {
+            "win": 2460,
+            "halve": 883,
+            "loss": 2015
+          },
+          "ownDots": 20294,
+          "opponentDots": 19028,
+          "hiddenAtEnd": 2294,
+          "finishFlip": 538
+        },
+        "9": {
+          "outcomes": {
+            "win": 553,
+            "halve": 124,
+            "loss": 323
+          },
+          "starter": [
+            {
+              "win": 287,
+              "halve": 59,
+              "loss": 154
+            },
+            {
+              "win": 266,
+              "halve": 65,
+              "loss": 169
+            }
+          ],
+          "holes": 7884,
+          "turns": 71742,
+          "early": 599,
+          "decidingHole": 401,
+          "halvedWithDifferentDots": 114,
+          "matchVsDotsDifferent": 221,
+          "matchVsDotsOpposite": 75,
+          "allSquareEnteringLast": 155,
+          "oneDownEnteringLast": 111,
+          "oneDownSalvaged": 53,
+          "afterFirstDown": 375,
+          "afterFirstDownRecovered": 201,
+          "playedHoleOutcomes": {
+            "win": 3639,
+            "halve": 1299,
+            "loss": 2946
+          },
+          "ownDots": 30080,
+          "opponentDots": 28120,
+          "hiddenAtEnd": 3378,
+          "finishFlip": 791
+        }
+      },
+      "actions": [
+        {
+          "turns": 40815,
+          "stock": 30056,
+          "discard": 10759,
+          "swapHidden": 20019,
+          "swapVisible": 6907,
+          "reject": 13889,
+          "troubleOffered": 23215,
+          "troubleTaken": 3080,
+          "takenTroubleMatched": 2665,
+          "takenTroubleRetained": 2705,
+          "opportunity2": 7448,
+          "opportunity2Taken": 5760,
+          "opportunity2Gain": 16168,
+          "fiveRevealedAhead": 2688,
+          "fiveRevealedAheadFinish": 2541,
+          "fiveRevealedBehind": 1729,
+          "fiveRevealedBehindFinish": 1311,
+          "firstFinishes": 4721,
+          "firstFinisherWins": 2431,
+          "firstFinisherHalves": 774,
+          "firstFinisherLoses": 1516,
+          "turnLimit": 0,
+          "catalogue": {
+            "Barkie": 1858,
+            "Greenie": 2509,
+            "Fishie": 293,
+            "Scramble": 1548,
+            "Sandy": 2371,
+            "Arnie": 1043,
+            "Up & Down": 1986,
+            "Birdie": 2306
+          },
+          "scores": {
+            "0": 202,
+            "1": 397,
+            "2": 916,
+            "3": 1614,
+            "4": 2455,
+            "5": 1398,
+            "6": 988,
+            "7": 606,
+            "8": 117,
+            "-2": 80,
+            "-1": 137,
+            "-3": 46,
+            "-7": 3,
+            "-4": 23,
+            "-6": 5,
+            "-5": 13
+          }
+        },
+        {
+          "turns": 41036,
+          "stock": 27989,
+          "discard": 13047,
+          "swapHidden": 25476,
+          "swapVisible": 7717,
+          "reject": 7843,
+          "troubleOffered": 21071,
+          "troubleTaken": 4041,
+          "takenTroubleMatched": 2921,
+          "takenTroubleRetained": 3009,
+          "opportunity2": 7441,
+          "opportunity2Taken": 7425,
+          "opportunity2Gain": 19113,
+          "fiveRevealedAhead": 1972,
+          "fiveRevealedAheadFinish": 1887,
+          "fiveRevealedBehind": 1867,
+          "fiveRevealedBehindFinish": 1556,
+          "firstFinishes": 4279,
+          "firstFinisherWins": 1844,
+          "firstFinisherHalves": 712,
+          "firstFinisherLoses": 1723,
+          "turnLimit": 0,
+          "catalogue": {
+            "Scramble": 1458,
+            "Greenie": 2900,
+            "Up & Down": 2522,
+            "Birdie": 2344,
+            "Fishie": 380,
+            "Sandy": 1873,
+            "Arnie": 840,
+            "Barkie": 1261
+          },
+          "scores": {
+            "0": 334,
+            "1": 494,
+            "2": 1051,
+            "3": 1950,
+            "4": 2421,
+            "5": 1327,
+            "6": 796,
+            "7": 352,
+            "8": 56,
+            "-1": 129,
+            "-2": 51,
+            "-3": 27,
+            "-4": 7,
+            "-5": 4,
+            "-6": 1
+          }
+        }
+      ],
+      "paired": {
+        "1": {
+          "changed": 365,
+          "better": 228,
+          "worse": 137,
+          "decisiveReverse": 184
+        },
+        "3": {
+          "changed": 467,
+          "better": 300,
+          "worse": 167,
+          "decisiveReverse": 194
+        },
+        "6": {
+          "changed": 477,
+          "better": 311,
+          "worse": 166,
+          "decisiveReverse": 208
+        },
+        "9": {
+          "changed": 448,
+          "better": 306,
+          "worse": 142,
+          "decisiveReverse": 229
+        }
+      }
+    },
+    "patient": {
+      "modes": {
+        "1": {
+          "outcomes": {
+            "win": 562,
+            "halve": 162,
+            "loss": 276
+          },
+          "starter": [
+            {
+              "win": 562,
+              "halve": 162,
+              "loss": 276
+            },
+            {
+              "win": 0,
+              "halve": 0,
+              "loss": 0
+            }
+          ],
+          "holes": 1000,
+          "turns": 9571,
+          "early": 0,
+          "decidingHole": 1000,
+          "halvedWithDifferentDots": 0,
+          "matchVsDotsDifferent": 0,
+          "matchVsDotsOpposite": 0,
+          "allSquareEnteringLast": 1000,
+          "oneDownEnteringLast": 0,
+          "oneDownSalvaged": 0,
+          "afterFirstDown": 0,
+          "afterFirstDownRecovered": 0,
+          "playedHoleOutcomes": {
+            "win": 562,
+            "halve": 162,
+            "loss": 276
+          },
+          "ownDots": 4256,
+          "opponentDots": 3492,
+          "hiddenAtEnd": 379,
+          "finishFlip": 84
+        },
+        "3": {
+          "outcomes": {
+            "win": 537,
+            "halve": 171,
+            "loss": 292
+          },
+          "starter": [
+            {
+              "win": 287,
+              "halve": 88,
+              "loss": 125
+            },
+            {
+              "win": 250,
+              "halve": 83,
+              "loss": 167
+            }
+          ],
+          "holes": 2632,
+          "turns": 25000,
+          "early": 368,
+          "decidingHole": 632,
+          "halvedWithDifferentDots": 137,
+          "matchVsDotsDifferent": 215,
+          "matchVsDotsOpposite": 38,
+          "allSquareEnteringLast": 356,
+          "oneDownEnteringLast": 115,
+          "oneDownSalvaged": 57,
+          "afterFirstDown": 331,
+          "afterFirstDownRecovered": 138,
+          "playedHoleOutcomes": {
+            "win": 1323,
+            "halve": 415,
+            "loss": 894
+          },
+          "ownDots": 10573,
+          "opponentDots": 9467,
+          "hiddenAtEnd": 1004,
+          "finishFlip": 213
+        },
+        "6": {
+          "outcomes": {
+            "win": 579,
+            "halve": 165,
+            "loss": 256
+          },
+          "starter": [
+            {
+              "win": 297,
+              "halve": 74,
+              "loss": 129
+            },
+            {
+              "win": 282,
+              "halve": 91,
+              "loss": 127
+            }
+          ],
+          "holes": 5295,
+          "turns": 50181,
+          "early": 519,
+          "decidingHole": 481,
+          "halvedWithDifferentDots": 149,
+          "matchVsDotsDifferent": 221,
+          "matchVsDotsOpposite": 41,
+          "allSquareEnteringLast": 134,
+          "oneDownEnteringLast": 135,
+          "oneDownSalvaged": 70,
+          "afterFirstDown": 331,
+          "afterFirstDownRecovered": 182,
+          "playedHoleOutcomes": {
+            "win": 2635,
+            "halve": 845,
+            "loss": 1815
+          },
+          "ownDots": 21307,
+          "opponentDots": 19100,
+          "hiddenAtEnd": 1971,
+          "finishFlip": 428
+        },
+        "9": {
+          "outcomes": {
+            "win": 644,
+            "halve": 116,
+            "loss": 240
+          },
+          "starter": [
+            {
+              "win": 332,
+              "halve": 57,
+              "loss": 111
+            },
+            {
+              "win": 312,
+              "halve": 59,
+              "loss": 129
+            }
+          ],
+          "holes": 7809,
+          "turns": 74015,
+          "early": 618,
+          "decidingHole": 382,
+          "halvedWithDifferentDots": 104,
+          "matchVsDotsDifferent": 191,
+          "matchVsDotsOpposite": 58,
+          "allSquareEnteringLast": 131,
+          "oneDownEnteringLast": 104,
+          "oneDownSalvaged": 43,
+          "afterFirstDown": 331,
+          "afterFirstDownRecovered": 199,
+          "playedHoleOutcomes": {
+            "win": 3894,
+            "halve": 1256,
+            "loss": 2659
+          },
+          "ownDots": 31592,
+          "opponentDots": 28276,
+          "hiddenAtEnd": 2894,
+          "finishFlip": 632
+        }
+      },
+      "actions": [
+        {
+          "turns": 43468,
+          "stock": 31753,
+          "discard": 11715,
+          "swapHidden": 20287,
+          "swapVisible": 9700,
+          "reject": 13481,
+          "troubleOffered": 24531,
+          "troubleTaken": 3437,
+          "takenTroubleMatched": 2855,
+          "takenTroubleRetained": 2892,
+          "opportunity2": 7888,
+          "opportunity2Taken": 6210,
+          "opportunity2Gain": 17281,
+          "fiveRevealedAhead": 2882,
+          "fiveRevealedAheadFinish": 2196,
+          "fiveRevealedBehind": 2122,
+          "fiveRevealedBehindFinish": 284,
+          "firstFinishes": 2854,
+          "firstFinisherWins": 2076,
+          "firstFinisherHalves": 395,
+          "firstFinisherLoses": 383,
+          "turnLimit": 0,
+          "catalogue": {
+            "Barkie": 2027,
+            "Greenie": 2446,
+            "Fishie": 257,
+            "Scramble": 1590,
+            "Sandy": 2517,
+            "Arnie": 1071,
+            "Up & Down": 2022,
+            "Birdie": 2421
+          },
+          "scores": {
+            "0": 160,
+            "1": 326,
+            "2": 786,
+            "3": 1481,
+            "4": 2424,
+            "5": 1544,
+            "6": 1163,
+            "7": 727,
+            "8": 149,
+            "-2": 59,
+            "-1": 109,
+            "-3": 40,
+            "-7": 2,
+            "-6": 5,
+            "-4": 14,
+            "-5": 11
+          }
+        },
+        {
+          "turns": 41822,
+          "stock": 28575,
+          "discard": 13247,
+          "swapHidden": 26064,
+          "swapVisible": 7763,
+          "reject": 7995,
+          "troubleOffered": 21113,
+          "troubleTaken": 4065,
+          "takenTroubleMatched": 2939,
+          "takenTroubleRetained": 3024,
+          "opportunity2": 7547,
+          "opportunity2Taken": 7530,
+          "opportunity2Gain": 19345,
+          "fiveRevealedAhead": 2785,
+          "fiveRevealedAheadFinish": 2683,
+          "fiveRevealedBehind": 2399,
+          "fiveRevealedBehindFinish": 2049,
+          "firstFinishes": 6146,
+          "firstFinisherWins": 2679,
+          "firstFinisherHalves": 1058,
+          "firstFinisherLoses": 2409,
+          "turnLimit": 0,
+          "catalogue": {
+            "Scramble": 1448,
+            "Greenie": 2883,
+            "Up & Down": 2585,
+            "Birdie": 2402,
+            "Fishie": 378,
+            "Sandy": 1889,
+            "Arnie": 863,
+            "Barkie": 1238
+          },
+          "scores": {
+            "0": 325,
+            "1": 459,
+            "2": 1007,
+            "3": 1924,
+            "4": 2427,
+            "5": 1371,
+            "6": 884,
+            "7": 346,
+            "8": 55,
+            "-1": 117,
+            "-2": 47,
+            "-3": 28,
+            "-5": 4,
+            "-6": 1,
+            "-4": 5
+          }
+        }
+      ],
+      "paired": {
+        "1": {
+          "changed": 402,
+          "better": 270,
+          "worse": 132,
+          "decisiveReverse": 196
+        },
+        "3": {
+          "changed": 487,
+          "better": 348,
+          "worse": 139,
+          "decisiveReverse": 211
+        },
+        "6": {
+          "changed": 495,
+          "better": 368,
+          "worse": 127,
+          "decisiveReverse": 232
+        },
+        "9": {
+          "changed": 481,
+          "better": 372,
+          "worse": 109,
+          "decisiveReverse": 274
+        }
+      }
+    }
+  }
+}
