@@ -10,7 +10,7 @@ const assert=require('node:assert/strict');
     await page.setViewportSize({width,height});await page.goto(url);await page.locator('[data-mode=quick]').click();await page.waitForSelector('.player-grid');
     const metrics=await page.evaluate(()=>({width:innerWidth,actual:document.documentElement.scrollWidth,header:document.querySelector('.header-row').getBoundingClientRect().height+1,slots:document.querySelectorAll('.player-grid .playing-card').length,draw:document.querySelector('[data-draw=stock]').getBoundingClientRect().height,guide:document.querySelector('#guide').getBoundingClientRect().height}));
     assert.equal(metrics.actual,width,JSON.stringify(metrics));assert.equal(metrics.header,64);assert.equal(metrics.slots,6);assert.ok(metrics.draw>=48&&metrics.guide>=48);
-    await page.locator('[data-draw=stock]').click();await page.waitForSelector('.pending-layout');
+    await page.locator('[data-draw=stock]').click();await page.waitForSelector('[data-active-pile][aria-pressed=false]');
     const bounds=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth,targets:[...document.querySelectorAll('[data-slot]:not(:disabled)')].map(el=>{const x=el.getBoundingClientRect();return Math.min(x.width,x.height)})}));
     assert.equal(bounds.scroll,bounds.width);assert.ok(bounds.targets.every(n=>n>=48));
     console.log(width+'×'+height+' header 64px, no horizontal overflow, legal targets ≥48px');
@@ -19,10 +19,17 @@ const assert=require('node:assert/strict');
   await page.screenshot({path:'/tmp/tipdots-start.png',fullPage:true});
   await page.locator('#guide').click();assert.equal(await page.locator('#guide-dialog').evaluate(e=>e.open),true);assert.equal(await page.locator('.recipe').count(),7);await page.keyboard.press('Escape');assert.equal(await page.locator('#guide-dialog').evaluate(e=>e.open),false);assert.equal(await page.evaluate(()=>document.activeElement.id),'guide');
   await page.locator('#products').click();assert.equal(await page.locator('[aria-current=page]').textContent(),'TIPDots Current · Playable Preview');await page.keyboard.press('Escape');
-  await page.locator('[data-draw=stock]').click();await page.locator('#reject').click();assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),4);assert.match(await page.locator('.move-instruction').innerText(),/Tap a hidden card/);await page.locator('[data-choice=play]').click();assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),6);await page.locator('#reject').click();
+  const beforePiles=await page.locator('.piles').boundingBox();
+  await page.locator('[data-draw=stock]').click();
+  assert.equal(await page.locator('[data-active-pile]').getAttribute('aria-pressed'),'false');
+  assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),4);
+  assert.equal(await page.locator('[data-choice]').count(),0);assert.equal(await page.locator('[data-draw=stock]').isEnabled(),false);
+  const afterPiles=await page.locator('.piles').boundingBox();assert.equal(beforePiles.x,afterPiles.x);assert.equal(beforePiles.y,afterPiles.y);
+  await page.locator('[data-active-pile]').click();assert.equal(await page.locator('[data-active-pile]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),6);
+  await page.locator('[data-active-pile]').click();assert.equal(await page.locator('[data-active-pile]').getAttribute('aria-pressed'),'false');assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),4);
   await page.locator('.player-grid button:not(:disabled)').first().click();await page.waitForTimeout(850);
   if(await page.locator('[data-draw=discard]:not(:disabled)').count()){
-    await page.locator('[data-draw=discard]').click();assert.equal(await page.locator('#reject').count(),0);await page.locator('.player-grid button.back:not(:disabled)').first().click();await page.waitForTimeout(850);
+    await page.locator('[data-draw=discard]').click();assert.equal(await page.locator('[data-active-pile]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('[data-active-pile]').isEnabled(),false);assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),6);await page.locator('.player-grid button.back:not(:disabled)').first().click();await page.waitForTimeout(850);
   }
   for(let x=0;x<10 && !await page.locator('#next-hole').count();x++){
     await page.locator('[data-draw=stock]:not(:disabled)').click();
@@ -46,9 +53,9 @@ const assert=require('node:assert/strict');
   await page.locator('#menu').click();await page.locator('[data-mode=match]').click();
   await page.locator('[data-draw=stock]:not(:disabled)').waitFor();
   await page.locator('[data-draw=stock]').click();
-  const pending=await page.locator('.drawn-card').innerText(),hand=await page.locator('.player-grid').innerText();
+  const pending=await page.locator('[data-active-pile] .playing-card').innerText(),hand=await page.locator('.player-grid').innerText();
   await page.reload();await page.locator('#resume-match').click();
-  assert.equal(await page.locator('.drawn-card').innerText(),pending);assert.equal(await page.locator('.player-grid').innerText(),hand);
+  assert.equal(await page.locator('[data-active-pile] .playing-card').innerText(),pending);assert.equal(await page.locator('.player-grid').innerText(),hand);
   for(let turn=0;turn<144&&!await page.locator('#finish-scorecard').count();turn++){
     if(await page.locator('#next-hole').count()){await page.locator('#next-hole').click();continue;}
     const ready=page.locator('[data-draw=stock]:not(:disabled),.player-grid button:not(:disabled),#next-hole,#finish-scorecard').first();
@@ -61,7 +68,7 @@ const assert=require('node:assert/strict');
   assert.equal(await page.locator('.match-scorecard tbody tr').count(),10);assert.match(await page.locator('.scorecard-summary').innerText(),/wins|win |halved/);
   await page.locator('[aria-label="Close scorecard"]').click();await page.locator('#menu').click();
   assert.match(await page.locator('#resume-match').innerText(),/View last match/);
-  assert.deepEqual(errors,[]);console.log('PASS: guide and product menu, Escape/focus return, stock reject-reveal, discard swap, end results, replay, no JS console errors');
+  assert.deepEqual(errors,[]);console.log('PASS: guide and product menu, Escape/focus return, direct pile selection, stock reveal, Active Pile swap, end results, replay, no JS console errors');
   await browser.close();
 })().catch(e=>{console.error(e);process.exit(1);});
 
