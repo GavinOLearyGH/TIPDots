@@ -49,7 +49,7 @@ async function metrics(page, label, requireFit){
 }
 try{
  for(const [width,height] of [[320,568],[360,640],[375,667],[390,700],[390,844],[430,932],[768,1024]]){
-  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,isMobile:width<=430,hasTouch:width<=430});
+  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce',isMobile:width<=430,hasTouch:width<=430});
   page.on('pageerror',e=>errors.push(String(e)));
   await page.goto(url);
   const fit=height>=640;
