@@ -1,6 +1,6 @@
 # TIPDots — The Card Table
 
-**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1E.1 (original V0.1A/B hole engine, Quick Hole, Play 9 and isolated lab).
+**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1E.3 (original V0.1A/B hole engine, Quick Hole, Play 9 and isolated lab).
 
 [GitHub Pages preview](https://gavinolearygh.github.io/TIPDots/)
 
@@ -13,6 +13,14 @@ Open `index.html` through a static HTTP server. No build, server, sign-in, datab
 - First hand with six revealed cards locks. Other player gets exactly one final turn unless at the eight-turn limit. If both reach eight, reveal and score. Higher net Dots wins; ties halve the hole.
 - The scoring engine finds the best non-overlapping recipes. A matched trouble card's penalty is replaced with the recipe's listed net value. Unused trouble is negative; other unused cards are zero. Dots are not golf strokes.
 - The score shown during play is for **visible cards only**, not the final score.
+
+## V0.1E.3 — Human playtest lab
+
+- Example seeds 16, 37 and 1141 select a verified opening deal and You start; choose the catalogue and opponent, then Deal seeded hole. Custom seed and starter remain supported.
+- After completing a test hole, **Try same deal · Arnie/Classic** switches only the catalogue, retaining the exact seed, opponent and starter; **Replay same catalogue** keeps the active settings. Card choices can diverge after the same starting deal.
+- Under the completed table, the same-deal comparison records the latest finished hole for each catalogue, keyed by seed, opponent and starter. It shows final scores, outcome, turns, your selected recipes and whether hints were used. The optional preference and notes can be copied as text to share privately. No telemetry, accounts, storage or network submissions; results are held in this tab only and a replay replaces the previous result for that catalogue. Copy feedback before reload/close.
+- If Arnie is feasible but not selected and would achieve the same official net score, a small collapsed equal-scoring explanation appears in the finished lab hand. It is **not** additional Dots; the official recipes, penalties, score, winner and AI tie ordering are unchanged.
+- Standard Quick Hole and Play 9 remain Classic. Engine, match, lab opponent, and pile logic files unchanged. V0.1E.2 simulation evidence supported an isolated trial, not adoption. Human preference remains the next gate.
 
 ## V0.1E.1 — Traditional Dots and Arnie trial
 

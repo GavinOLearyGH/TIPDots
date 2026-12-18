@@ -202,3 +202,28 @@ body.table-focus{overflow-anchor:none}
 /* V0.1E.1 guide aliases and lab-only new deal control. */
 .recipe .muted{font-size:12px;margin:0 0 5px}
 .lab-settings button{grid-column:1/-1}
+
+/* V0.1E.3 — lab-only comparison and alternative explanation. */
+body[data-mode="lab"] .example-deals{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--heritage);font-size:12px;font-weight:700}
+body[data-mode="lab"] .example-deals span{margin-right:auto}
+body[data-mode="lab"] .example-deals button{min-width:48px;min-height:48px;padding:6px 9px}
+body[data-mode="lab"] .result-center #next-hole{background:transparent;color:var(--heritage)}
+body[data-mode="lab"] .equal-route{font-size:12px;color:#e7f1e9;margin-top:6px;padding:6px 8px;border:1px solid #6e9981;border-radius:6px}
+body[data-mode="lab"] .equal-route summary{cursor:pointer;min-height:48px;line-height:48px;font-weight:700}
+body[data-mode="lab"] .equal-route p{margin:4px 0}
+body[data-mode="lab"] .lab-comparison{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:12px;padding:12px;display:grid;gap:12px}
+body[data-mode="lab"] .lab-comparison[hidden],body[data-mode="lab"] #review-fallback[hidden]{display:none}
+body[data-mode="lab"] .lab-comparison h2{font-size:18px;color:var(--heritage)}
+body[data-mode="lab"] .comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body[data-mode="lab"] .comparison-result{display:flex;flex-direction:column;gap:5px;background:var(--soft);padding:9px;border-radius:8px;overflow-wrap:anywhere}
+body[data-mode="lab"] .comparison-result h3{font-size:14px;color:var(--heritage)}
+body[data-mode="lab"] .comparison-result strong{font-size:24px;color:var(--heritage)}
+body[data-mode="lab"] .comparison-result strong small{font-size:14px}
+body[data-mode="lab"] .comparison-result span,body[data-mode="lab"] .comparison-result small{font-size:12px;color:var(--sage)}
+body[data-mode="lab"] .trial-vote{border:0;margin:0;padding:0;min-width:0}
+body[data-mode="lab"] .trial-vote legend,body[data-mode="lab"] .trial-notes-label{font-size:13px;font-weight:700;color:var(--heritage)}
+body[data-mode="lab"] .trial-vote-options{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:7px}
+body[data-mode="lab"] .trial-vote-options button{font-size:12px;padding:6px;min-width:0}
+body[data-mode="lab"] .trial-vote-options button[aria-pressed="true"]{background:var(--heritage);color:white;border-color:var(--heritage)}
+body[data-mode="lab"] .trial-notes-label{display:grid;gap:5px}
+body[data-mode="lab"] .lab-comparison textarea{width:100%;border:1px solid #79877d;border-radius:8px;padding:8px;font:inherit;resize:vertical}
