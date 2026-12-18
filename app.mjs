@@ -85,7 +85,7 @@ function moveText(m){
 function middle(effect){
   if(game.phase==='ended')return resultPanel();
   const player=game.active===0,active=game.phase==='draw'&&player,pending=game.phase==='resolve'&&player;
-  const title=!player?'Computer’s turn':pending?'Choose how to play':'Choose a card source';
+  const title=!player?'Computer’s turn':pending?'Choose how to play':'Choose a pile';
   let body='',instruction='';
   if(pending){
     const name=cardName(game.pending.type), from=game.source==='stock'?'From deck':'From discard';
@@ -112,7 +112,7 @@ function matchBar(){
 function updateScorecard(){
  if(mode!=='match')return;
  const st=matchStatus(savedMatch),rows=scorecardRows(savedMatch);
- document.querySelector('#scorecard-body').innerHTML='<div class="scorecard-summary"><strong>'+esc(st.complete?st.result:st.standing)+'</strong><p>'+st.rows.length+' holes completed · '+st.remaining+' remaining'+(st.complete&&st.remaining?' (match decided)':'')+'</p><div class="scorecard-record"><span><b>'+st.won+'</b> Won</span><span><b>'+st.halved+'</b> Halved</span><span><b>'+st.lost+'</b> Lost</span></div></div><table class="match-scorecard"><thead><tr><th scope="col">Hole</th><th scope="col">You</th><th scope="col">Computer</th><th scope="col">Match</th></tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+r.hole+'</th><td class="'+(r.point===1?'winner-score':'')+'">'+(r.dots?signed(r.dots[0]):'—')+'</td><td class="'+(r.point===-1?'winner-score':'')+'">'+(r.dots?signed(r.dots[1]):'—')+'</td><td>'+standingText(r.lead)+'</td></tr>').join('')+'<tr class="scorecard-total"><th scope="row">Dots</th><td>'+signed(st.totals[0])+'</td><td>'+signed(st.totals[1])+'</td><td>—</td></tr></tbody></table><p class="muted">Holes won decide the match. Total Dots are for reference only.</p>';
+ document.querySelector('#scorecard-body').innerHTML='<div class="scorecard-summary"><strong>'+esc(st.complete?st.result:st.standing)+'</strong><p>'+st.rows.length+(st.rows.length===1?' hole':' holes')+' completed · '+(st.complete&&st.remaining?st.remaining+' unplayed · Match decided':st.remaining+' remaining')+'</p><div class="scorecard-record"><span><b>'+st.won+'</b> Won</span><span><b>'+st.halved+'</b> Halved</span><span><b>'+st.lost+'</b> Lost</span></div></div><table class="match-scorecard"><thead><tr><th scope="col">Hole</th><th scope="col">You</th><th scope="col">Computer</th><th scope="col">Match</th></tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+r.hole+'</th><td class="'+(r.point===1?'winner-score':'')+'">'+(r.dots?signed(r.dots[0]):'—')+'</td><td class="'+(r.point===-1?'winner-score':'')+'">'+(r.dots?signed(r.dots[1]):'—')+'</td><td>'+standingText(r.lead)+'</td></tr>').join('')+'<tr class="scorecard-total"><th scope="row">Dots</th><td>'+signed(st.totals[0])+'</td><td>'+signed(st.totals[1])+'</td><td>—</td></tr></tbody></table><p class="muted">Holes won decide the match. Total Dots are for reference only.</p>';
 }
 function openScorecard(){updateScorecard();document.querySelector('#scorecard-dialog').showModal();}
 function resultPanel(){
@@ -120,7 +120,7 @@ function resultPanel(){
   const reason=game.reason==='turn-limit'?'Turn limit reached · All cards counted':'Final turn complete · All cards counted';
   const labStats=isLab?'<p class="lab-result">Seed '+settings.seed+' · '+esc(lab.PROFILES[settings.profile])+'<br>Turns: you '+game.players[0].turns+', computer '+game.players[1].turns+' · First finish: '+(game.finisher===null?'Neither':game.finisher===0?'You':'Computer')+'<br>Recipes: you '+game.results[0].recipes.length+', computer '+game.results[1].recipes.length+'</p>':'';
   const st=mode==='match'?matchStatus(savedMatch):null;
-  const matchResult=st?'<div class="hole-match-result"><strong>'+esc(st.complete?st.result:st.standing)+'</strong><small>'+(st.complete?'Match complete':st.remaining+' holes remaining')+'</small></div>':'';
+  const matchResult=st?'<div class="hole-match-result"><strong>'+esc(st.complete?st.result:st.standing)+'</strong><small>'+(st.complete?'Match complete':st.remaining+(st.remaining===1?' hole remaining':' holes remaining'))+'</small></div>':'';
   const action=st?.complete?'<button class="primary" id="finish-scorecard">View match scorecard</button>': '<button class="primary" id="next-hole">'+(isLab?'Replay same deal':st?'Next hole · '+(hole+1)+' of 9':'Play another hole')+'</button>';
   return '<section class="result result-center" aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">'+title+'</h2><p class="reason">'+reason+'</p><div class="compact-totals"><span>You <strong>'+signed(game.results[0].total)+'</strong></span><span>Computer <strong>'+signed(game.results[1].total)+'</strong></span></div>'+matchResult+labStats+action+'</section>';
 }
@@ -128,7 +128,7 @@ function render({focus=false,effect=''}={}){
   if(!game)return;
   const ended=game.phase==='ended',active=ended?'Complete':game.active===0?'Your turn':'Computer’s turn',final=!ended&&game.finisher!==null;
   const actions=ended?'':game.history.slice(-2).map(m=>'<p>'+esc(moveText(m))+'</p>').join('');
-  root.innerHTML='<div class="table'+(ended?' ended':'')+(mode==='match'?' match-table':'')+'">'+(mode==='match'?matchBar():'')+'<div class="table-top"><span>'+(mode==='match'?'':('Hole '+hole+' · '))+(ended?'Complete':'Turn '+Math.min(game.players[game.active].turns+1,game.maxTurns)+'/'+game.maxTurns)+'</span><span class="turn-indicator"><span class="turn-dot" aria-hidden="true"></span>'+active+'</span></div>'+(final?'<div class="final-banner" role="status">Final turn · '+(game.active===0?'Your last move':'Computer’s last move')+'</div>':'')+seat(1,effect)+middle(effect)+seat(0,effect)+(actions?'<div class="move-history" aria-label="Recent moves">'+actions+'</div>':'')+'</div>';
+  root.innerHTML='<div class="table'+(ended?' ended':'')+(mode==='match'?' match-table':'')+'">'+(mode==='match'?matchBar():'')+'<div class="table-top"><span>'+(mode==='match'?'':('Hole '+hole+' · '))+(ended?'All cards counted':'Turn '+Math.min(game.players[game.active].turns+1,game.maxTurns)+'/'+game.maxTurns)+'</span><span class="turn-indicator"><span class="turn-dot" aria-hidden="true"></span>'+active+'</span></div>'+(final?'<div class="final-banner" role="status">Final turn · '+(game.active===0?'Your last move':'Computer’s last move')+'</div>':'')+seat(1,effect)+middle(effect)+seat(0,effect)+(actions?'<div class="move-history" aria-label="Recent moves">'+actions+'</div>':'')+'</div>';
   root.classList.toggle('reveal-mode',rejectMode);
   document.querySelector('#restart').hidden=ended||mode==='match';
   if(mode==='match'&&document.querySelector('#scorecard-dialog').open)updateScorecard();

@@ -145,3 +145,5 @@ body.playing main{padding-top:12px}
  .ended .player-grid .playing-card{height:76px;min-height:76px}
 }
 @media(max-width:359px){.opponent-grid{gap:3px}.opponent-grid .card-name{font-size:9px}.move-area .pending-layout{gap:8px}.pending-actions .choice strong{font-size:12px}.pending-actions .choice small{font-size:10px}.heading h1{font-size:20px}.match-scorecard{font-size:12px}.match-scorecard th,.match-scorecard td{padding:8px 3px}}
+
+.under-table .text-button{min-width:48px}
