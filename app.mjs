@@ -6,9 +6,9 @@ import {canHold,holdsUsed,variantAct,chooseCourseMove} from './course-rules.mjs?
 import {TURN_TIMING,rememberCards,animateDraw,animateMove} from './table-motion.mjs?v=0.1h.5';
 const root=document.querySelector('#game');
 const isLab=document.body.dataset.mode==='lab';
-const lab=isLab?await import('./lab-strategies.mjs?v=0.1g'):null;
-const trial=isLab?await import('./lab-course-trials.mjs?v=0.1h'):null;
-const review=isLab?await import('./lab-review.mjs?v=0.1h'):null;
+const lab=isLab?await import('./lab-intelligence.mjs?v=0.1i.1'):null;
+const trial=lab;
+const review=lab;
 const comparisons=new Map();let recordedGame=null,hintsUsed=false;
 let settings={seed:101,profile:'basic',starter:0,ruleset:'arnie',par:4,holdOnce:true},hints=false;
 const makeHole=starter=>isLab?trial.newTrialHole({...settings,starter}):newHole({starter,ruleset:STANDARD_RULESET});
