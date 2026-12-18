@@ -175,3 +175,8 @@ For extended strategy simulations: `node tests/strategy-review.mjs`. Browser tes
 
 ## V0.1H.2 — TIPCore Phase 3 pilot
 The entry navigation uses the pinned local TIPCore 0.1.0 bundle, registry 1.0.0 and V1.1 header. Gameplay and active 64px masthead/card table retained; discovery is entry-only. See [scope and release gate](docs/tipcore-phase3.md) and [pin](vendor/tipcore-0.1.0/PIN.json).
+
+
+## V0.1I.1 — Strategic TIP (Playtest Lab only)
+
+Select **Strategic TIP** in the Lab opponent selector and deal a seeded hole. It combines recipe potential, patient finishing, legal Hold Once and a penalty for offering useful cards to the opposing visible hand. The policy considers only public cards, counts and turn state; unknown card estimates use the unchanged 72-card deck distribution, not its actual order. Standard opponent remains the default everywhere. All existing profiles, rulesets, hole types, deck, scoring, match modes and normal gameplay are unchanged. The lab allows a same-seed comparison; a single result does not establish balance. The previous [V0.1I study](https://github.com/GavinOLearyGH/TIPDots/tree/v01i-strategy-study/studies) evaluated the Arnie catalogue; Classic support is for compatibility, not an established strength benchmark. Match-standing awareness has not been introduced.
