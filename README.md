@@ -1,6 +1,6 @@
 # TIPDots — The Card Table
 
-**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1D.2 (original V0.1A/B hole engine, Quick Hole, Play 9 and isolated lab).
+**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1D.3 (original V0.1A/B hole engine, Quick Hole, Play 9 and isolated lab).
 
 [GitHub Pages preview](https://gavinolearygh.github.io/TIPDots/)
 
@@ -13,6 +13,14 @@ Open `index.html` through a static HTTP server. No build, server, sign-in, datab
 - First hand with six revealed cards locks. Other player gets exactly one final turn unless at the eight-turn limit. If both reach eight, reveal and score. Higher net Dots wins; ties halve the hole.
 - The scoring engine finds the best non-overlapping recipes. A matched trouble card's penalty is replaced with the recipe's listed net value. Unused trouble is negative; other unused cards are zero. Dots are not golf strokes.
 - The score shown during play is for **visible cards only**, not the final score.
+
+## V0.1D.3 — Focused mobile table
+
+- The visible pile instruction strip is removed; direct card highlights, selection and a screen-reader-only contextual instruction remain.
+- On phones (up to 560 CSS px wide), Quick Hole and Play 9 automatically use a focused table. The home masthead, preview label and footer are hidden during play, returning when the player opens Menu. Dot guide, scorecard, hints, rules and menu stay accessible.
+- Tighter distances, viewport-responsive card heights, concise latest-move text, and a compact result panel minimize vertical scrolling. New holes start at the top. Final-turn wording is part of the turn indicator, and match standing remains in the match bar rather than being repeated in the results panel on phones.
+- Natural scrolling remains available for short viewports, accessibility zoom, long scoring breakdowns and optional recipe hints. This is not browser-native fullscreen; mobile browser chrome is controlled by the device. Desktop and isolated lab retain their normal headers and controls.
+- All gameplay, scoring, match persistence, deck and computer logic remain unchanged.
 
 ## V0.1D.2 — Direct card-table interaction
 

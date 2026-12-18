@@ -8,23 +8,23 @@ const assert=require('node:assert/strict');
   const sizes=[[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]];
   for(const [width,height] of sizes){
     await page.setViewportSize({width,height});await page.goto(url);await page.locator('[data-mode=quick]').click();await page.waitForSelector('.player-grid');
-    const metrics=await page.evaluate(()=>({width:innerWidth,actual:document.documentElement.scrollWidth,header:document.querySelector('.header-row').getBoundingClientRect().height+1,slots:document.querySelectorAll('.player-grid .playing-card').length,draw:document.querySelector('[data-draw=stock]').getBoundingClientRect().height,guide:document.querySelector('#guide').getBoundingClientRect().height}));
-    assert.equal(metrics.actual,width,JSON.stringify(metrics));assert.equal(metrics.header,64);assert.equal(metrics.slots,6);assert.ok(metrics.draw>=48&&metrics.guide>=48);
+    const metrics=await page.evaluate(()=>({width:innerWidth,actual:document.documentElement.scrollWidth,header:document.querySelector('.masthead').getBoundingClientRect().height,footer:document.querySelector('footer').getBoundingClientRect().height,viewport:innerHeight,documentHeight:document.documentElement.scrollHeight,slots:document.querySelectorAll('.player-grid .playing-card').length,draw:document.querySelector('[data-draw=stock]').getBoundingClientRect().height,guide:document.querySelector('#guide').getBoundingClientRect().height}));
+    assert.equal(metrics.actual,width,JSON.stringify(metrics));assert.equal(metrics.header,width<=560?0:64);if(width<=560)assert.equal(metrics.footer,0);if(width<=560&&height>=800)assert.ok(metrics.documentHeight<=height+1,JSON.stringify(metrics));assert.equal(metrics.slots,6);assert.ok(metrics.draw>=48&&metrics.guide>=48);
     await page.locator('[data-draw=stock]').click();await page.waitForSelector('[data-active-pile][aria-pressed=false]');
     const bounds=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth,targets:[...document.querySelectorAll('[data-slot]:not(:disabled)')].map(el=>{const x=el.getBoundingClientRect();return Math.min(x.width,x.height)})}));
     assert.equal(bounds.scroll,bounds.width);assert.ok(bounds.targets.every(n=>n>=48));
-    console.log(width+'×'+height+' header 64px, no horizontal overflow, legal targets ≥48px');
+    console.log(width+'×'+height+' focused mobile / standard desktop, no horizontal overflow, legal targets ≥48px');
   }
   await page.setViewportSize({width:390,height:844});await page.goto(url);await page.locator('[data-mode=quick]').click();await page.waitForSelector('.player-grid');
   await page.screenshot({path:'/tmp/tipdots-start.png',fullPage:true});
   await page.locator('#guide').click();assert.equal(await page.locator('#guide-dialog').evaluate(e=>e.open),true);assert.equal(await page.locator('.recipe').count(),7);await page.keyboard.press('Escape');assert.equal(await page.locator('#guide-dialog').evaluate(e=>e.open),false);assert.equal(await page.evaluate(()=>document.activeElement.id),'guide');
-  await page.locator('#products').click();assert.equal(await page.locator('[aria-current=page]').textContent(),'TIPDots Current · Playable Preview');await page.keyboard.press('Escape');
-  const beforePiles=await page.locator('.piles').boundingBox();
+  assert.equal(await page.locator('.masthead').isVisible(),false);assert.equal(await page.locator('#pile-instruction').evaluate(e=>e.classList.contains('sr-only')),true);
+  const beforePiles=await page.locator('.piles').boundingBox(),beforeHand=await page.locator('.player-grid').boundingBox();
   await page.locator('[data-draw=stock]').click();
   assert.equal(await page.locator('[data-active-pile]').getAttribute('aria-pressed'),'false');
   assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),4);
   assert.equal(await page.locator('[data-choice]').count(),0);assert.equal(await page.locator('[data-draw=stock]').isEnabled(),false);
-  const afterPiles=await page.locator('.piles').boundingBox();assert.equal(beforePiles.x,afterPiles.x);assert.equal(beforePiles.y,afterPiles.y);
+  const afterPiles=await page.locator('.piles').boundingBox();assert.equal(beforePiles.x,afterPiles.x);assert.equal(beforePiles.y,afterPiles.y);assert.deepEqual(await page.locator('.player-grid').boundingBox(),beforeHand);
   await page.locator('[data-active-pile]').click();assert.equal(await page.locator('[data-active-pile]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),6);
   await page.locator('[data-active-pile]').click();assert.equal(await page.locator('[data-active-pile]').getAttribute('aria-pressed'),'false');assert.equal(await page.locator('.player-grid button:not(:disabled)').count(),4);
   await page.locator('.player-grid button:not(:disabled)').first().click();await page.waitForTimeout(850);
@@ -38,7 +38,7 @@ const assert=require('node:assert/strict');
   }
   await page.waitForSelector('#next-hole');assert.equal(await page.locator('.player-grid .back').count(),0);assert.equal(await page.locator('.opponent-grid .back').count(),0);assert.equal(await page.locator('.compact-totals span').count(),2);
   await page.screenshot({path:'/tmp/tipdots-result.png',fullPage:true});
-  await page.locator('#next-hole').click();await page.waitForTimeout(800);assert.match(await page.locator('.table-top').textContent(),/Hole 2/);assert.equal(await page.locator('#next-hole').count(),0);
+  await page.locator('#next-hole').click();await page.waitForTimeout(800);assert.match(await page.locator('.table-top').textContent(),/Hole 2/);assert.equal(await page.locator('#next-hole').count(),0);assert.equal(await page.evaluate(()=>scrollY),0);
   await page.goto(new URL('lab.html',url).href);
   await page.waitForSelector('.player-grid');
   assert.equal(await page.locator('#hints').getAttribute('aria-pressed'),'false');
@@ -50,14 +50,14 @@ const assert=require('node:assert/strict');
   assert.match(await page.locator('#lab-note').innerText(),/2026.*Patient strategist/);
   await page.locator('#lab-settings button').click();assert.equal(await page.locator('.player-grid').innerText(),deal);
   await page.goto(url);await page.locator('[data-mode=quick]').click();await page.waitForSelector('.player-grid');assert.equal(await page.locator('#lab-settings').count(),0);
-  await page.locator('#menu').click();await page.locator('[data-mode=match]').click();
+  await page.locator('#menu').click();assert.equal(await page.locator('.masthead').isVisible(),true);await page.locator('#products').click();assert.equal(await page.locator('[aria-current=page]').textContent(),'TIPDots Current · Playable Preview');await page.keyboard.press('Escape');await page.locator('[data-mode=match]').click();
   await page.locator('[data-draw=stock]:not(:disabled)').waitFor();
   await page.locator('[data-draw=stock]').click();
   const pending=await page.locator('[data-active-pile] .playing-card').innerText(),hand=await page.locator('.player-grid').innerText();
   await page.reload();await page.locator('#resume-match').click();
   assert.equal(await page.locator('[data-active-pile] .playing-card').innerText(),pending);assert.equal(await page.locator('.player-grid').innerText(),hand);
   for(let turn=0;turn<144&&!await page.locator('#finish-scorecard').count();turn++){
-    if(await page.locator('#next-hole').count()){await page.locator('#next-hole').click();continue;}
+    if(await page.locator('#next-hole').count()){await page.locator('#next-hole').click();assert.equal(await page.evaluate(()=>scrollY),0);continue;}
     const ready=page.locator('[data-draw=stock]:not(:disabled),.player-grid button:not(:disabled),#next-hole,#finish-scorecard').first();
     await ready.waitFor({state:'visible'});
     if(await page.locator('[data-draw=stock]:not(:disabled)').count()){await page.locator('[data-draw=stock]').click();}

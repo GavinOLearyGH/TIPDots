@@ -27,7 +27,7 @@ function updateMenu(){
 }
 function showMenu(focus=false){
  clearTimeout(timer);timer=null;mode='menu';game=null;wantsSwap=false;
- document.body.classList.remove('playing');root.hidden=true;root.innerHTML='';
+ document.body.classList.remove('playing','table-focus');root.hidden=true;root.innerHTML='';
  document.querySelector('#mode-picker').hidden=false;document.querySelector('#game-controls').hidden=true;
  document.querySelector('#page-heading').textContent='Trouble is opportunity.';updateMenu();
  if(focus)document.querySelector('[data-mode="quick"]').focus({preventScroll:true});
@@ -39,7 +39,7 @@ function openGame(nextMode,resume=false){
   if(!resume)savedMatch=createMatch();
   game=currentHole(savedMatch);hole=savedMatch.holes.length;starter=game.starter;persist();
  }else{hole=1;starter=0;game=makeHole(starter);}
- document.body.classList.add('playing');document.querySelector('#mode-picker').hidden=true;
+ document.body.classList.add('playing','table-focus');document.querySelector('#mode-picker').hidden=true;
  root.hidden=false;document.querySelector('#game-controls').hidden=false;
  document.querySelector('#page-heading').textContent=mode==='match'?'Play 9':'Quick Hole';
  render({focus:true,effect:resume?'':'deal'});schedule();window.scrollTo({top:0,behavior:'instant'});
@@ -93,9 +93,9 @@ function middle(effect,view){
   const cardEffect=showPending?'active-flip':effect==='move'?'discard-enter':'';
   const activeCard=active?face(active,{effect:cardEffect}):null;
   return '<section class="middle move-area pile-table" aria-label="Play area"><div class="piles">'+
-    '<button type="button" class="pile draw-pile" data-draw="stock" aria-label="Draw from Draw Pile, '+game.stock.length+' cards remaining" '+(view.draw?'':'disabled')+'>'+stack(face(null,{hidden:true,deck:true}),game.stock.length)+'<span class="pile-label">Draw Pile</span><span class="pile-count">'+game.stock.length+' cards</span></button>'+
-    '<button type="button" class="pile active-pile'+(view.selected?' selected':'')+'" data-active-pile data-draw="discard" aria-label="'+esc(activeLabel)+'"'+activeAttrs+' '+(activeEnabled?'':'disabled')+'>'+stack(activeCard,view.activeCount)+'<span class="pile-label">Active Pile</span><span class="pile-count'+(view.selected?' active-selected':'')+'">'+(view.selected?'✓ Selected':'&nbsp;')+'</span></button>'+
-    '</div><p class="move-instruction" id="pile-instruction" aria-live="polite">'+esc(view.instruction)+'</p></section>';
+    '<button type="button" class="pile draw-pile" data-draw="stock" aria-describedby="pile-instruction" aria-label="Draw from Draw Pile, '+game.stock.length+' cards remaining" '+(view.draw?'':'disabled')+'>'+stack(face(null,{hidden:true,deck:true}),game.stock.length)+'<span class="pile-label">Draw Pile</span><span class="pile-count">'+game.stock.length+' cards</span></button>'+
+    '<button type="button" class="pile active-pile'+(view.selected?' selected':'')+'" data-active-pile data-draw="discard" aria-describedby="pile-instruction" aria-label="'+esc(activeLabel)+'"'+activeAttrs+' '+(activeEnabled?'':'disabled')+'>'+stack(activeCard,view.activeCount)+'<span class="pile-label">Active Pile</span><span class="pile-count'+(view.selected?' active-selected':'')+'">'+(view.selected?'✓ Selected':'&nbsp;')+'</span></button>'+
+    '</div><p class="sr-only" id="pile-instruction" aria-live="polite">'+esc(view.instruction)+'</p></section>';
 }
 function matchBar(){
  const st=matchStatus(savedMatch);
@@ -123,7 +123,7 @@ function resultPanel(){
 }
 function render({focus=false,effect=''}={}){
   if(!game)return;
-  const ended=game.phase==='ended',active=ended?'Complete':game.active===0?'Your turn':'Computer’s turn',final=!ended&&game.finisher!==null;
+  const ended=game.phase==='ended',active=ended?'Complete':game.active===0?(game.finisher!==null?'Your final turn':'Your turn'):(game.finisher!==null?'Computer’s final turn':'Computer’s turn'),final=!ended&&game.finisher!==null;
   const view=pileInteraction(game,wantsSwap);
   const actions=ended?'':game.history.slice(-2).map(m=>'<p>'+esc(moveText(m))+'</p>').join('');
   root.innerHTML='<div class="table'+(ended?' ended':'')+(mode==='match'?' match-table':'')+'">'+(mode==='match'?matchBar():'')+'<div class="table-top"><span>'+(mode==='match'?'':('Hole '+hole+' · '))+(ended?'All cards counted':'Turn '+Math.min(game.players[game.active].turns+1,game.maxTurns)+'/'+game.maxTurns)+'</span><span class="turn-indicator"><span class="turn-dot" aria-hidden="true"></span>'+active+'</span></div>'+(final?'<div class="final-banner" role="status">Final turn · '+(game.active===0?'Your last move':'Computer’s last move')+'</div>':'')+seat(1,effect,view)+middle(effect,view)+seat(0,effect,view)+(actions?'<div class="move-history" aria-label="Recent moves">'+actions+'</div>':'')+'</div>';
