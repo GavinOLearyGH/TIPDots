@@ -1,6 +1,6 @@
 # TIPDots — The Card Table
 
-**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1H.3 (portrait card table; TIPCore 0.1.3 navigation) (original V0.1A/B hole engine, Play 1, Play 3, Play 6, par-36 Play 9 and playtest lab).
+**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1H.4 (balanced portrait card table; TIPCore 0.1.3 navigation) (original V0.1A/B hole engine, Play 1, Play 3, Play 6, par-36 Play 9 and playtest lab).
 
 [GitHub Pages preview](https://gavinolearygh.github.io/TIPDots/)
 
@@ -13,6 +13,12 @@ Open `index.html` through a static HTTP server. No build, server, sign-in, datab
 - First hand with six revealed cards locks. Other player gets exactly one final turn unless at the eight-turn limit. If both reach eight, reveal and score. Higher net Dots wins; ties halve the hole.
 - The scoring engine finds the best non-overlapping recipes. A matched trouble card's penalty is replaced with the recipe's listed net value. Unused trouble is negative; other unused cards are zero. Dots are not golf strokes.
 - The score shown during play is for **visible cards only**, not the final score.
+
+## V0.1H.4 — Balanced pile strip
+
+- Remaining stock count sits to the left of the two centered piles, balancing the optional Hold on the right. Active Pile uses the single caption line for selection feedback, keeping both piles the same height in every state.
+- Next hole displays compact progress (for example, Next hole · 2/9) on one line; the full wording remains available to screen readers.
+- Presentation-only change: all game, course, scoring, opponent and persistence modules remain untouched.
 
 ## V0.1H.3 — Portrait card table
 

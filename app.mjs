@@ -109,8 +109,9 @@ function middle(effect,view){
   const activeCard=active?face(active,{effect:cardEffect}):null;
   const holdControl=view.human&&canHold(game)&&!view.selected?'<div class="hold-row"><button type="button" class="hold-button" id="hold" aria-label="Hold once — discard without revealing">Hold</button></div>':'';
   return '<section class="middle move-area pile-table" aria-label="Play area"><div class="piles">'+
-    '<button type="button" class="pile draw-pile" data-draw="stock" aria-describedby="pile-instruction" aria-label="Draw from Draw Pile, '+game.stock.length+' cards remaining" '+(view.draw?'':'disabled')+'>'+stack(face(null,{hidden:true,deck:true}),game.stock.length)+'<span class="pile-label">Draw Pile</span><span class="pile-count">'+game.stock.length+' cards</span></button>'+
-    '<button type="button" class="pile active-pile'+(view.selected?' selected':'')+'" data-active-pile data-draw="discard" aria-describedby="pile-instruction" aria-label="'+esc(activeLabel)+'"'+activeAttrs+' '+(activeEnabled?'':'disabled')+'>'+stack(activeCard,view.activeCount)+'<span class="pile-label">Active Pile</span><span class="pile-count'+(view.selected?' active-selected':view.pending?' active-unselected':'')+'">'+(view.selected?'✓ Selected':view.pending?'Tap to select':'&nbsp;')+'</span></button>'+
+    '<div class="stock-count" aria-hidden="true"><strong>'+game.stock.length+'</strong><span>cards left</span></div>'+
+    '<button type="button" class="pile draw-pile" data-draw="stock" aria-describedby="pile-instruction" aria-label="Draw from Draw Pile, '+game.stock.length+' cards remaining" '+(view.draw?'':'disabled')+'>'+stack(face(null,{hidden:true,deck:true}),game.stock.length)+'<span class="pile-label">Draw Pile</span></button>'+
+    '<button type="button" class="pile active-pile'+(view.selected?' selected':'')+'" data-active-pile data-draw="discard" aria-describedby="pile-instruction" aria-label="'+esc(activeLabel)+'"'+activeAttrs+' '+(activeEnabled?'':'disabled')+'>'+stack(activeCard,view.activeCount)+'<span class="pile-label pile-count'+(view.selected?' active-selected':view.pending?' active-unselected':'')+'">'+(view.selected?'✓ Selected':view.pending?'Tap to select':'Active Pile')+'</span></button>'+
     holdControl+'</div><p class="sr-only" id="pile-instruction" aria-live="polite">'+esc(view.instruction+(view.human&&canHold(game)&&!view.selected?' Or tap Hold to leave your hand unchanged.':''))+'</p></section>';
 }
 function matchBar(turnText,active){
@@ -136,7 +137,7 @@ function resultPanel(){
   const st=mode==='match'?matchStatus(savedMatch):null;
   const matchResult=st?'<div class="hole-match-result"><strong>'+esc(st.complete?st.result.replace(/^Computer\b/,'TIP'):st.standing)+'</strong><small>'+(st.complete?'Match complete':st.remaining+(st.remaining===1?' hole remaining':' holes remaining'))+'</small></div>':'';
   const paired=isLab?'<button class="primary" id="compare-deal">Try same deal · '+(settings.ruleset==='classic'?'Arnie':'Classic')+'</button>':'';
-  const action=st?.complete?'<button class="primary" id="finish-scorecard">View match scorecard</button>': '<button class="'+(isLab?'secondary':'primary')+'" id="next-hole">'+(isLab?'Replay same deal':st?'Next hole · '+(hole+1)+' of '+savedMatch.length:'Play again')+'</button>';
+  const action=st?.complete?'<button class="primary" id="finish-scorecard">View match scorecard</button>': '<button class="'+(isLab?'secondary':'primary')+'" id="next-hole"'+(st?' aria-label="Next hole · '+(hole+1)+' of '+savedMatch.length+'"':'')+'>'+(isLab?'Replay same deal':st?'Next hole · '+(hole+1)+'/'+savedMatch.length:'Play again')+'</button>';
   return '<section class="result result-center" aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">'+title+'</h2><p class="reason">'+reason+'</p><div class="compact-totals"><span>You <strong>'+signed(game.results[0].total)+'</strong></span><span>TIP <strong>'+signed(game.results[1].total)+'</strong></span></div>'+matchResult+labStats+paired+action+'</section>';
 }
 function renderComparison(){

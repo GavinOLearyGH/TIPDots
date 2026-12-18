@@ -31,7 +31,11 @@ async function metrics(page, label, requireFit){
   const p=each('.player-grid .playing-card'),o=each('.opponent-grid .playing-card');
   const controls=each('.table button:not(:disabled),#game-controls button:not([hidden])').filter(r=>r.w>0&&r.h>0);
   const draw=document.querySelector('.draw-pile .pile-stack'),active=document.querySelector('.active-pile .pile-stack'),hold=document.querySelector('#hold');
-  return {viewport:[innerWidth,innerHeight],overflow:[Math.max(0,document.documentElement.scrollWidth-innerWidth),Math.max(0,document.documentElement.scrollHeight-innerHeight)],scrollY,
+  const stock=document.querySelector('.stock-count'),piles=document.querySelector('.piles'),next=document.querySelector('.match-table #next-hole');
+  let nextLines=null;if(next){const r=document.createRange();r.selectNodeContents(next);nextLines=r.getClientRects().length;}
+  return {stock:stock&&{...rect(stock),count:Number(stock.querySelector('strong').textContent)},piles:piles&&rect(piles),
+    next:next&&{lines:nextLines,text:next.textContent,aria:next.getAttribute('aria-label'),overflow:next.scrollWidth-next.clientWidth},
+    viewport:[innerWidth,innerHeight],overflow:[Math.max(0,document.documentElement.scrollWidth-innerWidth),Math.max(0,document.documentElement.scrollHeight-innerHeight)],scrollY,
     p,o,controls,draw:draw&&rect(draw),active:active&&rect(active),hold:hold&&rect(hold),
     seat:document.querySelector('.opponent-grid').closest('section').getAttribute('aria-label'),
     clip:[...document.querySelectorAll('.player-grid .card-name,.opponent-grid .card-name')].filter(el=>el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1).map(el=>el.textContent)};
@@ -42,7 +46,14 @@ async function metrics(page, label, requireFit){
  assert.equal(new Set(m.p.map(r=>Math.round(r.y))).size,2,note);assert.equal(new Set(m.o.map(r=>Math.round(r.y))).size,2,note);
  assert.ok(m.p.every((r,i)=>r.h>r.w&&r.w>=47.99&&r.h>=59.99&&Math.abs(r.w-m.o[i].w)<1&&Math.abs(r.h-m.o[i].h)<1),note);
  assert.ok(m.controls.every(r=>Math.min(r.w,r.h)>=47.99),note);assert.deepEqual(m.clip,[]);
- if(m.draw&&m.active){assert.ok(m.active.x>m.draw.right&&m.active.x-m.draw.right<42,note);if(m.hold)assert.ok(m.hold.x>=m.active.right,note);}
+ if(m.draw&&m.active){
+  assert.ok(m.active.x>m.draw.right&&m.active.x-m.draw.right<42,note);
+  assert.ok(Math.abs(m.draw.y-m.active.y)<1,note);
+  assert.ok(Math.abs((m.draw.x+m.active.right)/2-(m.piles.x+m.piles.right)/2)<1,note);
+  assert.ok(m.stock.right<=m.draw.x&&Math.abs((m.stock.y+m.stock.h/2)-(m.draw.y+m.draw.h/2))<3,note);
+  if(m.hold){assert.ok(m.hold.x>=m.active.right,note);assert.ok(Math.abs((m.hold.y+m.hold.h/2)-(m.active.y+m.active.h/2))<3,note);}
+ }
+ if(m.next){assert.equal(m.next.lines,1,note);assert.ok(m.next.overflow<=1,note);assert.match(m.next.text,/^Next hole · [0-9]+\/[0-9]+$/);assert.match(m.next.aria,/^Next hole · [0-9]+ of [0-9]+$/);}
  if(requireFit){assert.ok(m.overflow[1]<=1,note);assert.equal(m.scrollY,0,note);}
  console.log(label+' '+m.viewport.join('×')+' cards '+Math.round(m.p[0].w)+'×'+Math.round(m.p[0].h)+' overflow '+m.overflow.join('/')+'px');
  return m;
@@ -54,9 +65,9 @@ try{
   await page.goto(url);
   const fit=height>=640;
   await page.locator('[data-mode=quick]').click();
-  await metrics(page,'Play 1 opening',fit);
-  await page.locator('[data-draw=stock]').click();await metrics(page,'Play 1 draw',fit);
-  await page.locator('[data-active-pile]').click();await metrics(page,'Play 1 selected',fit);
+  const opening=await metrics(page,'Play 1 opening',fit);
+  await page.locator('[data-draw=stock]').click();const drawn=await metrics(page,'Play 1 draw',fit);assert.equal(drawn.stock.count,opening.stock.count-1);assert.deepEqual(drawn.draw,opening.draw);assert.deepEqual(drawn.active,opening.active);
+  await page.locator('[data-active-pile]').click();const selected=await metrics(page,'Play 1 selected',fit);assert.equal(selected.stock.count,drawn.stock.count);assert.deepEqual(selected.draw,drawn.draw);assert.deepEqual(selected.active,drawn.active);
   // In-page UI state is restored through the existing public save format.
   for(const length of [3,6,9]){
    for(const state of ['opening','ended',...(length===9?['hold']:[])]){
@@ -83,5 +94,5 @@ try{
   }
   await page.close();
  }
- assert.deepEqual(errors,[]);console.log('PASS: H3 mobile card geometry, TIP labels, adjacent piles, Hold and results');
+ assert.deepEqual(errors,[]);console.log('PASS: H4 mobile card geometry, centered piles, stock count, single-line next hole, Hold and results');
 }finally{await browser.close()}

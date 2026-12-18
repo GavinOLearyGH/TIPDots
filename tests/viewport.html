@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>TIPDots viewport QA</title><style>
 :root{font:15px system-ui;color:#073e28;background:#f5f2e9}body{margin:16px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.panel{max-width:360px;display:grid;gap:10px}h1,h2,p{margin:0}select,button{font:inherit;padding:8px;min-height:44px}iframe{border:1px solid #789383;background:white;flex:none}pre{white-space:pre-wrap;font:14px/1.4 monospace;margin:0;background:white;padding:12px;border:1px solid #cad7cf;border-radius:8px}small{line-height:1.4}
 </style></head><body>
-<div class="panel"><h1>TIPDots viewport QA · V0.1H.3</h1><p>Resize the actual card table and check each gameplay state. Start Play 1 for unsaved testing; the embedded table shares your device's saved match.</p>
+<div class="panel"><h1>TIPDots viewport QA · V0.1H.4</h1><p>Resize the actual card table and check each gameplay state. Start Play 1 for unsaved testing; the embedded table shares your device's saved match.</p>
 <label for="size">Browser viewport (CSS pixels)</label><select id="size"><option>320×568</option><option>360×640</option><option>375×667</option><option>390×700</option><option selected>390×844</option><option>430×932</option><option>667×375</option><option>768×1024</option></select>
 <button id="measure">Measure now</button><pre id="report" role="status">Loading table…</pre><small>Checks real layout dimensions, not a simulation. A nonzero vertical excess means scrolling is needed. Very short windows intentionally retain natural scrolling rather than clipping content. Modal dialogs may scroll.</small></div>
-<iframe id="table" title="TIPDots test viewport" width="390" height="844" src="../?v=0.1h.3-r3"></iframe>
+<iframe id="table" title="TIPDots test viewport" width="390" height="844" src="../?v=0.1h.4"></iframe>
 <script>
 const frame=document.getElementById('table'),size=document.getElementById('size'),report=document.getElementById('report');
 function measure(){

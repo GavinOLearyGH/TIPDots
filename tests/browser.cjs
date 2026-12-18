@@ -170,7 +170,7 @@ const assert=require('node:assert/strict');
       await page.locator('[data-draw=stock]:not(:disabled),.player-grid button:not(:disabled),#next-hole,#finish-scorecard').first().waitFor({state:'visible'});
       if(await page.locator('#finish-scorecard').count())break;
       if(await page.locator('#next-hole').count()){
-        assert.match(await page.locator('#next-hole').innerText(),new RegExp('of '+length));
+        assert.match(await page.locator('#next-hole').innerText(),new RegExp('/'+length+'$'));assert.match(await page.locator('#next-hole').getAttribute('aria-label'),new RegExp('of '+length+'$'));
         await page.locator('#next-hole').click();continue;
       }
       if(await page.locator('[data-draw=stock]:not(:disabled)').count())await page.locator('[data-draw=stock]').click();

@@ -403,3 +403,20 @@ body.table-focus .equal-route summary{min-height:48px;line-height:48px}
  body.table-focus .move-history{min-height:24px}
  body.table-focus .match-bar{margin-bottom:3px;padding-bottom:3px}
 }
+
+/* V0.1H.4 — balanced pile strip, count and Hold in the side columns.
+   One caption per pile keeps the physical cards level through every state. */
+.pile-table .piles{grid-template-areas:"count draw active hold"}
+.pile-table .stock-count{
+ grid-area:count;align-self:center;justify-self:center;
+ display:flex;flex-direction:column;align-items:center;gap:2px;
+ margin-bottom:16px;color:#d1e4d7;line-height:1.1;text-align:center;
+}
+.pile-table .stock-count strong{color:#fff;font-size:20px;line-height:1;font-weight:750}
+.pile-table .stock-count span{font-size:10px;white-space:nowrap}
+.pile-table .pile{align-self:center;justify-content:center}
+.pile-table .pile-label,.pile-table .pile-label.pile-count{
+ display:block;height:14px;min-height:14px;line-height:14px;font-size:11px;white-space:nowrap;
+}
+.pile-table .hold-row{margin-bottom:16px}
+body.table-focus .match-table .result-center #next-hole{white-space:nowrap;max-width:none}
