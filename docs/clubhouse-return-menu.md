@@ -1,0 +1,2 @@
+# Clubhouse return menu — Pages only
+Shared extension 0.1.0, TIPCore 0.1.3 and registry 1.1.0 remain byte-identical. TIPClubhouse is a menu shortcut before the three pillars, not a fourth pillar. Exact HTTPS Pages host only. Existing host guards, seven product order, preview destinations and production links are unchanged. The link uses top-level navigation for the TIPDaily mobile preview frame. No production or TIPmas changes.

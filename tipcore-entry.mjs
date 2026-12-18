@@ -1,5 +1,5 @@
 /* Navigation-only integration. Does not import, read or mutate match or engine state. */
-import {mountProductHeader} from "./vendor/tipcore-0.1.3/components/product-menu/product-menu.mjs";
+import {mountClubhouseHeader as mountProductHeader} from "./vendor/tipcore-clubhouse-0.1.0/menu.mjs";
 import {registry} from "./vendor/tipcore-0.1.3/registry/products.generated.mjs";
 import {registryForHost} from "./vendor/tipcore-0.1.3/registry/preview-routing.mjs";
 const root=document.getElementById("tipcore-entry");

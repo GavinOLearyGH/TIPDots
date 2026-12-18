@@ -1,0 +1,24 @@
+name: Clubhouse return menu validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'vendor/tipcore-clubhouse-0.1.0/**'
+      - 'tests/phase5-universal-menu.mjs'
+      - '.github/workflows/clubhouse-return-menu.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock --no-audit --no-fund --ignore-scripts playwright@1.55.0
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/phase5-universal-menu.mjs
+      - run: node -e "fetch('https://gavinolearygh.github.io/TIPClubhouse/').then(r=>{console.log(r.status);if(!r.ok)process.exitCode=1}).catch(e=>{console.error(e);process.exitCode=1})"

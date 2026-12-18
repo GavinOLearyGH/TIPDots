@@ -28,7 +28,18 @@ try{
   
   await button.click();assert.ok(await nav.isVisible());
   const expected=menuModel(registryForHost(registry,host),product.id).groups.flatMap(g=>g.products);
-  const actual=await nav.locator(".tip-product-nav__link").evaluateAll(es=>es.map(e=>({name:e.querySelector("span").childNodes[0].textContent,href:e.getAttribute("href"),current:e.getAttribute("aria-current"),h:e.getBoundingClientRect().height,text:e.textContent})));
+  const returnLink=nav.locator('[data-tip-clubhouse]');
+  const isPages=host==="gavinolearygh.github.io";
+  assert.equal(await returnLink.count(),isPages?1:0,"Clubhouse only on Pages");
+  if(isPages){
+   assert.equal(await returnLink.getAttribute("href"),"https://gavinolearygh.github.io/TIPClubhouse/");
+   assert.equal(await returnLink.getAttribute("target"),"_top");
+   assert.ok(await returnLink.isVisible());
+   assert.ok((await returnLink.boundingBox()).height>=48);
+   assert.equal(await nav.locator(".tip-product-nav__link").first().getAttribute("data-tip-clubhouse"),"");
+   assert.ok((await returnLink.textContent()).includes("TIPClubhouse"));
+  }
+  const actual=await nav.locator(".tip-product-nav__link:not([data-tip-clubhouse])").evaluateAll(es=>es.map(e=>({name:e.querySelector("span").childNodes[0].textContent,href:e.getAttribute("href"),current:e.getAttribute("aria-current"),h:e.getBoundingClientRect().height,text:e.textContent})));
   assert.deepEqual(actual.map(x=>x.name),expectedNames);
   assert.deepEqual(actual.map(x=>x.href),expected.map(x=>x.href));
   assert.equal(actual.filter(x=>x.current==="page").length,1);
@@ -45,7 +56,7 @@ try{
    assert.ok(guarded,"Challenge start navigation guard");
    await page.keyboard.press("Escape");
   }
-  console.log("PASS "+product.id+" "+host+" "+width+"px — 7 entries, one current, exact routes, 48px, Escape");
+  console.log("PASS "+product.id+" "+host+" "+width+"px — 7 pillar entries + Pages-only Clubhouse, one current, exact routes, 48px, Escape");
   await ctx.close()
  }
 }finally{await browser?.close();server.kill()}
