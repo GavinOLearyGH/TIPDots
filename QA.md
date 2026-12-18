@@ -59,3 +59,7 @@ Seeded self-play: 2,000 identical basic-policy holes, alternating starter; 843 p
 ## V0.1D.4 — Header and spacing restoration
 - Restored V0.1D.2 mobile table spacing, cards, gutters and full 64px Irish Par header with product menu in active play. Removed the over-compressed D.3 mobile layout; no forced fit or scroll lock. Kept the visible pile instruction removed and its accessible description, stable geometry and next-hole scroll reset.
 - 34 rules, scoring, match and interaction tests passed. Browser assertions restored for visible header, product menu and footer during play. Local browser viewport runner remains blocked by missing Chromium binary; physical mobile validation remains open.
+
+## V0.1D.5 — Distinct reveal and swap feedback
+- Initial available piles have neutral outlines, pending stock card has no selection outline and “Tap to select” cue, reveal targets have dashed mint borders and Reveal label, selected Active Pile and six swap targets use solid gold feedback. Screen-reader slot labels include the legal action; no new action, menu or layout change.
+- Existing 34 rules/scoring/match/adapter tests passed. Browser regression assertions cover outline/border, aria-pressed, legal target labels, selected state, toggling and stable hand geometry. Local headless mobile suite remains unavailable due to missing Chromium executable; physical mobile QA needed.

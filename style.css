@@ -187,3 +187,14 @@ body.table-focus{overflow-anchor:none}
  .pile-table{padding:8px 0}
  .pile-table .pile{min-height:0;gap:4px}
 }
+
+/* V0.1D.5 — separate availability, reveal and actual swap selection.
+   Gold means the player has committed to a swap target, not just a legal tap. */
+.pile-table .pile:not(:disabled) .playing-card{outline:2px solid #a6c7b3;outline-offset:2px}
+.pile-table .active-pile[aria-pressed="false"] .playing-card{outline:none;box-shadow:0 2px 0 #062c2040}
+.pile-table .active-pile.selected .playing-card{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 5px #d9b97526}
+.pile-table .active-unselected{color:#c6e5d3;font-weight:650}
+.player-grid button.playing-card[data-action="reject"]:not(:disabled){border:2px dashed #b8e1cc;color:#e4f2e9}
+.player-grid button.playing-card[data-action="reject"] .card-name{color:#e4f2e9;font-weight:750}
+.player-grid button.playing-card[data-action="swap"]:not(:disabled){border:2px solid var(--gold)}
+.table .pile:not(.selected):focus-visible,.table .playing-card[data-action="reject"]:focus-visible{outline:3px solid #f4fff8;outline-offset:3px}

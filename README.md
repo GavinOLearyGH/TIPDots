@@ -1,6 +1,6 @@
 # TIPDots — The Card Table
 
-**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1D.4 (original V0.1A/B hole engine, Quick Hole, Play 9 and isolated lab).
+**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1D.5 (original V0.1A/B hole engine, Quick Hole, Play 9 and isolated lab).
 
 [GitHub Pages preview](https://gavinolearygh.github.io/TIPDots/)
 
@@ -13,6 +13,13 @@ Open `index.html` through a static HTTP server. No build, server, sign-in, datab
 - First hand with six revealed cards locks. Other player gets exactly one final turn unless at the eight-turn limit. If both reach eight, reveal and score. Higher net Dots wins; ties halve the hole.
 - The scoring engine finds the best non-overlapping recipes. A matched trouble card's penalty is replaced with the recipe's listed net value. Unused trouble is negative; other unused cards are zero. Dots are not golf strokes.
 - The score shown during play is for **visible cards only**, not the final score.
+
+## V0.1D.5 — Distinguish reveal from swap
+
+- Before drawing, available piles have neutral sage outlines; no hand cards are actionable. A newly drawn stock card is face up but unselected, without a selection ring, with a short “Tap to select” cue.
+- Revealable cards have a pale mint dashed outline and the label “Reveal.” Revealed cards remain unavailable. Tapping a reveal target rejects the pending draw and reveals the existing card.
+- Selecting the Active Pile restores the gold selection ring, “Selected” indicator and solid gold outlines on all six swap targets. Deselecting a stock draw restores the reveal appearance. A directly taken Active Pile card is selected immediately as before; it must be swapped.
+- Accessibility labels communicate reveal or swap, and the fixed-height pile subtitle avoids layout movement. No action menus, card-table geometry, rules, scoring, or persistence changes.
 
 ## V0.1D.4 — Restore the Irish Par header and table spacing
 

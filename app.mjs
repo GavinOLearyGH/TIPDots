@@ -48,15 +48,15 @@ function openGame(nextMode,resume=false){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cardName=type=>TYPES[type].name;
 const chip=t=>'<span class="type-chip '+TYPES[t].category.toLowerCase()+'">'+esc(cardName(t))+'</span>';
-function face(card,{hidden=false,deck=false,group=null,button=false,index=0,enabled=false,effect='',delay=0}={}){
+function face(card,{hidden=false,deck=false,group=null,button=false,index=0,enabled=false,action='',effect='',delay=0}={}){
   const def=hidden?null:TYPES[card.type], cls='playing-card '+(hidden?'back':def.category.toLowerCase())+(group?' matched':'')+(effect?' '+effect:'');
-  const content=hidden?(deck?'<span class="deck-brand">TIP<small>Dots</small></span>':'<span class="card-symbol" aria-hidden="true">◆</span><span class="card-name">Hidden</span>'):
+  const content=hidden?(deck?'<span class="deck-brand">TIP<small>Dots</small></span>':'<span class="card-symbol" aria-hidden="true">◆</span><span class="card-name">'+(action==='reject'?'Reveal':'Hidden')+'</span>'):
     (def.penalty?'<span class="card-penalty'+(group?' saved':'')+'">'+(group?'Saved':signed(def.penalty))+'</span>':'')+
     '<span class="card-symbol" aria-hidden="true">'+def.symbol+'</span><span class="card-name">'+esc(def.name)+'</span><span class="card-category">'+def.category+'</span>'+
     (group?'<span class="group-tag" aria-hidden="true">'+group.letter+'</span>':'');
   const label=hidden?'Hidden card':def.name+(def.penalty?(group?', trouble resolved':', unresolved penalty '+signed(def.penalty)):'')+(group?', '+group.name+' combination '+group.letter:'');
   const delta=effect==='deal-in'?' style="--delay:'+delay+'ms"':'';
-  if(button) return '<button type="button" class="'+cls+'" data-slot="'+index+'" aria-label="Card '+(index+1)+': '+label+'" '+(enabled?'':'disabled')+delta+'>'+content+'</button>';
+  if(button) return '<button type="button" class="'+cls+'" data-slot="'+index+'"'+(action?' data-action="'+action+'"':'')+' aria-label="Card '+(index+1)+': '+label+(action?(action==='reject'?' · Reveal':' · Swap'):'')+'" '+(enabled?'':'disabled')+delta+'>'+content+'</button>';
   return '<div class="'+cls+'" role="img" aria-label="'+label+'"'+delta+'>'+content+'</div>';
 }
 function scoreChips(score){
@@ -73,9 +73,9 @@ function hintPanel(shown){
 function seat(i,effect,interaction){
   const p=game.players[i], own=i===0, shown=visibleCards(p),
     result=game.phase==='ended'?game.results[i]:scoreHand(shown), groups=new Map(),
-    allowed=new Set(interaction.slots.map(a=>a.index));
+    allowed=new Map(interaction.slots.map(a=>[a.index,a.type]));
   result.recipes.forEach((r,j)=>r.cardIds.forEach(id=>groups.set(id,{letter:String.fromCharCode(65+j),name:r.name})));
-  return '<section aria-label="'+(own?'Your':'Computer')+' hand"><div class="seat-head"><div class="seat-name">'+(own?'You':'Computer')+' <small>'+revealCount(p)+'/6 revealed'+(game.phase!=='ended'&&game.finisher===i?' · locked':'')+'</small></div><span class="visible-score">'+(game.phase==='ended'?'Final Dots':'Visible Dots')+' <strong>'+signed(result.total)+'</strong></span></div><div class="'+(own?'player-grid':'opponent-grid')+'">'+p.slots.map((s,index)=>face(s.card,{hidden:!s.revealed,group:s.revealed?groups.get(s.card.id):null,button:own,index,enabled:own&&allowed.has(index),effect:effect==='deal'?'deal-in':effect==='move'&&game.lastMove?.player===i&&game.lastMove?.index===index?'slot-enter':'',delay:index*24})).join('')+'</div>'+scoreChips(result)+(own?hintPanel(shown):'')+'</section>';
+  return '<section aria-label="'+(own?'Your':'Computer')+' hand"><div class="seat-head"><div class="seat-name">'+(own?'You':'Computer')+' <small>'+revealCount(p)+'/6 revealed'+(game.phase!=='ended'&&game.finisher===i?' · locked':'')+'</small></div><span class="visible-score">'+(game.phase==='ended'?'Final Dots':'Visible Dots')+' <strong>'+signed(result.total)+'</strong></span></div><div class="'+(own?'player-grid':'opponent-grid')+'">'+p.slots.map((s,index)=>face(s.card,{hidden:!s.revealed,group:s.revealed?groups.get(s.card.id):null,button:own,index,enabled:own&&allowed.has(index),action:own?(allowed.get(index)||''):'',effect:effect==='deal'?'deal-in':effect==='move'&&game.lastMove?.player===i&&game.lastMove?.index===index?'slot-enter':'',delay:index*24})).join('')+'</div>'+scoreChips(result)+(own?hintPanel(shown):'')+'</section>';
 }
 function moveText(m){
   if(!m)return '';
@@ -94,7 +94,7 @@ function middle(effect,view){
   const activeCard=active?face(active,{effect:cardEffect}):null;
   return '<section class="middle move-area pile-table" aria-label="Play area"><div class="piles">'+
     '<button type="button" class="pile draw-pile" data-draw="stock" aria-describedby="pile-instruction" aria-label="Draw from Draw Pile, '+game.stock.length+' cards remaining" '+(view.draw?'':'disabled')+'>'+stack(face(null,{hidden:true,deck:true}),game.stock.length)+'<span class="pile-label">Draw Pile</span><span class="pile-count">'+game.stock.length+' cards</span></button>'+
-    '<button type="button" class="pile active-pile'+(view.selected?' selected':'')+'" data-active-pile data-draw="discard" aria-describedby="pile-instruction" aria-label="'+esc(activeLabel)+'"'+activeAttrs+' '+(activeEnabled?'':'disabled')+'>'+stack(activeCard,view.activeCount)+'<span class="pile-label">Active Pile</span><span class="pile-count'+(view.selected?' active-selected':'')+'">'+(view.selected?'✓ Selected':'&nbsp;')+'</span></button>'+
+    '<button type="button" class="pile active-pile'+(view.selected?' selected':'')+'" data-active-pile data-draw="discard" aria-describedby="pile-instruction" aria-label="'+esc(activeLabel)+'"'+activeAttrs+' '+(activeEnabled?'':'disabled')+'>'+stack(activeCard,view.activeCount)+'<span class="pile-label">Active Pile</span><span class="pile-count'+(view.selected?' active-selected':view.pending?' active-unselected':'')+'">'+(view.selected?'✓ Selected':view.pending?'Tap to select':'&nbsp;')+'</span></button>'+
     '</div><p class="sr-only" id="pile-instruction" aria-live="polite">'+esc(view.instruction)+'</p></section>';
 }
 function matchBar(){
