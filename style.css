@@ -198,3 +198,7 @@ body.table-focus{overflow-anchor:none}
 .player-grid button.playing-card[data-action="reject"] .card-name{color:#e4f2e9;font-weight:750}
 .player-grid button.playing-card[data-action="swap"]:not(:disabled){border:2px solid var(--gold)}
 .table .pile:not(.selected):focus-visible,.table .playing-card[data-action="reject"]:focus-visible{outline:3px solid #f4fff8;outline-offset:3px}
+
+/* V0.1E.1 guide aliases and lab-only new deal control. */
+.recipe .muted{font-size:12px;margin:0 0 5px}
+.lab-settings button{grid-column:1/-1}

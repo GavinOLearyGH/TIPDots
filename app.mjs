@@ -1,11 +1,11 @@
-import {TYPES,RECIPES,newHole,act,playComputerTurn,scoreHand,visibleCards,revealCount,signed,seededRng} from './engine.mjs?v=0.1.0';
-import {pileInteraction} from './pile-interaction.mjs?v=0.1d2';
-import {createMatch,currentHole,advanceMatch,matchStatus,serializeMatch,restoreMatch,scorecardRows,standingText,SAVE_KEY} from './match.mjs?v=0.1d1';
+import {TYPES,RULESETS,recipesFor,newHole,act,playComputerTurn,scoreHand,visibleCards,revealCount,signed,seededRng} from './engine.mjs?v=0.1e1';
+import {pileInteraction} from './pile-interaction.mjs?v=0.1e1';
+import {createMatch,currentHole,advanceMatch,matchStatus,serializeMatch,restoreMatch,scorecardRows,standingText,SAVE_KEY} from './match.mjs?v=0.1e1';
 const root=document.querySelector('#game');
 const isLab=document.body.dataset.mode==='lab';
-const lab=isLab?await import('./lab-strategies.mjs?v=0.1c1'):null;
-let settings={seed:101,profile:'basic',starter:0},hints=false;
-const makeHole=starter=>newHole({starter,...(isLab?{rng:seededRng(settings.seed)}:{})});
+const lab=isLab?await import('./lab-strategies.mjs?v=0.1e1'):null;
+let settings={seed:101,profile:'basic',starter:0,ruleset:'classic'},hints=false;
+const makeHole=starter=>newHole({starter,...(isLab?{rng:seededRng(settings.seed),ruleset:settings.ruleset}:{})});
 let hole=1, starter=0, game=isLab?makeHole(0):null, wantsSwap=false, timer=null;
 let mode=isLab?'lab':'menu',savedMatch=null,storageFailed=false;
 if(!isLab)try{const raw=localStorage.getItem(SAVE_KEY);if(raw)savedMatch=restoreMatch(raw);}catch(e){storageFailed=true;}
@@ -67,12 +67,12 @@ function scoreChips(score){
 function hintPanel(shown){
   if(!hints||game.phase==='ended')return '';
   const counts={};for(const c of shown)counts[c.type]=(counts[c.type]||0)+1;
-  const options=RECIPES.flatMap(r=>{const missing=r.cards.filter(t=>!counts[t]);return missing.length===1?[r.name+' · needs '+cardName(missing[0])]:[];});
+  const options=recipesFor(game.ruleset).flatMap(r=>{const missing=r.cards.filter(t=>!counts[t]);return missing.length===1?[r.name+' · needs '+cardName(missing[0])]:[];});
   return '<aside class="hint-panel"><strong>One card missing</strong><p>'+esc(options.length?options.join(' · '):'No one-card combinations from revealed cards.')+'</p><small>Revealed cards only; recipes may overlap.</small></aside>';
 }
 function seat(i,effect,interaction){
   const p=game.players[i], own=i===0, shown=visibleCards(p),
-    result=game.phase==='ended'?game.results[i]:scoreHand(shown), groups=new Map(),
+    result=game.phase==='ended'?game.results[i]:scoreHand(shown,game.ruleset), groups=new Map(),
     allowed=new Map(interaction.slots.map(a=>[a.index,a.type]));
   result.recipes.forEach((r,j)=>r.cardIds.forEach(id=>groups.set(id,{letter:String.fromCharCode(65+j),name:r.name})));
   return '<section aria-label="'+(own?'Your':'Computer')+' hand"><div class="seat-head"><div class="seat-name">'+(own?'You':'Computer')+' <small>'+revealCount(p)+'/6 revealed'+(game.phase!=='ended'&&game.finisher===i?' · locked':'')+'</small></div><span class="visible-score">'+(game.phase==='ended'?'Final Dots':'Visible Dots')+' <strong>'+signed(result.total)+'</strong></span></div><div class="'+(own?'player-grid':'opponent-grid')+'">'+p.slots.map((s,index)=>face(s.card,{hidden:!s.revealed,group:s.revealed?groups.get(s.card.id):null,button:own,index,enabled:own&&allowed.has(index),action:own?(allowed.get(index)||''):'',effect:effect==='deal'?'deal-in':effect==='move'&&game.lastMove?.player===i&&game.lastMove?.index===index?'slot-enter':'',delay:index*24})).join('')+'</div>'+scoreChips(result)+(own?hintPanel(shown):'')+'</section>';
@@ -115,7 +115,7 @@ function openScorecard(){updateScorecard();document.querySelector('#scorecard-di
 function resultPanel(){
   const title=game.winner===null?'Hole halved':game.winner===0?'You win the hole':'Computer wins the hole';
   const reason=game.reason==='turn-limit'?'Turn limit reached · All cards counted':'Final turn complete · All cards counted';
-  const labStats=isLab?'<p class="lab-result">Seed '+settings.seed+' · '+esc(lab.PROFILES[settings.profile])+'<br>Turns: you '+game.players[0].turns+', computer '+game.players[1].turns+' · First finish: '+(game.finisher===null?'Neither':game.finisher===0?'You':'Computer')+'<br>Recipes: you '+game.results[0].recipes.length+', computer '+game.results[1].recipes.length+'</p>':'';
+  const labStats=isLab?'<p class="lab-result">Seed '+settings.seed+' · '+esc(lab.PROFILES[settings.profile])+' · '+esc(RULESETS[settings.ruleset].name)+'<br>Turns: you '+game.players[0].turns+', computer '+game.players[1].turns+' · First finish: '+(game.finisher===null?'Neither':game.finisher===0?'You':'Computer')+'<br>Recipes: you '+game.results[0].recipes.length+', computer '+game.results[1].recipes.length+'</p>':'';
   const st=mode==='match'?matchStatus(savedMatch):null;
   const matchResult=st?'<div class="hole-match-result"><strong>'+esc(st.complete?st.result:st.standing)+'</strong><small>'+(st.complete?'Match complete':st.remaining+(st.remaining===1?' hole remaining':' holes remaining'))+'</small></div>':'';
   const action=st?.complete?'<button class="primary" id="finish-scorecard">View match scorecard</button>': '<button class="primary" id="next-hole">'+(isLab?'Replay same deal':st?'Next hole · '+(hole+1)+' of 9':'Play another hole')+'</button>';
@@ -152,6 +152,7 @@ function start(next=false){
     if(isLab)starter=settings.starter;
     game=makeHole(starter);
   }
+  if(isLab)renderGuide();
   wantsSwap=false;render({focus:true,effect:'deal'});schedule();
 }
 root.addEventListener('click',e=>{
@@ -171,7 +172,18 @@ root.addEventListener('click',e=>{
     act(game,action);wantsSwap=false;persist();render({focus:true,effect:'move'});schedule();
   }
 });
-document.querySelector('#guide-body').innerHTML='<p>Use each card once. The engine picks the combination of recipes worth the most net Dots.</p>'+RECIPES.map(r=>'<div class="recipe"><div><h3>'+esc(r.name)+'</h3><div class="recipe-types">'+r.cards.map(chip).join(' + ')+'</div></div><span class="recipe-dots">+'+r.dots+'</span></div>').join('')+'<h3>Unresolved trouble</h3><div class="penalties">'+Object.values(TYPES).filter(t=>t.penalty).map(t=>'<span>'+t.name+' '+signed(t.penalty)+'</span>').join('')+'</div><p class="muted">A completed recovery recipe replaces the trouble penalty. Unused position and skill cards score zero.</p><h3>The 72-card deck</h3><div class="recipe-types">'+Object.entries(TYPES).map(([t,d])=>'<span class="type-chip '+d.category.toLowerCase()+'">'+d.name+' × '+d.count+'</span>').join('')+'</div>';
+const recipeAliases={
+  'fairway-green':'Fairway & Green',
+  'sand-save':'Sand Save',
+  'great-escape':'Tree Recovery',
+  'water-recovery':'Water Recovery',
+  'arnie':'Rough Recovery · experimental'
+};
+function renderGuide(){
+ const ruleset=game?.ruleset??'classic';
+ document.querySelector('#guide-body').innerHTML='<p>Use each card once. The engine picks the combination of recipes worth the most net Dots. Traditional golf names are adapted to card combinations.</p>'+(isLab?'<p><strong>'+esc(RULESETS[ruleset].name)+'</strong></p>':'')+recipesFor(ruleset).map(r=>'<div class="recipe"><div><h3>'+esc(r.name)+'</h3>'+(recipeAliases[r.id]?'<p class="muted">'+esc(recipeAliases[r.id])+'</p>':'')+'<div class="recipe-types">'+r.cards.map(chip).join(' + ')+'</div></div><span class="recipe-dots">+'+r.dots+'</span></div>').join('')+'<h3>Unresolved trouble</h3><div class="penalties">'+Object.values(TYPES).filter(t=>t.penalty).map(t=>'<span>'+t.name+' '+signed(t.penalty)+'</span>').join('')+'</div><p class="muted">A completed recovery recipe replaces the trouble penalty. Unused position and skill cards score zero.</p><h3>The 72-card deck</h3><div class="recipe-types">'+Object.entries(TYPES).map(([t,d])=>'<span class="type-chip '+d.category.toLowerCase()+'">'+d.name+' × '+d.count+'</span>').join('')+'</div>';
+}
+renderGuide();
 for(const key of ['guide','rules','products']){
   const b=document.getElementById(key), dlg=document.getElementById(key+'-dialog');
   b.addEventListener('click',()=>dlg.showModal());
@@ -185,12 +197,12 @@ document.querySelector('#hints').addEventListener('click',e=>{hints=!hints;e.cur
 if(isLab){
  const form=document.querySelector('#lab-settings'),note=document.querySelector('#lab-note');
  form.addEventListener('submit',e=>{
-  e.preventDefault();const d=new FormData(form),seed=Number(d.get('seed')),profile=String(d.get('profile')),first=Number(d.get('starter'));
-  if(!Number.isSafeInteger(seed)||seed<0||seed>4294967295||!Object.hasOwn(lab.PROFILES,profile)||![0,1].includes(first))return;
+  e.preventDefault();const d=new FormData(form),seed=Number(d.get('seed')),profile=String(d.get('profile')),first=Number(d.get('starter')),ruleset=String(d.get('ruleset'));
+  if(!Number.isSafeInteger(seed)||seed<0||seed>4294967295||!Object.hasOwn(lab.PROFILES,profile)||![0,1].includes(first)||!Object.hasOwn(RULESETS,ruleset))return;
   if(game.phase!=='ended'&&(game.history.length||game.pending)&&!confirm('Replace this test hole?'))return;
-  settings={seed,profile,starter:first};hole=1;note.textContent='Active deal: seed '+seed+' · '+lab.PROFILES[profile]+' · '+(first===0?'You start':'Computer starts');start();
+  settings={seed,profile,starter:first,ruleset};hole=1;note.textContent='Active deal: seed '+seed+' · '+lab.PROFILES[profile]+' · '+(first===0?'You start':'Computer starts')+' · '+RULESETS[ruleset].name;start();
  });
- note.textContent='Active deal: seed 101 · Standard opponent · You start';
+ note.textContent='Active deal: seed 101 · Standard opponent · You start · Classic';
 }
 if(isLab){document.body.classList.add('playing');render({effect:'deal'});schedule();}
 else {

@@ -1,5 +1,5 @@
 // TIPDots V0.1D.1 — match wrapper. No changes to any individual hole rule.
-import {newHole,seededRng,act} from './engine.mjs?v=0.1.0';
+import {newHole,seededRng,act} from './engine.mjs?v=0.1e1';
 export const MATCH_LENGTH=9;
 export const SAVE_KEY='tipdots.match.v1';
 const validSeed=n=>Number.isInteger(n)&&n>=0&&n<=4294967295;

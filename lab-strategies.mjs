@@ -1,21 +1,21 @@
-import {TYPES,RECIPES,scoreHand,topDiscard,computerMove,legalActions,act} from './engine.mjs?v=0.1.0';
+import {TYPES,recipesFor,scoreHand,topDiscard,computerMove,legalActions,act} from './engine.mjs?v=0.1e1';
 const keys=Object.keys(TYPES),weights=keys.map(t=>TYPES[t].count/72);
 const scoreCache=new Map();
-function cachedScore(types){
-  const key=types.filter(Boolean).sort().join(',');
-  if(!scoreCache.has(key))scoreCache.set(key,scoreHand(key?key.split(','):[]));
+function cachedScore(types,ruleset){
+  const known=types.filter(Boolean).sort(),key=ruleset+'|'+known.join(',');
+  if(!scoreCache.has(key))scoreCache.set(key,scoreHand(known,ruleset));
   return scoreCache.get(key);
 }
 const valueCache=new Map();
-function evalTypes(types,style){
-  const known=types.filter(Boolean),key=style+'|'+known.slice().sort().join(',');
+function evalTypes(types,style,ruleset){
+  const known=types.filter(Boolean),key=ruleset+'|'+style+'|'+known.slice().sort().join(',');
   if(valueCache.has(key)) return valueCache.get(key);
-  const scored=cachedScore(known);
+  const scored=cachedScore(known,ruleset);
   let n=scored.total;
   if(style==='cautious') n+=.8*scored.penalty;
   if(style==='builder'||style==='patient'){
     let potential=0;
-    for(const r of RECIPES){
+    for(const r of recipesFor(ruleset)){
       const hits=r.cards.filter(t=>known.includes(t)).length,missing=r.cards.length-hits;
       if(hits&&missing){
         const hazard=r.cards.find(t=>TYPES[t].penalty);
@@ -29,19 +29,19 @@ function evalTypes(types,style){
 }
 function view(g){
   const own=g.players[g.active],other=g.players[1-g.active];
-  return {visible:own.slots.map(s=>s.revealed?s.card.type:null),opponent:other.slots.map(s=>s.revealed?s.card.type:null),
+  return {ruleset:g.ruleset??'classic',visible:own.slots.map(s=>s.revealed?s.card.type:null),opponent:other.slots.map(s=>s.revealed?s.card.type:null),
     turns:own.turns,maxTurns:g.maxTurns,finalTurn:g.finisher!==null,stock:!!g.stock.length,discard:topDiscard(g)?.type,pending:g.pending?.type,source:g.source,phase:g.phase};
 }
 // Hypothetical choices use only visible slots, the face-up discard and a fixed deck-type prior.
 function planner(v,style){
   const visible=v.visible,hidden=visible.filter(x=>!x).length, progress=style==='rush'?2.0:style==='cautious'?.25:.45;
-  const opponentScore=cachedScore(v.opponent).total;
+  const opponentScore=cachedScore(v.opponent,v.ruleset).total;
   function value(next,advances){
-    let val=evalTypes(next,style)+(advances?progress:0);
+    let val=evalTypes(next,style,v.ruleset)+(advances?progress:0);
     // Patient differs from builder only in the decision to expose the last hidden card.
     if(style==='patient'&&!v.finalTurn&&v.turns<v.maxTurns-1&&hidden===1&&advances) {
       const target=opponentScore+v.opponent.filter(x=>!x).length*.25+1;
-      if(cachedScore(next).total<target) val-=1.75;
+      if(cachedScore(next,v.ruleset).total<target) val-=1.75;
     }
     return val;
   }
@@ -75,3 +75,4 @@ export function playLabTurn(g,profile){
  if(g.phase==='draw')act(g,choose(g,profile));
  act(g,choose(g,profile));return g;
 }
+

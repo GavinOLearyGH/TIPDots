@@ -15,12 +15,22 @@ export const TYPES = Object.freeze({
 export const RECIPES = Object.freeze([
   {id:'birdie', name:'Birdie', cards:['fairway','green','putt'], dots:3},
   {id:'scramble', name:'Scramble', cards:['rough','short','putt'], dots:3},
-  {id:'sand-save', name:'Sand Save', cards:['bunker','short','putt'], dots:4},
-  {id:'great-escape', name:'Great Escape', cards:['trees','recovery','green'], dots:4},
-  {id:'water-recovery', name:'Water Recovery', cards:['water','recovery','putt'], dots:1},
+  {id:'sand-save', name:'Sandy', cards:['bunker','short','putt'], dots:4},
+  {id:'great-escape', name:'Barkie', cards:['trees','recovery','green'], dots:4},
+  {id:'water-recovery', name:'Fishie', cards:['water','recovery','putt'], dots:1},
   {id:'up-and-down', name:'Up & Down', cards:['short','putt'], dots:2},
-  {id:'fairway-green', name:'Fairway & Green', cards:['fairway','green'], dots:1}
+  {id:'fairway-green', name:'Greenie', cards:['fairway','green'], dots:1}
 ]);
+// Classic is the only ruleset used by normal play and saved matches.
+const ARNIE = Object.freeze({id:'arnie',name:'Arnie',cards:Object.freeze(['rough','recovery','green']),dots:2});
+export const RULESETS = Object.freeze({
+  classic:Object.freeze({name:'Classic',recipes:RECIPES}),
+  arnie:Object.freeze({name:'Arnie trial (+2)',recipes:Object.freeze([...RECIPES,ARNIE])})
+});
+export function recipesFor(ruleset='classic') {
+  if(!Object.hasOwn(RULESETS,ruleset)) throw new Error('Unknown scoring catalogue');
+  return RULESETS[ruleset].recipes;
+}
 export const signed = n => n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0';
 export const createDeck = () => Object.entries(TYPES).flatMap(([type, def]) =>
   Array.from({length:def.count}, (_, i) => ({id:type+'-'+(i+1),type})));
@@ -36,12 +46,12 @@ export function seededRng(seed) {
 }
 // Exhaustive disjoint recipe matching. Card order has no scoring significance.
 // Equal-score explanations prefer more matched cards, then recipe/slot order.
-export function scoreHand(cards) {
+export function scoreHand(cards,ruleset='classic') {
   const hand=cards.filter(Boolean).map((card,i)=>typeof card==='string'?{id:'slot-'+i,type:card}:card);
   if(hand.length>6 || hand.some(c=>!Object.hasOwn(TYPES,c.type)) || new Set(hand.map(c=>c.id)).size!==hand.length)
     throw new Error('Invalid hand');
   const full=(1<<hand.length)-1, matches=[];
-  for(const recipe of RECIPES) {
+  for(const recipe of recipesFor(ruleset)) {
     function pick(pos,mask,ids) {
       if(pos===recipe.cards.length){matches.push({mask,recipe,ids});return;}
       for(let i=0;i<hand.length;i++) if(!(mask&(1<<i)) && hand[i].type===recipe.cards[pos])
@@ -65,12 +75,13 @@ export function scoreHand(cards) {
   const s=solve(full), penalties=s.unused.filter(c=>TYPES[c.type].penalty<0).map(c=>({...c,dots:TYPES[c.type].penalty}));
   return {...s,gross:s.recipes.reduce((a,r)=>a+r.dots,0),penalty:penalties.reduce((a,c)=>a+c.dots,0),penalties};
 }
-export function newHole({rng=Math.random, starter=0,maxTurns=MAX_TURNS}={}) {
+export function newHole({rng=Math.random, starter=0,maxTurns=MAX_TURNS,ruleset='classic'}={}) {
+  recipesFor(ruleset);
   if(![0,1].includes(starter)||!Number.isInteger(maxTurns)||maxTurns<1||maxTurns>20) throw new Error('Invalid setup');
   const stock=shuffle(createDeck(),rng);
   const players=[0,1].map(()=>({slots:Array.from({length:6},()=>({card:stock.pop(),revealed:false})),turns:0}));
   for(const p of players) for(const i of shuffle([0,1,2,3,4,5],rng).slice(0,2)) p.slots[i].revealed=true;
-  return {stock,discard:[stock.pop()],players,active:starter,starter,maxTurns,phase:'draw',pending:null,source:null,finisher:null,reason:null,results:null,winner:null,lastMove:null,history:[]};
+  return {...(ruleset==='classic'?{}:{ruleset}),stock,discard:[stock.pop()],players,active:starter,starter,maxTurns,phase:'draw',pending:null,source:null,finisher:null,reason:null,results:null,winner:null,lastMove:null,history:[]};
 }
 export const visibleCards = p => p.slots.filter(s=>s.revealed).map(s=>s.card);
 export const revealCount = p => p.slots.filter(s=>s.revealed).length;
@@ -84,7 +95,7 @@ export function legalActions(g) {
 function finish(g,reason) {
   g.reason=reason;g.phase='ended';g.pending=null;g.source=null;
   for(const p of g.players) for(const s of p.slots) s.revealed=true;
-  g.results=g.players.map(p=>scoreHand(p.slots.map(s=>s.card)));
+  g.results=g.players.map(p=>scoreHand(p.slots.map(s=>s.card),g.ruleset));
   g.winner=g.results[0].total===g.results[1].total?null:g.results[0].total>g.results[1].total?0:1;
 }
 function completeTurn(g,move) {
@@ -117,21 +128,21 @@ export function act(g, action) {
   return g;
 }
 // Only visible slot types and known public discard/pending cards enter the opponent policy.
-function evaluateKnown(types) {
-  const score=scoreHand(types).total;
+function evaluateKnown(types,ruleset) {
+  const score=scoreHand(types,ruleset).total;
   const counts=Object.fromEntries(Object.keys(TYPES).map(t=>[t,types.filter(x=>x===t).length]));
   let potential=0;
-  for(const r of RECIPES){
+  for(const r of recipesFor(ruleset)){
     const present=r.cards.filter(t=>counts[t]>0).length;
     if(present===r.cards.length-1 && present>0) potential=Math.max(potential,.28*r.dots);
   }
   return score+potential;
 }
-function bestSwap(visible,incoming) {
-  const before=evaluateKnown(visible.filter(Boolean));
+function bestSwap(visible,incoming,ruleset) {
+  const before=evaluateKnown(visible.filter(Boolean),ruleset);
   return visible.map((type,index)=>{
     const next=visible.slice();next[index]=incoming;
-    return {type:'swap',index,gain:evaluateKnown(next.filter(Boolean))-before+(type===null?.45:0)};
+    return {type:'swap',index,gain:evaluateKnown(next.filter(Boolean),ruleset)-before+(type===null?.45:0)};
   }).sort((a,b)=>b.gain-a.gain||a.index-b.index)[0];
 }
 export function computerMove(g) {
@@ -139,10 +150,10 @@ export function computerMove(g) {
   const visible=g.players[g.active].slots.map(s=>s.revealed?s.card.type:null);
   if(g.phase==='draw') {
     const discard=topDiscard(g);
-    if(discard&&(!g.stock.length||bestSwap(visible,discard.type).gain>=.9)) return {type:'draw',source:'discard'};
+    if(discard&&(!g.stock.length||bestSwap(visible,discard.type,g.ruleset).gain>=.9)) return {type:'draw',source:'discard'};
     return {type:'draw',source:'stock'};
   }
-  const best=bestSwap(visible,g.pending.type);
+  const best=bestSwap(visible,g.pending.type,g.ruleset);
   const hidden=visible.indexOf(null);
   if(g.source==='stock'&&hidden!==-1&&best.gain<.4) return {type:'reject',index:hidden};
   return {type:'swap',index:best.index};
@@ -152,3 +163,4 @@ export function playComputerTurn(g) {
   if(g.phase==='draw') act(g,computerMove(g));
   act(g,computerMove(g));return g;
 }
+
