@@ -1,13 +1,14 @@
-import {TYPES,RULESETS,recipesFor,newHole,act,playComputerTurn,scoreHand,visibleCards,revealCount,signed,seededRng} from './engine.mjs?v=0.1e1';
-import {pileInteraction} from './pile-interaction.mjs?v=0.1e1';
-import {createMatch,currentHole,advanceMatch,matchStatus,serializeMatch,restoreMatch,scorecardRows,standingText,SAVE_KEY} from './match.mjs?v=0.1e1';
+import {TYPES,RULESETS,STANDARD_RULESET,recipesFor,newHole,act,playComputerTurn,scoreHand,visibleCards,revealCount,signed,seededRng} from './engine.mjs?v=0.1f';
+import {equalArnieRoute} from './score-explanation.mjs?v=0.1f';
+import {pileInteraction} from './pile-interaction.mjs?v=0.1f';
+import {createMatch,currentHole,advanceMatch,matchStatus,serializeMatch,restoreMatch,scorecardRows,standingText,SAVE_KEY} from './match.mjs?v=0.1f';
 const root=document.querySelector('#game');
 const isLab=document.body.dataset.mode==='lab';
-const lab=isLab?await import('./lab-strategies.mjs?v=0.1e1'):null;
-const review=isLab?await import('./lab-review.mjs?v=0.1e3'):null;
+const lab=isLab?await import('./lab-strategies.mjs?v=0.1f'):null;
+const review=isLab?await import('./lab-review.mjs?v=0.1f'):null;
 const comparisons=new Map();let recordedGame=null,hintsUsed=false;
 let settings={seed:101,profile:'basic',starter:0,ruleset:'classic'},hints=false;
-const makeHole=starter=>newHole({starter,...(isLab?{rng:seededRng(settings.seed),ruleset:settings.ruleset}:{})});
+const makeHole=starter=>newHole({starter,...(isLab?{rng:seededRng(settings.seed),ruleset:settings.ruleset}:{ruleset:STANDARD_RULESET})});
 let hole=1, starter=0, game=isLab?makeHole(0):null, wantsSwap=false, timer=null;
 let mode=isLab?'lab':'menu',savedMatch=null,storageFailed=false;
 if(!isLab)try{const raw=localStorage.getItem(SAVE_KEY);if(raw)savedMatch=restoreMatch(raw);}catch(e){storageFailed=true;}
@@ -24,14 +25,14 @@ function updateStorageNotice(){
 function updateMenu(){
  const button=document.querySelector('#resume-match');if(!button)return;
  button.hidden=!savedMatch;
- if(savedMatch){const st=matchStatus(savedMatch);button.querySelector('strong').textContent=st.complete?'View last match':'Resume Play 9';document.querySelector('#resume-detail').textContent=st.complete?st.result:'Hole '+st.hole+' of 9 · '+st.standing;}
+ if(savedMatch){const st=matchStatus(savedMatch);button.querySelector('strong').textContent=st.complete?'View last match':'Resume Play 9';document.querySelector('#resume-detail').textContent=(st.complete?st.result:'Hole '+st.hole+' of 9 · '+st.standing)+(savedMatch.ruleset==='classic'?' · Original rules':'');}
  updateStorageNotice();
 }
 function showMenu(focus=false){
  clearTimeout(timer);timer=null;mode='menu';game=null;wantsSwap=false;
  document.body.classList.remove('playing','table-focus');root.hidden=true;root.innerHTML='';
  document.querySelector('#mode-picker').hidden=false;document.querySelector('#game-controls').hidden=true;
- document.querySelector('#page-heading').textContent='Trouble is opportunity.';updateMenu();
+ document.querySelector('#page-heading').textContent='Trouble is opportunity.';renderGuide();updateMenu();
  if(focus)document.querySelector('[data-mode="quick"]').focus({preventScroll:true});
  window.scrollTo({top:0,behavior:'instant'});
 }
@@ -43,7 +44,7 @@ function openGame(nextMode,resume=false){
  }else{hole=1;starter=0;game=makeHole(starter);}
  document.body.classList.add('playing','table-focus');document.querySelector('#mode-picker').hidden=true;
  root.hidden=false;document.querySelector('#game-controls').hidden=false;
- document.querySelector('#page-heading').textContent=mode==='match'?'Play 9':'Quick Hole';
+ document.querySelector('#page-heading').textContent=mode==='match'?'Play 9':'Quick Hole';renderGuide();
  render({focus:true,effect:resume?'':'deal'});schedule();window.scrollTo({top:0,behavior:'instant'});
 }
 
@@ -73,8 +74,8 @@ function hintPanel(shown){
   return '<aside class="hint-panel"><strong>One card missing</strong><p>'+esc(options.length?options.join(' · '):'No one-card combinations from revealed cards.')+'</p><small>Revealed cards only; recipes may overlap.</small></aside>';
 }
 function equalRoute(shown,score){
-  if(!isLab||game.phase!=='ended'||settings.ruleset!=='arnie')return '';
-  const alt=review.equalArnieRoute(shown,score,settings.ruleset);if(!alt)return '';
+  if(game.phase!=='ended'||game.ruleset!=='arnie')return '';
+  const alt=equalArnieRoute(shown,score,game.ruleset);if(!alt)return '';
   const parts=[...alt.recipes.map(r=>r.name+' '+signed(r.dots)),...alt.penalties.map(p=>cardName(p.type)+' '+signed(p.dots))];
   return '<details class="equal-route"><summary>Equal scoring route · '+signed(alt.total)+'</summary><p>'+esc(parts.join(' · '))+'</p><small>Alternative only, not extra Dots.</small></details>';
 }
@@ -112,7 +113,7 @@ function matchBar(){
   const label=r?(r.point>0?'won':r.point<0?'lost':'halved'):i===hole-1&&!st.complete?'current':'not played';
   return '<span class="match-cell '+cls+'" aria-label="Hole '+(i+1)+': '+label+'">'+(r?(r.point>0?'W':r.point<0?'L':'H'):i+1)+'</span>';
  }).join('');
- return '<div class="match-bar"><div class="match-bar-top"><div><span class="hole-label">Hole '+hole+' of 9</span><strong class="match-standing">'+esc(st.complete?st.result:st.standing)+'</strong></div><button type="button" class="scorecard-button" id="scorecard">Scorecard</button></div><div class="match-progress" aria-label="Match progress">'+cells+'</div></div>';
+ return '<div class="match-bar"><div class="match-bar-top"><div><span class="hole-label">Hole '+hole+' of 9'+(savedMatch.ruleset==='classic'?' · Original rules':'')+'</span><strong class="match-standing">'+esc(st.complete?st.result:st.standing)+'</strong></div><button type="button" class="scorecard-button" id="scorecard">Scorecard</button></div><div class="match-progress" aria-label="Match progress">'+cells+'</div></div>';
 }
 function updateScorecard(){
  if(mode!=='match')return;
@@ -177,7 +178,7 @@ function start(next=false){
     if(isLab)starter=settings.starter;
     game=makeHole(starter);
   }
-  if(isLab){hintsUsed=hints;renderGuide();}
+  if(isLab)hintsUsed=hints;renderGuide();
   wantsSwap=false;render({focus:true,effect:'deal'});schedule();
 }
 root.addEventListener('click',e=>{
@@ -205,11 +206,11 @@ const recipeAliases={
   'sand-save':'Sand Save',
   'great-escape':'Tree Recovery',
   'water-recovery':'Water Recovery',
-  'arnie':'Rough Recovery · experimental'
+  'arnie':'Rough Recovery'
 };
 function renderGuide(){
- const ruleset=game?.ruleset??'classic';
- document.querySelector('#guide-body').innerHTML='<p>Use each card once. The engine picks the combination of recipes worth the most net Dots. Traditional golf names are adapted to card combinations.</p>'+(isLab?'<p><strong>'+esc(RULESETS[ruleset].name)+'</strong></p>':'')+recipesFor(ruleset).map(r=>'<div class="recipe"><div><h3>'+esc(r.name)+'</h3>'+(recipeAliases[r.id]?'<p class="muted">'+esc(recipeAliases[r.id])+'</p>':'')+'<div class="recipe-types">'+r.cards.map(chip).join(' + ')+'</div></div><span class="recipe-dots">+'+r.dots+'</span></div>').join('')+'<h3>Unresolved trouble</h3><div class="penalties">'+Object.values(TYPES).filter(t=>t.penalty).map(t=>'<span>'+t.name+' '+signed(t.penalty)+'</span>').join('')+'</div><p class="muted">A completed recovery recipe replaces the trouble penalty. Unused position and skill cards score zero.</p><h3>The 72-card deck</h3><div class="recipe-types">'+Object.entries(TYPES).map(([t,d])=>'<span class="type-chip '+d.category.toLowerCase()+'">'+d.name+' × '+d.count+'</span>').join('')+'</div>';
+ const ruleset=game?(game.ruleset??'classic'):STANDARD_RULESET;
+ document.querySelector('#guide-body').innerHTML='<p>Use each card once. The engine picks the combination of recipes worth the most net Dots. Traditional golf names are adapted to card combinations.</p>'+(isLab?'<p><strong>'+esc(RULESETS[ruleset].name)+'</strong></p>':ruleset==='classic'?'<p class="muted">Original seven-Dot rules retained for this saved match.</p>':'')+recipesFor(ruleset).map(r=>'<div class="recipe"><div><h3>'+esc(r.name)+'</h3>'+(recipeAliases[r.id]?'<p class="muted">'+esc(recipeAliases[r.id])+'</p>':'')+'<div class="recipe-types">'+r.cards.map(chip).join(' + ')+'</div></div><span class="recipe-dots">+'+r.dots+'</span></div>').join('')+'<h3>Unresolved trouble</h3><div class="penalties">'+Object.values(TYPES).filter(t=>t.penalty).map(t=>'<span>'+t.name+' '+signed(t.penalty)+'</span>').join('')+'</div><p class="muted">A completed recovery recipe replaces the trouble penalty. Unused position and skill cards score zero.</p><h3>The 72-card deck</h3><div class="recipe-types">'+Object.entries(TYPES).map(([t,d])=>'<span class="type-chip '+d.category.toLowerCase()+'">'+d.name+' × '+d.count+'</span>').join('')+'</div>';
 }
 renderGuide();
 for(const key of ['guide','rules','products']){

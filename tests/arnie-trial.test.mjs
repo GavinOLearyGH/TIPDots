@@ -90,7 +90,7 @@ test('both catalogues deal identical cards and keep all five profiles legal and 
  assert.ok(changed>0,'policies must respond to Arnie, not just display it');console.log({profileSeedPairs:200,completedHoles:800,changedPolicies:changed});
 });
 test('a Classic match still restores with unchanged save format and no experimental catalogue',()=>{
- const match=createMatch({opening:0,seed:101});const g=currentHole(match);
+ const match=createMatch({opening:0,seed:101,ruleset:'classic'});const g=currentHole(match);
  while(g.phase!=='ended')act(g,choose(g,'basic'));
  const raw=serializeMatch(match);assert.equal(JSON.parse(raw).version,1);assert.ok(!raw.includes('ruleset'));
  const restored=currentHole(restoreMatch(raw));assert.deepEqual(restored,g);assert.equal(restored.ruleset,undefined);

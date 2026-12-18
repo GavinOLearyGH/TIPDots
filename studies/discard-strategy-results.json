@@ -1,0 +1,151 @@
+{
+    "source": "V0.1F Arnie standard; no deployed strategy changes",
+    "seeds": [
+        14000000,
+        14000749
+    ],
+    "holes": 6750,
+    "cells": {
+        "basic": {
+            "0": {
+                "n": 750,
+                "win": 386,
+                "loss": 231,
+                "halve": 133,
+                "own": 3013,
+                "opp": 2676,
+                "turns": 7139,
+                "replyOffers": 3131,
+                "gift2": 510,
+                "knownReplyOffers": 1742,
+                "knownGift2": 221,
+                "changedHistory": 0,
+                "changedResult": 0
+            },
+            "0.35": {
+                "n": 750,
+                "win": 390,
+                "loss": 226,
+                "halve": 134,
+                "own": 2940,
+                "opp": 2556,
+                "turns": 7120,
+                "replyOffers": 3126,
+                "gift2": 421,
+                "knownReplyOffers": 1736,
+                "knownGift2": 132,
+                "changedHistory": 229,
+                "changedResult": 115
+            },
+            "0.7": {
+                "n": 750,
+                "win": 397,
+                "loss": 222,
+                "halve": 131,
+                "own": 2908,
+                "opp": 2441,
+                "turns": 7184,
+                "replyOffers": 3145,
+                "gift2": 338,
+                "knownReplyOffers": 1844,
+                "knownGift2": 81,
+                "changedHistory": 391,
+                "changedResult": 181
+            }
+        },
+        "builder": {
+            "0": {
+                "n": 750,
+                "win": 349,
+                "loss": 286,
+                "halve": 115,
+                "own": 3032,
+                "opp": 2911,
+                "turns": 7116,
+                "replyOffers": 3100,
+                "gift2": 554,
+                "knownReplyOffers": 1664,
+                "knownGift2": 223,
+                "changedHistory": 0,
+                "changedResult": 0
+            },
+            "0.35": {
+                "n": 750,
+                "win": 362,
+                "loss": 280,
+                "halve": 108,
+                "own": 3022,
+                "opp": 2814,
+                "turns": 7128,
+                "replyOffers": 3106,
+                "gift2": 453,
+                "knownReplyOffers": 1686,
+                "knownGift2": 131,
+                "changedHistory": 255,
+                "changedResult": 123
+            },
+            "0.7": {
+                "n": 750,
+                "win": 366,
+                "loss": 261,
+                "halve": 123,
+                "own": 3008,
+                "opp": 2729,
+                "turns": 7172,
+                "replyOffers": 3116,
+                "gift2": 382,
+                "knownReplyOffers": 1770,
+                "knownGift2": 84,
+                "changedHistory": 414,
+                "changedResult": 202
+            }
+        },
+        "patient": {
+            "0": {
+                "n": 750,
+                "win": 331,
+                "loss": 323,
+                "halve": 96,
+                "own": 3201,
+                "opp": 3274,
+                "turns": 7915,
+                "replyOffers": 3588,
+                "gift2": 617,
+                "knownReplyOffers": 1978,
+                "knownGift2": 253,
+                "changedHistory": 0,
+                "changedResult": 0
+            },
+            "0.35": {
+                "n": 750,
+                "win": 335,
+                "loss": 322,
+                "halve": 93,
+                "own": 3205,
+                "opp": 3185,
+                "turns": 7972,
+                "replyOffers": 3622,
+                "gift2": 507,
+                "knownReplyOffers": 2023,
+                "knownGift2": 145,
+                "changedHistory": 279,
+                "changedResult": 126
+            },
+            "0.7": {
+                "n": 750,
+                "win": 347,
+                "loss": 302,
+                "halve": 101,
+                "own": 3185,
+                "opp": 3077,
+                "turns": 8046,
+                "replyOffers": 3652,
+                "gift2": 427,
+                "knownReplyOffers": 2119,
+                "knownGift2": 91,
+                "changedHistory": 452,
+                "changedResult": 195
+            }
+        }
+    }
+}

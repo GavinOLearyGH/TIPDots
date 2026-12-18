@@ -1,4 +1,4 @@
-import {TYPES,recipesFor,scoreHand,topDiscard,computerMove,legalActions,act} from './engine.mjs?v=0.1e1';
+import {TYPES,recipesFor,scoreHand,topDiscard,computerMove,legalActions,act} from './engine.mjs?v=0.1f';
 const keys=Object.keys(TYPES),weights=keys.map(t=>TYPES[t].count/72);
 const scoreCache=new Map();
 function cachedScore(types,ruleset){

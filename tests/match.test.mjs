@@ -37,7 +37,7 @@ test('fresh 72-card deck, alternating starters, no advance while hole active',()
  while(g.phase!=='ended')playComputerTurn(g);
  advanceMatch(m,{seed:102});g=currentHole(m);assert.equal(g.starter,0);
  assert.equal(g.stock.length+g.discard.length+12,72);
- assert.deepEqual(g,newHole({rng:seededRng(102),starter:0}));
+ assert.deepEqual(g,newHole({rng:seededRng(102),starter:0,ruleset:m.ruleset}));
 });
 test('resume pending draw exactly, reject and swap remain legal, no phantom result',()=>{
  for(const source of ['stock','discard']){
@@ -68,7 +68,7 @@ test('400 complete seeded matches: legal progress, replay from every completed h
    assert.deepEqual(s.totals,[0,1].map(p=>m.holes.reduce((n,h)=>n+h.game.results[p].total,0)));
    assert.equal(s.lead,s.won-s.lost);
    assert.equal(g.starter,m.opening^((m.holes.length-1)%2));
-   for(const [p,sc] of g.results.entries())assert.deepEqual(sc,scoreHand(g.players[p].slots.map(s=>s.card)));
+   for(const [p,sc] of g.results.entries())assert.deepEqual(sc,scoreHand(g.players[p].slots.map(s=>s.card),g.ruleset));
    assert.equal(new Set([...g.stock,...g.discard,...g.players.flatMap(p=>p.slots.map(s=>s.card))].map(c=>c.id)).size,72);
    if(s.complete){early+=s.remaining>0;halved+=s.winner===null;assert(s.remaining===0||Math.abs(s.lead)>s.remaining);assert.throws(()=>advanceMatch(restored));break;}
    assert(Math.abs(s.lead)<=s.remaining);m=advanceMatch(restored,{rng});

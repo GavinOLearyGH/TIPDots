@@ -208,9 +208,9 @@ body[data-mode="lab"] .example-deals{grid-column:1/-1;display:flex;align-items:c
 body[data-mode="lab"] .example-deals span{margin-right:auto}
 body[data-mode="lab"] .example-deals button{min-width:48px;min-height:48px;padding:6px 9px}
 body[data-mode="lab"] .result-center #next-hole{background:transparent;color:var(--heritage)}
-body[data-mode="lab"] .equal-route{font-size:12px;color:#e7f1e9;margin-top:6px;padding:6px 8px;border:1px solid #6e9981;border-radius:6px}
-body[data-mode="lab"] .equal-route summary{cursor:pointer;min-height:48px;line-height:48px;font-weight:700}
-body[data-mode="lab"] .equal-route p{margin:4px 0}
+.equal-route{font-size:12px;color:#e7f1e9;margin-top:6px;padding:6px 8px;border:1px solid #6e9981;border-radius:6px}
+.equal-route summary{cursor:pointer;min-height:48px;line-height:48px;font-weight:700}
+.equal-route p{margin:4px 0}
 body[data-mode="lab"] .lab-comparison{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:12px;padding:12px;display:grid;gap:12px}
 body[data-mode="lab"] .lab-comparison[hidden],body[data-mode="lab"] #review-fallback[hidden]{display:none}
 body[data-mode="lab"] .lab-comparison h2{font-size:18px;color:var(--heritage)}

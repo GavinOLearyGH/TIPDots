@@ -1,6 +1,6 @@
 # TIPDots — The Card Table
 
-**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1E.3 (original V0.1A/B hole engine, Quick Hole, Play 9 and isolated lab).
+**Trouble is opportunity.** A standalone golf strategy card game by The Irish Par, playable preview V0.1F (original V0.1A/B hole engine, Quick Hole, Play 9 and isolated lab).
 
 [GitHub Pages preview](https://gavinolearygh.github.io/TIPDots/)
 
@@ -14,7 +14,14 @@ Open `index.html` through a static HTTP server. No build, server, sign-in, datab
 - The scoring engine finds the best non-overlapping recipes. A matched trouble card's penalty is replaced with the recipe's listed net value. Unused trouble is negative; other unused cards are zero. Dots are not golf strokes.
 - The score shown during play is for **visible cards only**, not the final score.
 
-## V0.1E.3 — Human playtest lab
+## V0.1F — Eight standard Dots
+
+- New Quick Hole and Play 9 games now include **Arnie (Rough + Recovery + Green, +2 net Dots)** alongside the original seven. No deck/recipe values, gameplay rules, base opponent algorithm or match-play format changed. Guides, visible points, hints and final results follow the active scoring catalogue.
+- Existing v1 Play 9 saves are original Classic scoring for all remaining holes. New v2 saves explicitly identify Arnie catalogue, using the same device storage key so old saves are discoverable. The original seven-Dot match is identified by “Original rules”; no historical result is rescored. The lab still compares Classic and Arnie. Programmatic `scoreHand` and `newHole` without a catalogue retain their legacy defaults for deterministic historical research; standard play explicitly selects `STANDARD_RULESET`.
+- Equal-scoring alternatives are now available on completed Arnie hands in both standard and lab play. They never change the official score or AI evaluation.
+- [Strategic depth review](STRATEGY.md): 6,750 simulated holes explored discard awareness without changing any deployed strategy. Optional Tactician profile is a recommended future experiment, not yet implemented.
+
+## V0.1E.3 — Human playtest lab (historical)
 
 - Example seeds 16, 37 and 1141 select a verified opening deal and You start; choose the catalogue and opponent, then Deal seeded hole. Custom seed and starter remain supported.
 - After completing a test hole, **Try same deal · Arnie/Classic** switches only the catalogue, retaining the exact seed, opponent and starter; **Replay same catalogue** keeps the active settings. Card choices can diverge after the same starting deal.
@@ -22,7 +29,7 @@ Open `index.html` through a static HTTP server. No build, server, sign-in, datab
 - If Arnie is feasible but not selected and would achieve the same official net score, a small collapsed equal-scoring explanation appears in the finished lab hand. It is **not** additional Dots; the official recipes, penalties, score, winner and AI tie ordering are unchanged.
 - Standard Quick Hole and Play 9 remain Classic. Engine, match, lab opponent, and pile logic files unchanged. V0.1E.2 simulation evidence supported an isolated trial, not adoption. Human preference remains the next gate.
 
-## V0.1E.1 — Traditional Dots and Arnie trial
+## V0.1E.1 — Traditional Dots and Arnie trial (historical)
 
 - Classic scoring now calls Fairway & Green **Greenie**, Sand Save **Sandy**, Great Escape **Barkie**, and Water Recovery **Fishie**. All recipe IDs, requirements, points, penalties, optimal matching and tie-breaking order remain unchanged. These are TIPDots interpretations of traditional golf terms.
 - The Playtest Lab offers Classic (7 recipes) and Arnie trial (8 recipes). **Arnie: Rough + Recovery + Green = +2 net Dots** (the matched Rough penalty is replaced). Select the catalogue and deal a seeded hole. Same seed and starter preserve the card deal. A choice in the form does not change the active hole until a new deal is accepted.
@@ -97,6 +104,7 @@ Matched cards share a letter with their named scoring recipe. A recovered hazard
 | Fishie | Water + Recovery + One Putt | 1 |
 | Up & Down | Short Game + One Putt | 2 |
 | Greenie | Fairway + Green | 1 |
+| Arnie | Rough + Recovery + Green | 2 |
 
 Repeated recipes are allowed with distinct physical cards. No positional scoring. On equal optimal scores, the explanation prefers using more matched cards, then fixed recipe/slot order; this changes no points.
 

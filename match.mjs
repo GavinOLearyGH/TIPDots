@@ -1,5 +1,6 @@
-// TIPDots V0.1D.1 — match wrapper. No changes to any individual hole rule.
-import {newHole,seededRng,act} from './engine.mjs?v=0.1e1';
+// Match wrapper: a catalogue is immutable for the life of a match.
+// v1 saves are inherently Classic; v2 saves explicitly identify the catalogue.
+import {STANDARD_RULESET,RULESETS,newHole,seededRng,act} from './engine.mjs?v=0.1f';
 export const MATCH_LENGTH=9;
 export const SAVE_KEY='tipdots.match.v1';
 const validSeed=n=>Number.isInteger(n)&&n>=0&&n<=4294967295;
@@ -9,12 +10,13 @@ export const currentHole=m=>current(m).game;
 function deal(m,seed){
  if(!validSeed(seed))throw new Error('Invalid deal seed');
  const starter=m.opening^(m.holes.length%2);
- m.holes.push({seed,game:newHole({rng:seededRng(seed),starter})});
+ m.holes.push({seed,game:newHole({rng:seededRng(seed),starter,ruleset:m.ruleset})});
  return m;
 }
-export function createMatch({rng=Math.random,opening=Math.floor(rng()*2),seed=randomSeed(rng)}={}){
+export function createMatch({rng=Math.random,opening=Math.floor(rng()*2),seed=randomSeed(rng),ruleset=STANDARD_RULESET}={}){
+ if(!Object.hasOwn(RULESETS,ruleset))throw new Error('Invalid catalogue');
  if(![0,1].includes(opening))throw new Error('Invalid opening player');
- return deal({opening,holes:[]},seed);
+ return deal({opening,ruleset,holes:[]},seed);
 }
 export function matchStatus(m){
  let lead=0,totals=[0,0],won=0,lost=0,halved=0;
@@ -41,7 +43,9 @@ export function advanceMatch(m,{rng=Math.random,seed=randomSeed(rng)}={}){
 // Persist only seeds and public move choices. Restore with the original engine;
 // this prevents duplicate scoring and independently validates every saved action.
 export function serializeMatch(m){
- return JSON.stringify({version:1,opening:m.opening,holes:m.holes.map(({seed,game:g})=>({
+ const ruleset=m.ruleset??'classic';
+ if(!Object.hasOwn(RULESETS,ruleset)||m.holes.some(({game:g})=>(g.ruleset??'classic')!==ruleset))throw new Error('Mixed match catalogues');
+ return JSON.stringify({...(ruleset==='classic'?{version:1}:{version:2,ruleset}),opening:m.opening,holes:m.holes.map(({seed,game:g})=>({
   seed,moves:g.history.map(({source,type,index})=>({source,type,index})),
   pending:g.phase==='resolve'?g.source:null
  }))});
@@ -49,8 +53,10 @@ export function serializeMatch(m){
 export function restoreMatch(raw){
  if(typeof raw!=='string'||raw.length>50000)throw new Error('Invalid save');
  const s=JSON.parse(raw);
- if(s?.version!==1||![0,1].includes(s.opening)||!Array.isArray(s.holes)||s.holes.length<1||s.holes.length>MATCH_LENGTH)throw new Error('Incompatible saved match');
- const m={opening:s.opening,holes:[]};
+ if(![1,2].includes(s?.version)||![0,1].includes(s.opening)||!Array.isArray(s.holes)||s.holes.length<1||s.holes.length>MATCH_LENGTH)throw new Error('Incompatible saved match');
+ const ruleset=s.version===1?'classic':s.ruleset;
+ if(!Object.hasOwn(RULESETS,ruleset)||(s.version===1&&Object.hasOwn(s,'ruleset')))throw new Error('Incompatible scoring catalogue');
+ const m={opening:s.opening,ruleset,holes:[]};
  for(const [i,h] of s.holes.entries()){
   if(!h||!validSeed(h.seed)||!Array.isArray(h.moves)||h.moves.length>16||![null,'stock','discard'].includes(h.pending))throw new Error('Invalid saved hole');
   if(i>0&&(currentHole(m).phase!=='ended'||matchStatus(m).complete))throw new Error('Invalid match progression');

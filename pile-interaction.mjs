@@ -1,7 +1,7 @@
 // V0.1D.2 — UI adapter over the unchanged hole rules.
 // A stock draw is displayed on the Active Pile while still pending in the
 // engine. Selecting it is only a UI intention, not a second draw/action.
-import {legalActions,topDiscard} from './engine.mjs?v=0.1e1';
+import {legalActions,topDiscard} from './engine.mjs?v=0.1f';
 export function pileInteraction(g,wantsSwap=false){
   const human=g.active===0&&g.phase!=='ended',pending=human&&g.phase==='resolve';
   const legal=human?legalActions(g):[];

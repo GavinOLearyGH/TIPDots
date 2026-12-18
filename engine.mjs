@@ -21,11 +21,13 @@ export const RECIPES = Object.freeze([
   {id:'up-and-down', name:'Up & Down', cards:['short','putt'], dots:2},
   {id:'fairway-green', name:'Greenie', cards:['fairway','green'], dots:1}
 ]);
-// Classic is the only ruleset used by normal play and saved matches.
+// Explicit default for NEW normal games. Low-level default Classic remains for
+// compatibility with v1 saves and reproducible historical simulations.
+export const STANDARD_RULESET = 'arnie';
 const ARNIE = Object.freeze({id:'arnie',name:'Arnie',cards:Object.freeze(['rough','recovery','green']),dots:2});
 export const RULESETS = Object.freeze({
   classic:Object.freeze({name:'Classic',recipes:RECIPES}),
-  arnie:Object.freeze({name:'Arnie trial (+2)',recipes:Object.freeze([...RECIPES,ARNIE])})
+  arnie:Object.freeze({name:'Arnie (+2)',recipes:Object.freeze([...RECIPES,ARNIE])})
 });
 export function recipesFor(ruleset='classic') {
   if(!Object.hasOwn(RULESETS,ruleset)) throw new Error('Unknown scoring catalogue');

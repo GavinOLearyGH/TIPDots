@@ -73,7 +73,7 @@ test('feedback uses completed results, optional explicit preference and notes; r
  saveComparison(store,setup,ended(setup),false);let pair=saveComparison(store,b,ended(b),true);
  pair.preference='arnie';pair.notes='Keeping Rough was interesting.';
  const text=feedbackText(setup,pair,'Standard opponent');
- for(const s of ['Seed 16','Classic: You','Arnie trial: You','Hints used','Hints not used','Preference: Arnie trial','Keeping Rough'])assert.ok(text.includes(s),s);
+ for(const s of ['Seed 16','Classic: You','Arnie: You','Hints used','Hints not used','Preference: Arnie','Keeping Rough'])assert.ok(text.includes(s),s);
  pair=saveComparison(store,b,ended(b),false);
  assert.equal(pair.notes,'');assert.equal(pair.preference,null);assert.equal(pair.arnie.hintsUsed,false);assert.ok(pair.classic);
 });
