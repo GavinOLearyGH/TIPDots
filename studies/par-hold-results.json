@@ -1,0 +1,4063 @@
+{
+  "version": "V0.1F.1 research only",
+  "N": 1000,
+  "BASE": 28001000,
+  "caps": [
+    4,
+    5,
+    6,
+    8,
+    10
+  ],
+  "pairs": [
+    [
+      "basic",
+      "basic"
+    ],
+    [
+      "rush",
+      "basic"
+    ],
+    [
+      "builder",
+      "builder"
+    ],
+    [
+      "patient",
+      "patient"
+    ],
+    [
+      "patient",
+      "builder"
+    ],
+    [
+      "patient",
+      "basic"
+    ]
+  ],
+  "simulated": 50000,
+  "baselineDecisions": 535088,
+  "hiddenChecks": 3554,
+  "modes": {
+    "basic-vs-basic": {
+      "base": {
+        "4": {
+          "holes": 1000,
+          "turns": 8000,
+          "pTurns": [
+            4000,
+            4000
+          ],
+          "finisher": [
+            342,
+            324
+          ],
+          "cap": 563,
+          "capNoFinisher": 334,
+          "hiddenAtEnd": 830,
+          "flip": 222,
+          "wins": [
+            446,
+            410
+          ],
+          "halves": 144,
+          "dots": [
+            3064,
+            2978
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "5": {
+          "holes": 1000,
+          "turns": 8897,
+          "pTurns": [
+            4448,
+            4449
+          ],
+          "finisher": [
+            474,
+            462
+          ],
+          "cap": 126,
+          "capNoFinisher": 64,
+          "hiddenAtEnd": 566,
+          "flip": 134,
+          "wins": [
+            427,
+            413
+          ],
+          "halves": 160,
+          "dots": [
+            3408,
+            3414
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "6": {
+          "holes": 1000,
+          "turns": 9087,
+          "pTurns": [
+            4543,
+            4544
+          ],
+          "finisher": [
+            495,
+            497
+          ],
+          "cap": 16,
+          "capNoFinisher": 8,
+          "hiddenAtEnd": 491,
+          "flip": 106,
+          "wins": [
+            423,
+            406
+          ],
+          "halves": 171,
+          "dots": [
+            3491,
+            3502
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "8": {
+          "holes": 1000,
+          "turns": 9113,
+          "pTurns": [
+            4557,
+            4556
+          ],
+          "finisher": [
+            499,
+            501
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 480,
+          "flip": 100,
+          "wins": [
+            422,
+            406
+          ],
+          "halves": 172,
+          "dots": [
+            3502,
+            3512
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "10": {
+          "holes": 1000,
+          "turns": 9113,
+          "pTurns": [
+            4557,
+            4556
+          ],
+          "finisher": [
+            499,
+            501
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 480,
+          "flip": 100,
+          "wins": [
+            422,
+            406
+          ],
+          "halves": 172,
+          "dots": [
+            3502,
+            3512
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        }
+      },
+      "hold": {
+        "4": {
+          "holes": 0,
+          "turns": 0,
+          "pTurns": [
+            0,
+            0
+          ],
+          "finisher": [
+            0,
+            0
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 0,
+          "flip": 0,
+          "wins": [
+            0,
+            0
+          ],
+          "halves": 0,
+          "dots": [
+            0,
+            0
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "5": {
+          "holes": 0,
+          "turns": 0,
+          "pTurns": [
+            0,
+            0
+          ],
+          "finisher": [
+            0,
+            0
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 0,
+          "flip": 0,
+          "wins": [
+            0,
+            0
+          ],
+          "halves": 0,
+          "dots": [
+            0,
+            0
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "6": {
+          "holes": 0,
+          "turns": 0,
+          "pTurns": [
+            0,
+            0
+          ],
+          "finisher": [
+            0,
+            0
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 0,
+          "flip": 0,
+          "wins": [
+            0,
+            0
+          ],
+          "halves": 0,
+          "dots": [
+            0,
+            0
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "8": {
+          "holes": 0,
+          "turns": 0,
+          "pTurns": [
+            0,
+            0
+          ],
+          "finisher": [
+            0,
+            0
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 0,
+          "flip": 0,
+          "wins": [
+            0,
+            0
+          ],
+          "halves": 0,
+          "dots": [
+            0,
+            0
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "10": {
+          "holes": 0,
+          "turns": 0,
+          "pTurns": [
+            0,
+            0
+          ],
+          "finisher": [
+            0,
+            0
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 0,
+          "flip": 0,
+          "wins": [
+            0,
+            0
+          ],
+          "halves": 0,
+          "dots": [
+            0,
+            0
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        }
+      },
+      "parVs8": {
+        "4": {
+          "changed": 190,
+          "changedTurns": 563,
+          "changedFinisher": 334,
+          "better": 101,
+          "worse": 89,
+          "turnDelta": -1113,
+          "capDelta": 563,
+          "matched": 1000
+        },
+        "5": {
+          "changed": 45,
+          "changedTurns": 126,
+          "changedFinisher": 64,
+          "better": 21,
+          "worse": 24,
+          "turnDelta": -216,
+          "capDelta": 126,
+          "matched": 1000
+        },
+        "6": {
+          "changed": 5,
+          "changedTurns": 16,
+          "changedFinisher": 8,
+          "better": 2,
+          "worse": 3,
+          "turnDelta": -26,
+          "capDelta": 16,
+          "matched": 1000
+        },
+        "8": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 1000
+        },
+        "10": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 1000
+        }
+      },
+      "holdVsBase": {
+        "4": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 0
+        },
+        "5": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 0
+        },
+        "6": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 0
+        },
+        "8": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 0
+        },
+        "10": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 0
+        }
+      }
+    },
+    "rush-vs-basic": {
+      "base": {
+        "4": {
+          "holes": 1000,
+          "turns": 8000,
+          "pTurns": [
+            4000,
+            4000
+          ],
+          "finisher": [
+            787,
+            213
+          ],
+          "cap": 287,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 573,
+          "flip": 113,
+          "wins": [
+            377,
+            484
+          ],
+          "halves": 139,
+          "dots": [
+            2570,
+            3162
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "5": {
+          "holes": 1000,
+          "turns": 8287,
+          "pTurns": [
+            4000,
+            4287
+          ],
+          "finisher": [
+            787,
+            213
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 383,
+          "flip": 73,
+          "wins": [
+            350,
+            508
+          ],
+          "halves": 142,
+          "dots": [
+            2570,
+            3397
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "6": {
+          "holes": 1000,
+          "turns": 8287,
+          "pTurns": [
+            4000,
+            4287
+          ],
+          "finisher": [
+            787,
+            213
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 383,
+          "flip": 73,
+          "wins": [
+            350,
+            508
+          ],
+          "halves": 142,
+          "dots": [
+            2570,
+            3397
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "8": {
+          "holes": 1000,
+          "turns": 8287,
+          "pTurns": [
+            4000,
+            4287
+          ],
+          "finisher": [
+            787,
+            213
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 383,
+          "flip": 73,
+          "wins": [
+            350,
+            508
+          ],
+          "halves": 142,
+          "dots": [
+            2570,
+            3397
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "10": {
+          "holes": 1000,
+          "turns": 8287,
+          "pTurns": [
+            4000,
+            4287
+          ],
+          "finisher": [
+            787,
+            213
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 383,
+          "flip": 73,
+          "wins": [
+            350,
+            508
+          ],
+          "halves": 142,
+          "dots": [
+            2570,
+            3397
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        }
+      },
+      "hold": {
+        "4": {
+          "holes": 0,
+          "turns": 0,
+          "pTurns": [
+            0,
+            0
+          ],
+          "finisher": [
+            0,
+            0
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 0,
+          "flip": 0,
+          "wins": [
+            0,
+            0
+          ],
+          "halves": 0,
+          "dots": [
+            0,
+            0
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "5": {
+          "holes": 0,
+          "turns": 0,
+          "pTurns": [
+            0,
+            0
+          ],
+          "finisher": [
+            0,
+            0
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 0,
+          "flip": 0,
+          "wins": [
+            0,
+            0
+          ],
+          "halves": 0,
+          "dots": [
+            0,
+            0
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "6": {
+          "holes": 0,
+          "turns": 0,
+          "pTurns": [
+            0,
+            0
+          ],
+          "finisher": [
+            0,
+            0
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 0,
+          "flip": 0,
+          "wins": [
+            0,
+            0
+          ],
+          "halves": 0,
+          "dots": [
+            0,
+            0
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "8": {
+          "holes": 0,
+          "turns": 0,
+          "pTurns": [
+            0,
+            0
+          ],
+          "finisher": [
+            0,
+            0
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 0,
+          "flip": 0,
+          "wins": [
+            0,
+            0
+          ],
+          "halves": 0,
+          "dots": [
+            0,
+            0
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "10": {
+          "holes": 0,
+          "turns": 0,
+          "pTurns": [
+            0,
+            0
+          ],
+          "finisher": [
+            0,
+            0
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 0,
+          "flip": 0,
+          "wins": [
+            0,
+            0
+          ],
+          "halves": 0,
+          "dots": [
+            0,
+            0
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        }
+      },
+      "parVs8": {
+        "4": {
+          "changed": 65,
+          "changedTurns": 287,
+          "changedFinisher": 0,
+          "better": 51,
+          "worse": 14,
+          "turnDelta": -287,
+          "capDelta": 287,
+          "matched": 1000
+        },
+        "5": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 1000
+        },
+        "6": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 1000
+        },
+        "8": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 1000
+        },
+        "10": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 1000
+        }
+      },
+      "holdVsBase": {
+        "4": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 0
+        },
+        "5": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 0
+        },
+        "6": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 0
+        },
+        "8": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 0
+        },
+        "10": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 0
+        }
+      }
+    },
+    "builder-vs-builder": {
+      "base": {
+        "4": {
+          "holes": 1000,
+          "turns": 8000,
+          "pTurns": [
+            4000,
+            4000
+          ],
+          "finisher": [
+            337,
+            373
+          ],
+          "cap": 520,
+          "capNoFinisher": 290,
+          "hiddenAtEnd": 774,
+          "flip": 217,
+          "wins": [
+            439,
+            405
+          ],
+          "halves": 156,
+          "dots": [
+            3473,
+            3371
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "5": {
+          "holes": 1000,
+          "turns": 8810,
+          "pTurns": [
+            4413,
+            4397
+          ],
+          "finisher": [
+            469,
+            497
+          ],
+          "cap": 91,
+          "capNoFinisher": 34,
+          "hiddenAtEnd": 479,
+          "flip": 93,
+          "wins": [
+            431,
+            405
+          ],
+          "halves": 164,
+          "dots": [
+            3832,
+            3760
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "6": {
+          "holes": 1000,
+          "turns": 8935,
+          "pTurns": [
+            4473,
+            4462
+          ],
+          "finisher": [
+            492,
+            508
+          ],
+          "cap": 5,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 410,
+          "flip": 79,
+          "wins": [
+            433,
+            409
+          ],
+          "halves": 158,
+          "dots": [
+            3888,
+            3818
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "8": {
+          "holes": 1000,
+          "turns": 8940,
+          "pTurns": [
+            4474,
+            4466
+          ],
+          "finisher": [
+            492,
+            508
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 405,
+          "flip": 77,
+          "wins": [
+            432,
+            411
+          ],
+          "halves": 157,
+          "dots": [
+            3887,
+            3820
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "10": {
+          "holes": 1000,
+          "turns": 8940,
+          "pTurns": [
+            4474,
+            4466
+          ],
+          "finisher": [
+            492,
+            508
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 405,
+          "flip": 77,
+          "wins": [
+            432,
+            411
+          ],
+          "halves": 157,
+          "dots": [
+            3887,
+            3820
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        }
+      },
+      "hold": {
+        "4": {
+          "holes": 1000,
+          "turns": 8000,
+          "pTurns": [
+            4000,
+            4000
+          ],
+          "finisher": [
+            334,
+            374
+          ],
+          "cap": 522,
+          "capNoFinisher": 292,
+          "hiddenAtEnd": 779,
+          "flip": 219,
+          "wins": [
+            438,
+            406
+          ],
+          "halves": 156,
+          "dots": [
+            3471,
+            3376
+          ],
+          "holdUses": [
+            10,
+            10
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            19,
+            1,
+            0,
+            0
+          ],
+          "holesWithHold": 20,
+          "bothHold": 0,
+          "holdAhead": 18,
+          "holdBehind": 0,
+          "holdTied": 2,
+          "holdAfter5": 0,
+          "holdAtMost3": 19,
+          "holdWin": 10,
+          "holdHalve": 4,
+          "holdLoss": 6,
+          "holdStockOffered": [
+            10,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "5": {
+          "holes": 1000,
+          "turns": 8816,
+          "pTurns": [
+            4417,
+            4399
+          ],
+          "finisher": [
+            467,
+            497
+          ],
+          "cap": 96,
+          "capNoFinisher": 36,
+          "hiddenAtEnd": 486,
+          "flip": 95,
+          "wins": [
+            429,
+            405
+          ],
+          "halves": 166,
+          "dots": [
+            3826,
+            3761
+          ],
+          "holdUses": [
+            11,
+            13
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            21,
+            2,
+            1,
+            0
+          ],
+          "holesWithHold": 24,
+          "bothHold": 0,
+          "holdAhead": 21,
+          "holdBehind": 0,
+          "holdTied": 3,
+          "holdAfter5": 1,
+          "holdAtMost3": 21,
+          "holdWin": 10,
+          "holdHalve": 5,
+          "holdLoss": 9,
+          "holdStockOffered": [
+            13,
+            0
+          ],
+          "holdStockTaken": [
+            1,
+            0
+          ]
+        },
+        "6": {
+          "holes": 1000,
+          "turns": 8949,
+          "pTurns": [
+            4480,
+            4469
+          ],
+          "finisher": [
+            492,
+            508
+          ],
+          "cap": 5,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 413,
+          "flip": 80,
+          "wins": [
+            431,
+            411
+          ],
+          "halves": 158,
+          "dots": [
+            3889,
+            3831
+          ],
+          "holdUses": [
+            11,
+            15
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            22,
+            2,
+            2,
+            0
+          ],
+          "holesWithHold": 26,
+          "bothHold": 0,
+          "holdAhead": 22,
+          "holdBehind": 1,
+          "holdTied": 3,
+          "holdAfter5": 2,
+          "holdAtMost3": 22,
+          "holdWin": 13,
+          "holdHalve": 3,
+          "holdLoss": 10,
+          "holdStockOffered": [
+            15,
+            0
+          ],
+          "holdStockTaken": [
+            2,
+            0
+          ]
+        },
+        "8": {
+          "holes": 1000,
+          "turns": 8954,
+          "pTurns": [
+            4481,
+            4473
+          ],
+          "finisher": [
+            492,
+            508
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 408,
+          "flip": 78,
+          "wins": [
+            430,
+            413
+          ],
+          "halves": 157,
+          "dots": [
+            3888,
+            3833
+          ],
+          "holdUses": [
+            11,
+            15
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            22,
+            2,
+            2,
+            0
+          ],
+          "holesWithHold": 26,
+          "bothHold": 0,
+          "holdAhead": 22,
+          "holdBehind": 1,
+          "holdTied": 3,
+          "holdAfter5": 2,
+          "holdAtMost3": 22,
+          "holdWin": 13,
+          "holdHalve": 3,
+          "holdLoss": 10,
+          "holdStockOffered": [
+            15,
+            0
+          ],
+          "holdStockTaken": [
+            2,
+            0
+          ]
+        },
+        "10": {
+          "holes": 1000,
+          "turns": 8954,
+          "pTurns": [
+            4481,
+            4473
+          ],
+          "finisher": [
+            492,
+            508
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 408,
+          "flip": 78,
+          "wins": [
+            430,
+            413
+          ],
+          "halves": 157,
+          "dots": [
+            3888,
+            3833
+          ],
+          "holdUses": [
+            11,
+            15
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            22,
+            2,
+            2,
+            0
+          ],
+          "holesWithHold": 26,
+          "bothHold": 0,
+          "holdAhead": 22,
+          "holdBehind": 1,
+          "holdTied": 3,
+          "holdAfter5": 2,
+          "holdAtMost3": 22,
+          "holdWin": 13,
+          "holdHalve": 3,
+          "holdLoss": 10,
+          "holdStockOffered": [
+            15,
+            0
+          ],
+          "holdStockTaken": [
+            2,
+            0
+          ]
+        }
+      },
+      "parVs8": {
+        "4": {
+          "changed": 171,
+          "changedTurns": 520,
+          "changedFinisher": 290,
+          "better": 88,
+          "worse": 83,
+          "turnDelta": -940,
+          "capDelta": 520,
+          "matched": 1000
+        },
+        "5": {
+          "changed": 29,
+          "changedTurns": 91,
+          "changedFinisher": 34,
+          "better": 16,
+          "worse": 13,
+          "turnDelta": -130,
+          "capDelta": 91,
+          "matched": 1000
+        },
+        "6": {
+          "changed": 2,
+          "changedTurns": 5,
+          "changedFinisher": 0,
+          "better": 2,
+          "worse": 0,
+          "turnDelta": -5,
+          "capDelta": 5,
+          "matched": 1000
+        },
+        "8": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 1000
+        },
+        "10": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 1000
+        }
+      },
+      "holdVsBase": {
+        "4": {
+          "changed": 6,
+          "changedTurns": 0,
+          "changedFinisher": 4,
+          "better": 2,
+          "worse": 4,
+          "turnDelta": 0,
+          "capDelta": 2,
+          "matched": 1000
+        },
+        "5": {
+          "changed": 8,
+          "changedTurns": 5,
+          "changedFinisher": 7,
+          "better": 3,
+          "worse": 5,
+          "turnDelta": 6,
+          "capDelta": 5,
+          "matched": 1000
+        },
+        "6": {
+          "changed": 7,
+          "changedTurns": 10,
+          "changedFinisher": 6,
+          "better": 2,
+          "worse": 5,
+          "turnDelta": 14,
+          "capDelta": 0,
+          "matched": 1000
+        },
+        "8": {
+          "changed": 7,
+          "changedTurns": 10,
+          "changedFinisher": 6,
+          "better": 2,
+          "worse": 5,
+          "turnDelta": 14,
+          "capDelta": 0,
+          "matched": 1000
+        },
+        "10": {
+          "changed": 7,
+          "changedTurns": 10,
+          "changedFinisher": 6,
+          "better": 2,
+          "worse": 5,
+          "turnDelta": 14,
+          "capDelta": 0,
+          "matched": 1000
+        }
+      }
+    },
+    "patient-vs-patient": {
+      "base": {
+        "4": {
+          "holes": 1000,
+          "turns": 8000,
+          "pTurns": [
+            4000,
+            4000
+          ],
+          "finisher": [
+            337,
+            373
+          ],
+          "cap": 520,
+          "capNoFinisher": 290,
+          "hiddenAtEnd": 774,
+          "flip": 217,
+          "wins": [
+            439,
+            405
+          ],
+          "halves": 156,
+          "dots": [
+            3473,
+            3371
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "5": {
+          "holes": 1000,
+          "turns": 9322,
+          "pTurns": [
+            4663,
+            4659
+          ],
+          "finisher": [
+            488,
+            470
+          ],
+          "cap": 133,
+          "capNoFinisher": 42,
+          "hiddenAtEnd": 434,
+          "flip": 88,
+          "wins": [
+            427,
+            413
+          ],
+          "halves": 160,
+          "dots": [
+            4005,
+            4007
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "6": {
+          "holes": 1000,
+          "turns": 9963,
+          "pTurns": [
+            4987,
+            4976
+          ],
+          "finisher": [
+            507,
+            493
+          ],
+          "cap": 22,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 318,
+          "flip": 58,
+          "wins": [
+            423,
+            420
+          ],
+          "halves": 157,
+          "dots": [
+            4240,
+            4246
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "8": {
+          "holes": 1000,
+          "turns": 10401,
+          "pTurns": [
+            5206,
+            5195
+          ],
+          "finisher": [
+            489,
+            511
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 300,
+          "flip": 52,
+          "wins": [
+            421,
+            424
+          ],
+          "halves": 155,
+          "dots": [
+            4336,
+            4347
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "10": {
+          "holes": 1000,
+          "turns": 10536,
+          "pTurns": [
+            5270,
+            5266
+          ],
+          "finisher": [
+            496,
+            504
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 300,
+          "flip": 52,
+          "wins": [
+            422,
+            431
+          ],
+          "halves": 147,
+          "dots": [
+            4359,
+            4377
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        }
+      },
+      "hold": {
+        "4": {
+          "holes": 1000,
+          "turns": 8000,
+          "pTurns": [
+            4000,
+            4000
+          ],
+          "finisher": [
+            334,
+            374
+          ],
+          "cap": 522,
+          "capNoFinisher": 292,
+          "hiddenAtEnd": 779,
+          "flip": 219,
+          "wins": [
+            438,
+            406
+          ],
+          "halves": 156,
+          "dots": [
+            3471,
+            3376
+          ],
+          "holdUses": [
+            10,
+            10
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            19,
+            1,
+            0,
+            0
+          ],
+          "holesWithHold": 20,
+          "bothHold": 0,
+          "holdAhead": 18,
+          "holdBehind": 0,
+          "holdTied": 2,
+          "holdAfter5": 0,
+          "holdAtMost3": 19,
+          "holdWin": 10,
+          "holdHalve": 4,
+          "holdLoss": 6,
+          "holdStockOffered": [
+            10,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "5": {
+          "holes": 1000,
+          "turns": 9399,
+          "pTurns": [
+            4700,
+            4699
+          ],
+          "finisher": [
+            489,
+            464
+          ],
+          "cap": 143,
+          "capNoFinisher": 47,
+          "hiddenAtEnd": 428,
+          "flip": 86,
+          "wins": [
+            423,
+            414
+          ],
+          "halves": 163,
+          "dots": [
+            4022,
+            4043
+          ],
+          "holdUses": [
+            60,
+            71
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            22,
+            2,
+            107,
+            0
+          ],
+          "holesWithHold": 127,
+          "bothHold": 4,
+          "holdAhead": 60,
+          "holdBehind": 43,
+          "holdTied": 28,
+          "holdAfter5": 107,
+          "holdAtMost3": 22,
+          "holdWin": 49,
+          "holdHalve": 23,
+          "holdLoss": 59,
+          "holdStockOffered": [
+            71,
+            0
+          ],
+          "holdStockTaken": [
+            9,
+            0
+          ]
+        },
+        "6": {
+          "holes": 1000,
+          "turns": 10205,
+          "pTurns": [
+            5109,
+            5096
+          ],
+          "finisher": [
+            504,
+            496
+          ],
+          "cap": 29,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 294,
+          "flip": 52,
+          "wins": [
+            432,
+            422
+          ],
+          "halves": 146,
+          "dots": [
+            4329,
+            4321
+          ],
+          "holdUses": [
+            109,
+            134
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            23,
+            3,
+            217,
+            0
+          ],
+          "holesWithHold": 221,
+          "bothHold": 22,
+          "holdAhead": 95,
+          "holdBehind": 85,
+          "holdTied": 63,
+          "holdAfter5": 217,
+          "holdAtMost3": 23,
+          "holdWin": 88,
+          "holdHalve": 39,
+          "holdLoss": 116,
+          "holdStockOffered": [
+            134,
+            0
+          ],
+          "holdStockTaken": [
+            29,
+            0
+          ]
+        },
+        "8": {
+          "holes": 1000,
+          "turns": 10861,
+          "pTurns": [
+            5433,
+            5428
+          ],
+          "finisher": [
+            495,
+            505
+          ],
+          "cap": 2,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 269,
+          "flip": 44,
+          "wins": [
+            432,
+            422
+          ],
+          "halves": 146,
+          "dots": [
+            4517,
+            4507
+          ],
+          "holdUses": [
+            166,
+            175
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            23,
+            3,
+            315,
+            0
+          ],
+          "holesWithHold": 282,
+          "bothHold": 59,
+          "holdAhead": 127,
+          "holdBehind": 113,
+          "holdTied": 101,
+          "holdAfter5": 315,
+          "holdAtMost3": 23,
+          "holdWin": 116,
+          "holdHalve": 66,
+          "holdLoss": 159,
+          "holdStockOffered": [
+            175,
+            0
+          ],
+          "holdStockTaken": [
+            36,
+            0
+          ]
+        },
+        "10": {
+          "holes": 1000,
+          "turns": 11054,
+          "pTurns": [
+            5526,
+            5528
+          ],
+          "finisher": [
+            502,
+            498
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 268,
+          "flip": 43,
+          "wins": [
+            429,
+            424
+          ],
+          "halves": 147,
+          "dots": [
+            4559,
+            4560
+          ],
+          "holdUses": [
+            178,
+            185
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            23,
+            3,
+            337,
+            0
+          ],
+          "holesWithHold": 290,
+          "bothHold": 73,
+          "holdAhead": 132,
+          "holdBehind": 118,
+          "holdTied": 113,
+          "holdAfter5": 337,
+          "holdAtMost3": 23,
+          "holdWin": 115,
+          "holdHalve": 78,
+          "holdLoss": 170,
+          "holdStockOffered": [
+            185,
+            0
+          ],
+          "holdStockTaken": [
+            35,
+            0
+          ]
+        }
+      },
+      "parVs8": {
+        "4": {
+          "changed": 320,
+          "changedTurns": 748,
+          "changedFinisher": 511,
+          "better": 167,
+          "worse": 153,
+          "turnDelta": -2401,
+          "capDelta": 520,
+          "matched": 1000
+        },
+        "5": {
+          "changed": 178,
+          "changedTurns": 375,
+          "changedFinisher": 219,
+          "better": 90,
+          "worse": 88,
+          "turnDelta": -1079,
+          "capDelta": 133,
+          "matched": 1000
+        },
+        "6": {
+          "changed": 83,
+          "changedTurns": 178,
+          "changedFinisher": 88,
+          "better": 42,
+          "worse": 41,
+          "turnDelta": -438,
+          "capDelta": 22,
+          "matched": 1000
+        },
+        "8": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 1000
+        },
+        "10": {
+          "changed": 19,
+          "changedTurns": 48,
+          "changedFinisher": 17,
+          "better": 7,
+          "worse": 12,
+          "turnDelta": 135,
+          "capDelta": 0,
+          "matched": 1000
+        }
+      },
+      "holdVsBase": {
+        "4": {
+          "changed": 6,
+          "changedTurns": 0,
+          "changedFinisher": 4,
+          "better": 2,
+          "worse": 4,
+          "turnDelta": 0,
+          "capDelta": 2,
+          "matched": 1000
+        },
+        "5": {
+          "changed": 67,
+          "changedTurns": 66,
+          "changedFinisher": 54,
+          "better": 31,
+          "worse": 36,
+          "turnDelta": 77,
+          "capDelta": 10,
+          "matched": 1000
+        },
+        "6": {
+          "changed": 119,
+          "changedTurns": 155,
+          "changedFinisher": 81,
+          "better": 65,
+          "worse": 54,
+          "turnDelta": 242,
+          "capDelta": 7,
+          "matched": 1000
+        },
+        "8": {
+          "changed": 167,
+          "changedTurns": 244,
+          "changedFinisher": 116,
+          "better": 86,
+          "worse": 81,
+          "turnDelta": 460,
+          "capDelta": 2,
+          "matched": 1000
+        },
+        "10": {
+          "changed": 173,
+          "changedTurns": 272,
+          "changedFinisher": 128,
+          "better": 90,
+          "worse": 83,
+          "turnDelta": 518,
+          "capDelta": 0,
+          "matched": 1000
+        }
+      }
+    },
+    "patient-vs-builder": {
+      "base": {
+        "4": {
+          "holes": 1000,
+          "turns": 8000,
+          "pTurns": [
+            4000,
+            4000
+          ],
+          "finisher": [
+            337,
+            373
+          ],
+          "cap": 520,
+          "capNoFinisher": 290,
+          "hiddenAtEnd": 774,
+          "flip": 217,
+          "wins": [
+            439,
+            405
+          ],
+          "halves": 156,
+          "dots": [
+            3473,
+            3371
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "5": {
+          "holes": 1000,
+          "turns": 9012,
+          "pTurns": [
+            4574,
+            4438
+          ],
+          "finisher": [
+            357,
+            606
+          ],
+          "cap": 108,
+          "capNoFinisher": 37,
+          "hiddenAtEnd": 448,
+          "flip": 86,
+          "wins": [
+            450,
+            393
+          ],
+          "halves": 157,
+          "dots": [
+            3953,
+            3813
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "6": {
+          "holes": 1000,
+          "turns": 9275,
+          "pTurns": [
+            4747,
+            4528
+          ],
+          "finisher": [
+            294,
+            706
+          ],
+          "cap": 15,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 365,
+          "flip": 70,
+          "wins": [
+            465,
+            376
+          ],
+          "halves": 159,
+          "dots": [
+            4116,
+            3878
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "8": {
+          "holes": 1000,
+          "turns": 9328,
+          "pTurns": [
+            4784,
+            4544
+          ],
+          "finisher": [
+            260,
+            740
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 349,
+          "flip": 64,
+          "wins": [
+            468,
+            376
+          ],
+          "halves": 156,
+          "dots": [
+            4144,
+            3885
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "10": {
+          "holes": 1000,
+          "turns": 9328,
+          "pTurns": [
+            4784,
+            4544
+          ],
+          "finisher": [
+            260,
+            740
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 349,
+          "flip": 64,
+          "wins": [
+            468,
+            376
+          ],
+          "halves": 156,
+          "dots": [
+            4144,
+            3885
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        }
+      },
+      "hold": {
+        "4": {
+          "holes": 1000,
+          "turns": 8000,
+          "pTurns": [
+            4000,
+            4000
+          ],
+          "finisher": [
+            334,
+            374
+          ],
+          "cap": 522,
+          "capNoFinisher": 292,
+          "hiddenAtEnd": 779,
+          "flip": 219,
+          "wins": [
+            438,
+            406
+          ],
+          "halves": 156,
+          "dots": [
+            3471,
+            3376
+          ],
+          "holdUses": [
+            10,
+            10
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            19,
+            1,
+            0,
+            0
+          ],
+          "holesWithHold": 20,
+          "bothHold": 0,
+          "holdAhead": 18,
+          "holdBehind": 0,
+          "holdTied": 2,
+          "holdAfter5": 0,
+          "holdAtMost3": 19,
+          "holdWin": 10,
+          "holdHalve": 4,
+          "holdLoss": 6,
+          "holdStockOffered": [
+            10,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "5": {
+          "holes": 1000,
+          "turns": 9043,
+          "pTurns": [
+            4595,
+            4448
+          ],
+          "finisher": [
+            350,
+            611
+          ],
+          "cap": 117,
+          "capNoFinisher": 39,
+          "hiddenAtEnd": 450,
+          "flip": 84,
+          "wins": [
+            449,
+            388
+          ],
+          "halves": 163,
+          "dots": [
+            3971,
+            3819
+          ],
+          "holdUses": [
+            46,
+            13
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            21,
+            2,
+            36,
+            0
+          ],
+          "holesWithHold": 58,
+          "bothHold": 1,
+          "holdAhead": 39,
+          "holdBehind": 11,
+          "holdTied": 9,
+          "holdAfter5": 36,
+          "holdAtMost3": 21,
+          "holdWin": 20,
+          "holdHalve": 16,
+          "holdLoss": 23,
+          "holdStockOffered": [
+            13,
+            0
+          ],
+          "holdStockTaken": [
+            1,
+            0
+          ]
+        },
+        "6": {
+          "holes": 1000,
+          "turns": 9347,
+          "pTurns": [
+            4794,
+            4553
+          ],
+          "finisher": [
+            273,
+            727
+          ],
+          "cap": 16,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 353,
+          "flip": 65,
+          "wins": [
+            468,
+            376
+          ],
+          "halves": 156,
+          "dots": [
+            4145,
+            3893
+          ],
+          "holdUses": [
+            62,
+            15
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            22,
+            2,
+            53,
+            0
+          ],
+          "holesWithHold": 75,
+          "bothHold": 2,
+          "holdAhead": 42,
+          "holdBehind": 22,
+          "holdTied": 13,
+          "holdAfter5": 53,
+          "holdAtMost3": 22,
+          "holdWin": 30,
+          "holdHalve": 15,
+          "holdLoss": 32,
+          "holdStockOffered": [
+            15,
+            0
+          ],
+          "holdStockTaken": [
+            2,
+            0
+          ]
+        },
+        "8": {
+          "holes": 1000,
+          "turns": 9409,
+          "pTurns": [
+            4838,
+            4571
+          ],
+          "finisher": [
+            234,
+            766
+          ],
+          "cap": 1,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 337,
+          "flip": 60,
+          "wins": [
+            468,
+            371
+          ],
+          "halves": 161,
+          "dots": [
+            4183,
+            3906
+          ],
+          "holdUses": [
+            68,
+            15
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            22,
+            2,
+            59,
+            0
+          ],
+          "holesWithHold": 80,
+          "bothHold": 3,
+          "holdAhead": 44,
+          "holdBehind": 26,
+          "holdTied": 13,
+          "holdAfter5": 59,
+          "holdAtMost3": 22,
+          "holdWin": 34,
+          "holdHalve": 16,
+          "holdLoss": 33,
+          "holdStockOffered": [
+            15,
+            0
+          ],
+          "holdStockTaken": [
+            2,
+            0
+          ]
+        },
+        "10": {
+          "holes": 1000,
+          "turns": 9411,
+          "pTurns": [
+            4839,
+            4572
+          ],
+          "finisher": [
+            233,
+            767
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 336,
+          "flip": 60,
+          "wins": [
+            468,
+            370
+          ],
+          "halves": 162,
+          "dots": [
+            4185,
+            3907
+          ],
+          "holdUses": [
+            68,
+            15
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            22,
+            2,
+            59,
+            0
+          ],
+          "holesWithHold": 80,
+          "bothHold": 3,
+          "holdAhead": 44,
+          "holdBehind": 26,
+          "holdTied": 13,
+          "holdAfter5": 59,
+          "holdAtMost3": 22,
+          "holdWin": 33,
+          "holdHalve": 18,
+          "holdLoss": 32,
+          "holdStockOffered": [
+            15,
+            0
+          ],
+          "holdStockTaken": [
+            2,
+            0
+          ]
+        }
+      },
+      "parVs8": {
+        "4": {
+          "changed": 241,
+          "changedTurns": 629,
+          "changedFinisher": 435,
+          "better": 101,
+          "worse": 140,
+          "turnDelta": -1328,
+          "capDelta": 520,
+          "matched": 1000
+        },
+        "5": {
+          "changed": 79,
+          "changedTurns": 182,
+          "changedFinisher": 141,
+          "better": 28,
+          "worse": 51,
+          "turnDelta": -316,
+          "capDelta": 108,
+          "matched": 1000
+        },
+        "6": {
+          "changed": 15,
+          "changedTurns": 38,
+          "changedFinisher": 34,
+          "better": 7,
+          "worse": 8,
+          "turnDelta": -53,
+          "capDelta": 15,
+          "matched": 1000
+        },
+        "8": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 1000
+        },
+        "10": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 1000
+        }
+      },
+      "holdVsBase": {
+        "4": {
+          "changed": 6,
+          "changedTurns": 0,
+          "changedFinisher": 4,
+          "better": 2,
+          "worse": 4,
+          "turnDelta": 0,
+          "capDelta": 2,
+          "matched": 1000
+        },
+        "5": {
+          "changed": 27,
+          "changedTurns": 23,
+          "changedFinisher": 18,
+          "better": 14,
+          "worse": 13,
+          "turnDelta": 31,
+          "capDelta": 9,
+          "matched": 1000
+        },
+        "6": {
+          "changed": 32,
+          "changedTurns": 43,
+          "changedFinisher": 29,
+          "better": 17,
+          "worse": 15,
+          "turnDelta": 72,
+          "capDelta": 1,
+          "matched": 1000
+        },
+        "8": {
+          "changed": 38,
+          "changedTurns": 48,
+          "changedFinisher": 32,
+          "better": 21,
+          "worse": 17,
+          "turnDelta": 81,
+          "capDelta": 1,
+          "matched": 1000
+        },
+        "10": {
+          "changed": 39,
+          "changedTurns": 48,
+          "changedFinisher": 31,
+          "better": 22,
+          "worse": 17,
+          "turnDelta": 83,
+          "capDelta": 0,
+          "matched": 1000
+        }
+      }
+    },
+    "patient-vs-basic": {
+      "base": {
+        "4": {
+          "holes": 1000,
+          "turns": 8000,
+          "pTurns": [
+            4000,
+            4000
+          ],
+          "finisher": [
+            349,
+            326
+          ],
+          "cap": 565,
+          "capNoFinisher": 325,
+          "hiddenAtEnd": 805,
+          "flip": 211,
+          "wins": [
+            480,
+            368
+          ],
+          "halves": 152,
+          "dots": [
+            3362,
+            3075
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "5": {
+          "holes": 1000,
+          "turns": 9100,
+          "pTurns": [
+            4599,
+            4501
+          ],
+          "finisher": [
+            410,
+            544
+          ],
+          "cap": 139,
+          "capNoFinisher": 46,
+          "hiddenAtEnd": 476,
+          "flip": 101,
+          "wins": [
+            482,
+            345
+          ],
+          "halves": 173,
+          "dots": [
+            3866,
+            3456
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "6": {
+          "holes": 1000,
+          "turns": 9406,
+          "pTurns": [
+            4778,
+            4628
+          ],
+          "finisher": [
+            352,
+            645
+          ],
+          "cap": 11,
+          "capNoFinisher": 3,
+          "hiddenAtEnd": 366,
+          "flip": 72,
+          "wins": [
+            500,
+            335
+          ],
+          "halves": 165,
+          "dots": [
+            4030,
+            3569
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "8": {
+          "holes": 1000,
+          "turns": 9445,
+          "pTurns": [
+            4804,
+            4641
+          ],
+          "finisher": [
+            337,
+            663
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 353,
+          "flip": 69,
+          "wins": [
+            505,
+            333
+          ],
+          "halves": 162,
+          "dots": [
+            4068,
+            3582
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "10": {
+          "holes": 1000,
+          "turns": 9445,
+          "pTurns": [
+            4804,
+            4641
+          ],
+          "finisher": [
+            337,
+            663
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 353,
+          "flip": 69,
+          "wins": [
+            505,
+            333
+          ],
+          "halves": 162,
+          "dots": [
+            4068,
+            3582
+          ],
+          "holdUses": [
+            0,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "holesWithHold": 0,
+          "bothHold": 0,
+          "holdAhead": 0,
+          "holdBehind": 0,
+          "holdTied": 0,
+          "holdAfter5": 0,
+          "holdAtMost3": 0,
+          "holdWin": 0,
+          "holdHalve": 0,
+          "holdLoss": 0,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        }
+      },
+      "hold": {
+        "4": {
+          "holes": 1000,
+          "turns": 8000,
+          "pTurns": [
+            4000,
+            4000
+          ],
+          "finisher": [
+            343,
+            326
+          ],
+          "cap": 570,
+          "capNoFinisher": 331,
+          "hiddenAtEnd": 808,
+          "flip": 214,
+          "wins": [
+            478,
+            368
+          ],
+          "halves": 154,
+          "dots": [
+            3355,
+            3074
+          ],
+          "holdUses": [
+            20,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            18,
+            2,
+            0,
+            0
+          ],
+          "holesWithHold": 20,
+          "bothHold": 0,
+          "holdAhead": 19,
+          "holdBehind": 0,
+          "holdTied": 1,
+          "holdAfter5": 0,
+          "holdAtMost3": 18,
+          "holdWin": 9,
+          "holdHalve": 7,
+          "holdLoss": 4,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "5": {
+          "holes": 1000,
+          "turns": 9127,
+          "pTurns": [
+            4619,
+            4508
+          ],
+          "finisher": [
+            398,
+            554
+          ],
+          "cap": 141,
+          "capNoFinisher": 48,
+          "hiddenAtEnd": 476,
+          "flip": 104,
+          "wins": [
+            486,
+            335
+          ],
+          "halves": 179,
+          "dots": [
+            3896,
+            3450
+          ],
+          "holdUses": [
+            51,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            20,
+            2,
+            29,
+            0
+          ],
+          "holesWithHold": 51,
+          "bothHold": 0,
+          "holdAhead": 33,
+          "holdBehind": 11,
+          "holdTied": 7,
+          "holdAfter5": 29,
+          "holdAtMost3": 20,
+          "holdWin": 22,
+          "holdHalve": 12,
+          "holdLoss": 17,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "6": {
+          "holes": 1000,
+          "turns": 9460,
+          "pTurns": [
+            4818,
+            4642
+          ],
+          "finisher": [
+            328,
+            669
+          ],
+          "cap": 13,
+          "capNoFinisher": 3,
+          "hiddenAtEnd": 362,
+          "flip": 72,
+          "wins": [
+            509,
+            321
+          ],
+          "halves": 170,
+          "dots": [
+            4078,
+            3569
+          ],
+          "holdUses": [
+            80,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            20,
+            2,
+            58,
+            0
+          ],
+          "holesWithHold": 80,
+          "bothHold": 0,
+          "holdAhead": 42,
+          "holdBehind": 21,
+          "holdTied": 17,
+          "holdAfter5": 58,
+          "holdAtMost3": 20,
+          "holdWin": 38,
+          "holdHalve": 18,
+          "holdLoss": 24,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "8": {
+          "holes": 1000,
+          "turns": 9510,
+          "pTurns": [
+            4852,
+            4658
+          ],
+          "finisher": [
+            306,
+            694
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 347,
+          "flip": 68,
+          "wins": [
+            517,
+            317
+          ],
+          "halves": 166,
+          "dots": [
+            4126,
+            3582
+          ],
+          "holdUses": [
+            87,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            20,
+            2,
+            65,
+            0
+          ],
+          "holesWithHold": 87,
+          "bothHold": 0,
+          "holdAhead": 45,
+          "holdBehind": 23,
+          "holdTied": 19,
+          "holdAfter5": 65,
+          "holdAtMost3": 20,
+          "holdWin": 44,
+          "holdHalve": 21,
+          "holdLoss": 22,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        },
+        "10": {
+          "holes": 1000,
+          "turns": 9510,
+          "pTurns": [
+            4852,
+            4658
+          ],
+          "finisher": [
+            306,
+            694
+          ],
+          "cap": 0,
+          "capNoFinisher": 0,
+          "hiddenAtEnd": 347,
+          "flip": 68,
+          "wins": [
+            517,
+            317
+          ],
+          "halves": 166,
+          "dots": [
+            4126,
+            3582
+          ],
+          "holdUses": [
+            87,
+            0
+          ],
+          "holdReveal": [
+            0,
+            0,
+            0,
+            20,
+            2,
+            65,
+            0
+          ],
+          "holesWithHold": 87,
+          "bothHold": 0,
+          "holdAhead": 45,
+          "holdBehind": 23,
+          "holdTied": 19,
+          "holdAfter5": 65,
+          "holdAtMost3": 20,
+          "holdWin": 44,
+          "holdHalve": 21,
+          "holdLoss": 22,
+          "holdStockOffered": [
+            0,
+            0
+          ],
+          "holdStockTaken": [
+            0,
+            0
+          ]
+        }
+      },
+      "parVs8": {
+        "4": {
+          "changed": 241,
+          "changedTurns": 673,
+          "changedFinisher": 454,
+          "better": 101,
+          "worse": 140,
+          "turnDelta": -1445,
+          "capDelta": 565,
+          "matched": 1000
+        },
+        "5": {
+          "changed": 84,
+          "changedTurns": 209,
+          "changedFinisher": 137,
+          "better": 30,
+          "worse": 54,
+          "turnDelta": -345,
+          "capDelta": 139,
+          "matched": 1000
+        },
+        "6": {
+          "changed": 8,
+          "changedTurns": 27,
+          "changedFinisher": 19,
+          "better": 1,
+          "worse": 7,
+          "turnDelta": -39,
+          "capDelta": 11,
+          "matched": 1000
+        },
+        "8": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 1000
+        },
+        "10": {
+          "changed": 0,
+          "changedTurns": 0,
+          "changedFinisher": 0,
+          "better": 0,
+          "worse": 0,
+          "turnDelta": 0,
+          "capDelta": 0,
+          "matched": 1000
+        }
+      },
+      "holdVsBase": {
+        "4": {
+          "changed": 2,
+          "changedTurns": 0,
+          "changedFinisher": 6,
+          "better": 0,
+          "worse": 2,
+          "turnDelta": 0,
+          "capDelta": 5,
+          "matched": 1000
+        },
+        "5": {
+          "changed": 20,
+          "changedTurns": 20,
+          "changedFinisher": 16,
+          "better": 13,
+          "worse": 7,
+          "turnDelta": 27,
+          "capDelta": 2,
+          "matched": 1000
+        },
+        "6": {
+          "changed": 29,
+          "changedTurns": 39,
+          "changedFinisher": 32,
+          "better": 22,
+          "worse": 7,
+          "turnDelta": 54,
+          "capDelta": 2,
+          "matched": 1000
+        },
+        "8": {
+          "changed": 31,
+          "changedTurns": 48,
+          "changedFinisher": 35,
+          "better": 24,
+          "worse": 7,
+          "turnDelta": 65,
+          "capDelta": 0,
+          "matched": 1000
+        },
+        "10": {
+          "changed": 31,
+          "changedTurns": 48,
+          "changedFinisher": 35,
+          "better": 24,
+          "worse": 7,
+          "turnDelta": 65,
+          "capDelta": 0,
+          "matched": 1000
+        }
+      }
+    }
+  }
+}
