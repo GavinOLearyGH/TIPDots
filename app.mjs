@@ -4,7 +4,7 @@ import {pileInteraction} from './pile-interaction.mjs?v=0.1f';
 import {createMatch,currentHole,advanceMatch,matchStatus,serializeMatch,restoreMatch,scorecardRows,standingText,SAVE_KEY,COURSE_ID,COURSE_PAR} from './match.mjs?v=0.1h';
 import {canHold,holdsUsed,variantAct,chooseCourseMove} from './course-rules.mjs?v=0.1h';
 import {TURN_TIMING,motionEnabled,rememberCards,animateDraw,animateMove,animateDeal,animateOpeningReveal} from './table-motion.mjs?v=0.1j';
-import {publishActivity,clearActivity} from './vendor/tipcore-activity-1.0.0/status-v1.mjs';
+import {publishActivity,clearActivity} from './vendor/tipcore-activity-1.1.0/status-v1.mjs';
 const root=document.querySelector('#game');
 const isLab=document.body.dataset.mode==='lab';
 const lab=isLab?await import('./lab-intelligence.mjs?v=0.1i.1'):null;
@@ -18,7 +18,7 @@ let mode=isLab?'lab':'menu',savedMatch=null,storageFailed=false;
 // TIPDots alone validates and owns the saved match. Activity is optional metadata.
 function syncActivity(raw){
  try{
-  if(savedMatch&&!matchStatus(savedMatch).complete&&raw)publishActivity(localStorage,'tipdots',SAVE_KEY,raw,'Play '+savedMatch.length);
+  if(savedMatch&&!matchStatus(savedMatch).complete&&raw)publishActivity(localStorage,'tipdots',SAVE_KEY,raw,'Play '+savedMatch.length,{resumeId:'match'});
   else clearActivity(localStorage,'tipdots');
  }catch{}
 }
