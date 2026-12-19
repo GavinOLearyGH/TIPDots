@@ -3,7 +3,7 @@ import {equalArnieRoute} from './score-explanation.mjs?v=0.1f';
 import {pileInteraction} from './pile-interaction.mjs?v=0.1f';
 import {createMatch,currentHole,advanceMatch,matchStatus,serializeMatch,restoreMatch,scorecardRows,standingText,SAVE_KEY,COURSE_ID,COURSE_PAR} from './match.mjs?v=0.1h';
 import {canHold,holdsUsed,variantAct,chooseCourseMove} from './course-rules.mjs?v=0.1h';
-import {TURN_TIMING,rememberCards,animateDraw,animateMove} from './table-motion.mjs?v=0.1h.5';
+import {TURN_TIMING,motionEnabled,rememberCards,animateDraw,animateMove,animateDeal,animateOpeningReveal} from './table-motion.mjs?v=0.1j';
 const root=document.querySelector('#game');
 const isLab=document.body.dataset.mode==='lab';
 const lab=isLab?await import('./lab-intelligence.mjs?v=0.1i.1'):null;
@@ -12,7 +12,7 @@ const review=lab;
 const comparisons=new Map();let recordedGame=null,hintsUsed=false;
 let settings={seed:101,profile:'basic',starter:0,ruleset:'arnie',par:4,holdOnce:true},hints=false;
 const makeHole=starter=>isLab?trial.newTrialHole({...settings,starter}):newHole({starter,ruleset:STANDARD_RULESET});
-let hole=1, starter=0, game=isLab?makeHole(0):null, wantsSwap=false, timer=null, settling=false;
+let hole=1, starter=0, game=isLab?makeHole(0):null, wantsSwap=false, timer=null, settling=false, dealing='';
 let mode=isLab?'lab':'menu',savedMatch=null,storageFailed=false;
 if(!isLab)try{const raw=localStorage.getItem(SAVE_KEY);if(raw)savedMatch=restoreMatch(raw);}catch(e){storageFailed=true;}
 function persist(){
@@ -32,7 +32,7 @@ function updateMenu(){
  updateStorageNotice();
 }
 function showMenu(focus=false){
- clearTimeout(timer);timer=null;settling=false;mode='menu';game=null;wantsSwap=false;
+ clearTimeout(timer);timer=null;settling=false;dealing='';mode='menu';game=null;wantsSwap=false;
  document.body.classList.remove('playing','table-focus');root.hidden=true;root.innerHTML='';
  document.querySelector('.heading').append(document.querySelector('#guide'));
  document.body.style.removeProperty('--fit-card');document.body.style.removeProperty('--fit-pile');
@@ -42,7 +42,7 @@ function showMenu(focus=false){
  window.scrollTo({top:0,behavior:'instant'});
 }
 function openGame(nextMode,resume=false,length=9){
- clearTimeout(timer);timer=null;settling=false;mode=nextMode;wantsSwap=false;
+ clearTimeout(timer);timer=null;settling=false;dealing='';mode=nextMode;wantsSwap=false;
  if(mode==='match'){
   if(!resume)savedMatch=createMatch({length,...(length===9?{course:COURSE_ID}:{})});
   game=currentHole(savedMatch);hole=savedMatch.holes.length;starter=game.starter;persist();
@@ -51,7 +51,7 @@ function openGame(nextMode,resume=false,length=9){
  root.hidden=false;document.querySelector('#game-controls').hidden=false;
  document.querySelector('#game-controls').prepend(document.querySelector('#guide'));
  document.querySelector('#page-heading').textContent=mode==='match'?'Play '+savedMatch.length:'Play 1';renderGuide();
- render({focus:true,effect:resume?'':'deal'});schedule();window.scrollTo({top:0,behavior:'instant'});
+ if(resume){render({focus:true});schedule();}else beginDeal();window.scrollTo({top:0,behavior:'instant'});
 }
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -90,7 +90,7 @@ function seat(i,effect,interaction){
     result=game.phase==='ended'?game.results[i]:scoreHand(shown,game.ruleset), groups=new Map(),
     allowed=new Map(interaction.slots.map(a=>[a.index,a.type]));
   result.recipes.forEach((r,j)=>r.cardIds.forEach(id=>groups.set(id,{letter:String.fromCharCode(65+j),name:r.name})));
-  return '<section class="seat" aria-label="'+(own?'Your':'TIP')+' hand"><div class="seat-head"><div class="seat-name">'+(own?'You':'TIP')+' <small>'+revealCount(p)+'/6 revealed'+(game.phase!=='ended'&&game.finisher===i?' · locked':'')+'</small></div><span class="visible-score">'+(game.phase==='ended'?'Final Dots':'Visible Dots')+' <strong>'+signed(result.total)+'</strong></span></div><div class="'+(own?'player-grid':'opponent-grid')+'">'+p.slots.map((s,index)=>face(s.card,{hidden:!s.revealed,group:s.revealed?groups.get(s.card.id):null,button:own,index,enabled:own&&allowed.has(index),action:own?(allowed.get(index)||''):'',effect:effect==='deal'?'deal-in':'',delay:index*24})).join('')+'</div>'+scoreChips(result)+equalRoute(shown,result)+(own?hintPanel(shown):'')+'</section>';
+  return '<section class="seat" aria-label="'+(own?'Your':'TIP')+' hand"><div class="seat-head"><div class="seat-name">'+(own?'You':'TIP')+' <small>'+revealCount(p)+'/6 revealed'+(game.phase!=='ended'&&game.finisher===i?' · locked':'')+'</small></div><span class="visible-score">'+(game.phase==='ended'?'Final Dots':'Visible Dots')+' <strong>'+signed(result.total)+'</strong></span></div><div class="'+(own?'player-grid':'opponent-grid')+'">'+p.slots.map((s,index)=>face(s.card,{hidden:dealing==='cards'||!s.revealed,group:dealing!=='cards'&&s.revealed?groups.get(s.card.id):null,button:own,index,enabled:own&&allowed.has(index),action:own?(allowed.get(index)||''):'',effect:effect==='deal'?'deal-in':'',delay:index*24})).join('')+'</div>'+scoreChips(result)+equalRoute(shown,result)+(own?hintPanel(shown):'')+'</section>';
 }
 function moveText(m){
   if(!m)return '';
@@ -102,17 +102,17 @@ function moveText(m){
 function middle(effect,view){
   if(game.phase==='ended')return resultPanel();
   const tipPending=game.active===1&&game.phase==='resolve';
-  const active=tipPending?game.pending:view.activeCard,activeEnabled=Boolean(view.take||view.toggle);
-  const activeLabel=active?(tipPending?'TIP drew '+cardName(active.type):view.pending?(view.selected?(view.toggle?'Deselect':'Selected'):'Select')+' Active Pile: '+cardName(active.type):'Take '+cardName(active.type)+' from Active Pile'):'Active Pile empty';
+  const active=dealing==='cards'?null:tipPending?game.pending:view.activeCard,activeEnabled=Boolean(view.take||view.toggle);
+  const activeLabel=dealing==='cards'?'Active Pile being dealt':active?(tipPending?'TIP drew '+cardName(active.type):view.pending?(view.selected?(view.toggle?'Deselect':'Selected'):'Select')+' Active Pile: '+cardName(active.type):'Take '+cardName(active.type)+' from Active Pile'):'Active Pile empty';
   const activeAttrs=view.pending?' aria-pressed="'+view.selected+'"':'';
   const stack=(card,count)=>'<span class="pile-stack'+(count>1?' stacked':'')+'">'+(card??'<span class="playing-card back">Empty</span>')+'</span>';
-  const activeCard=active?face(active):null;
+  const activeCard=dealing==='cards'?face(null,{hidden:true}):active?face(active):null;
   const holdControl=view.human&&canHold(game)&&!view.selected?'<div class="hold-row"><button type="button" class="hold-button" id="hold" aria-label="Hold once — discard without revealing">Hold</button></div>':'';
   return '<section class="middle move-area pile-table" aria-label="Play area"><div class="piles">'+
     '<div class="stock-count" aria-hidden="true"><strong>'+game.stock.length+'</strong><span>cards left</span></div>'+
     '<button type="button" class="pile draw-pile" data-draw="stock" aria-describedby="pile-instruction" aria-label="Draw from Draw Pile, '+game.stock.length+' cards remaining" '+(view.draw?'':'disabled')+'>'+stack(face(null,{hidden:true,deck:true}),game.stock.length)+'<span class="pile-label">Draw Pile</span></button>'+
     '<button type="button" class="pile active-pile'+(view.selected?' selected':'')+'" data-active-pile data-draw="discard" aria-describedby="pile-instruction" aria-label="'+esc(activeLabel)+'"'+activeAttrs+' '+(activeEnabled?'':'disabled')+'>'+stack(activeCard,view.activeCount+(tipPending?1:0))+'<span class="pile-label pile-count'+(view.selected?' active-selected':view.pending?' active-unselected':'')+'">'+(view.selected?'✓ Selected':view.pending?'Tap to select':tipPending?'TIP drew':'Active Pile')+'</span></button>'+
-    holdControl+'</div><p class="sr-only" id="pile-instruction" aria-live="polite">'+esc((tipPending?'TIP is considering '+cardName(active.type)+'.':!view.human?(settling?'TIP’s move complete.':'TIP is thinking.'):view.instruction)+(view.human&&canHold(game)&&!view.selected?' Or tap Hold to leave your hand unchanged.':''))+'</p></section>';
+    holdControl+'</div><p class="sr-only" id="pile-instruction" aria-live="polite">'+esc((dealing?'Dealing cards.':tipPending?'TIP is considering '+cardName(active.type)+'.':!view.human?(settling?'TIP’s move complete.':'TIP is thinking.'):view.instruction)+(view.human&&canHold(game)&&!view.selected?' Or tap Hold to leave your hand unchanged.':''))+'</p></section>';
 }
 function matchBar(turnText,active){
  const st=matchStatus(savedMatch);
@@ -137,7 +137,7 @@ function resultPanel(){
   const st=mode==='match'?matchStatus(savedMatch):null;
   const matchResult=st?'<div class="hole-match-result"><strong>'+esc(st.complete?st.result.replace(/^Computer\b/,'TIP'):st.standing)+'</strong><small>'+(st.complete?'Match complete':st.remaining+(st.remaining===1?' hole remaining':' holes remaining'))+'</small></div>':'';
   const paired=isLab?'<button class="primary" id="compare-deal">Try same deal · '+(settings.ruleset==='classic'?'Arnie':'Classic')+'</button>':'';
-  const action=st?.complete?'<button class="primary" id="finish-scorecard">View match scorecard</button>': '<button class="'+(isLab?'secondary':'primary')+'" id="next-hole"'+(st?' aria-label="Next hole · '+(hole+1)+' of '+savedMatch.length+'"':'')+'>'+(isLab?'Replay same deal':st?'Next hole · '+(hole+1)+'/'+savedMatch.length:'Play again')+'</button>';
+  const action=st?.complete?'<button class="primary" id="play-again">Play again</button>': '<button class="'+(isLab?'secondary':'primary')+'" id="next-hole"'+(st?' aria-label="Next hole · '+(hole+1)+' of '+savedMatch.length+'"':'')+'>'+(isLab?'Replay same deal':st?'Next hole · '+(hole+1)+'/'+savedMatch.length:'Play again')+'</button>';
   return '<section class="result result-center" aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">'+title+'</h2><p class="reason">'+reason+'</p><div class="compact-totals"><span>You <strong>'+signed(game.results[0].total)+'</strong></span><span>TIP <strong>'+signed(game.results[1].total)+'</strong></span></div>'+matchResult+labStats+paired+action+'</section>';
 }
 function renderComparison(){
@@ -177,17 +177,17 @@ function fitTable(){
  }
 }
 if(!isLab){
- let resizeFrame=0;const refreshFit=()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(fitTable);};
+ let resizeFrame=0;const refreshFit=()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{if(dealing)finishDeal();else fitTable();});};
  window.addEventListener('resize',refreshFit);window.visualViewport?.addEventListener('resize',refreshFit);
 }
 function render({focus=false,effect=''}={}){
   if(!game)return;
-  const ended=game.phase==='ended',active=ended?'Complete':settling?'TIP played':game.active===0?(game.finisher!==null?'Your final turn':'Your turn'):game.phase==='resolve'?'TIP deciding…':'TIP thinking…',final=!ended&&game.finisher!==null;
+  const ended=game.phase==='ended',active=ended?'Complete':dealing?'Dealing…':settling?'TIP played':game.active===0?(game.finisher!==null?'Your final turn':'Your turn'):game.phase==='resolve'?'TIP deciding…':'TIP thinking…',final=!ended&&game.finisher!==null;
   const baseView=pileInteraction(game,wantsSwap);
-  const view=settling?{...baseView,human:false,draw:null,take:null,toggle:false,slots:[]}:baseView;
+  const view=settling||dealing?{...baseView,human:false,draw:null,take:null,toggle:false,slots:[]}:baseView;
   const actions=ended?'':game.history.slice(-2).map(m=>'<p>'+esc(moveText(m))+'</p>').join('');
   const turnText=ended?'All cards counted':'Turn '+Math.min(game.players[game.active].turns+1,game.maxTurns)+'/'+game.maxTurns;
-  root.innerHTML='<div class="table'+(!ended&&(settling||game.active===1)?' tip-turn':'')+(ended?' ended':'')+(mode==='match'?' match-table':'')+'">'+(mode==='match'?matchBar(turnText,active):'')+'<div class="table-top"><span>'+(mode==='match'?'':isLab?'Par '+settings.par+' · ':('Hole '+hole+' · '))+(ended?'All cards counted':'Turn '+Math.min(game.players[game.active].turns+1,game.maxTurns)+'/'+game.maxTurns)+'</span><span class="turn-indicator" role="status"><span class="turn-dot" aria-hidden="true"></span>'+active+'</span></div>'+(final?'<div class="final-banner" role="status">Final turn · '+(game.active===0?'Your last move':'TIP’s last move')+'</div>':'')+seat(1,effect,view)+middle(effect,view)+seat(0,effect,view)+(!ended?'<div class="move-history" aria-label="Recent moves">'+actions+'</div>':'')+'</div>';
+  root.innerHTML='<div class="table'+(!ended&&(settling||game.active===1)?' tip-turn':'')+(ended?' ended':'')+(mode==='match'?' match-table':'')+(dealing?' deal-'+dealing:'')+'">'+(mode==='match'?matchBar(turnText,active):'')+'<div class="table-top"><span>'+(mode==='match'?'':isLab?'Par '+settings.par+' · ':('Hole '+hole+' · '))+(ended?'All cards counted':'Turn '+Math.min(game.players[game.active].turns+1,game.maxTurns)+'/'+game.maxTurns)+'</span><span class="turn-indicator" role="status"><span class="turn-dot" aria-hidden="true"></span>'+active+'</span></div>'+(final?'<div class="final-banner" role="status">Final turn · '+(game.active===0?'Your last move':'TIP’s last move')+'</div>':'')+seat(1,effect,view)+middle(effect,view)+seat(0,effect,view)+(!ended?'<div class="move-history" aria-label="Recent moves">'+actions+'</div>':'')+'</div>';
   renderComparison();
   root.classList.toggle('reveal-mode',view.pending&&!view.selected);
   document.querySelector('#restart').hidden=ended||mode==='match';
@@ -197,15 +197,15 @@ function render({focus=false,effect=''}={}){
   if(focus&&!document.querySelector('dialog[open]')){
     if(ended){const title=document.querySelector('#result-title');title?.focus({preventScroll:true});if(isLab)title?.scrollIntoView({block:'nearest',behavior:'instant'});}
     else if(view.pending){const target=view.toggle?root.querySelector('[data-active-pile]'):root.querySelector('button[data-slot]:not(:disabled)');target?.focus({preventScroll:true});}
-    else if(game.active===0&&!settling)root.querySelector('button[data-draw]:not(:disabled)')?.focus({preventScroll:true});
+    else if(game.active===0&&!settling&&!dealing)root.querySelector('button[data-draw]:not(:disabled)')?.focus({preventScroll:true});
   }
 }
 // The same policy is queried at the same two legal decision points as before.
 function tipAction(){return isLab?trial.chooseTrial(game,settings.profile):game.trial?.holdOnce?chooseCourseMove(game):computerMove(game);}
 function drawCard(action){
- const before=rememberCards(root);
+ const before=rememberCards(root),tip=game.active===1;
  act(game,action);wantsSwap=false;persist();render({focus:true});
- animateDraw(root,before,action.source);
+ animateDraw(root,before,action.source,tip);
 }
 function resolveCard(action,tip=false){
  const before=rememberCards(root);
@@ -214,16 +214,32 @@ function resolveCard(action,tip=false){
 }
 function schedule(){
  clearTimeout(timer);timer=null;
- if(!game||game.phase==='ended')return;
+ if(!game||game.phase==='ended'||dealing)return;
  const current=game;
  const later=(ms,step)=>{timer=setTimeout(()=>{timer=null;if(game===current)step();},ms);};
  if(settling){later(TURN_TIMING.settle,()=>{settling=false;render({focus:true});schedule();});return;}
  if(game.active!==1)return;
- if(game.phase==='draw')later(TURN_TIMING.think,()=>{drawCard(tipAction());schedule();});
+ if(game.phase==='draw')later(TURN_TIMING.think+(game.players[1].turns%3)*Math.floor(TURN_TIMING.thinkVariation/2),()=>{drawCard(tipAction());schedule();});
  else later(TURN_TIMING.consider,()=>resolveCard(tipAction(),true));
 }
+// All deals are initialized and saved by the existing engine before animation.
+function beginDeal(){
+ clearTimeout(timer);timer=null;dealing='';
+ if(!motionEnabled()){render({focus:true});schedule();return;}
+ const current=game;
+ dealing='cards';render();
+ const later=(ms,fn)=>{timer=setTimeout(()=>{timer=null;if(game===current&&dealing)fn();},ms);};
+ later(animateDeal(root,starter),()=>{
+  const before=rememberCards(root);dealing='reveal';render();
+  later(animateOpeningReveal(root,before),finishDeal);
+ });
+}
+function finishDeal(){
+ if(!dealing)return;
+ clearTimeout(timer);timer=null;dealing='';render({focus:true});schedule();
+}
 function start(next=false){
-  clearTimeout(timer);timer=null;settling=false;
+  clearTimeout(timer);timer=null;settling=false;dealing='';
   if(mode==='match'){
     if(!next)return;
     advanceMatch(savedMatch);hole=savedMatch.holes.length;game=currentHole(savedMatch);starter=game.starter;persist();
@@ -233,16 +249,17 @@ function start(next=false){
     game=makeHole(starter);
   }
   if(isLab)hintsUsed=hints;renderGuide();
-  wantsSwap=false;render({focus:true,effect:'deal'});schedule();
+  wantsSwap=false;beginDeal();
 }
 root.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled||!game)return;
-  if(b.id==='scorecard'||b.id==='finish-scorecard'){openScorecard();return;}
+  if(b.id==='scorecard'){openScorecard();return;}
+  if(b.id==='play-again'&&mode==='match'&&matchStatus(savedMatch).complete){openGame('match',false,savedMatch.length);return;}
   if(isLab&&b.id==='compare-deal'&&game.phase==='ended'){
     settings={...settings,ruleset:review.otherCatalogue(settings.ruleset)};syncLabForm();start(true);return;
   }
   if(b.id==='next-hole'){start(true);window.scrollTo({top:0,behavior:'instant'});return;}
-  if(game.active!==0||game.phase==='ended'||settling)return;
+  if(game.active!==0||game.phase==='ended'||settling||dealing)return;
   const view=pileInteraction(game,wantsSwap);
   if(b.id==='hold'&&canHold(game)&&!view.selected){resolveCard({type:'hold'});return;}
   if(b.dataset.draw==='stock'&&view.draw){drawCard(view.draw);return;}
@@ -282,7 +299,7 @@ function updateHints(){
 }
 document.querySelector('#hints').addEventListener('click',e=>{
  if(!isLab){updateHints();document.querySelector('#hints-dialog').showModal();return;}
- hints=!hints;if(hints&&game.phase!=='ended')hintsUsed=true;e.currentTarget.setAttribute('aria-pressed',String(hints));e.currentTarget.textContent='Recipe hints: '+(hints?'on':'off');render();
+ if(dealing)finishDeal();hints=!hints;if(hints&&game.phase!=='ended')hintsUsed=true;e.currentTarget.setAttribute('aria-pressed',String(hints));e.currentTarget.textContent='Recipe hints: '+(hints?'on':'off');render();
 });
 if(!isLab){
  const dlg=document.querySelector('#hints-dialog');
@@ -326,7 +343,7 @@ if(isLab){
  });
  syncLabForm();
 }
-if(isLab){document.body.classList.add('playing');render({effect:'deal'});schedule();}
+if(isLab){document.body.classList.add('playing');beginDeal();}
 else {
  document.querySelector('#welcome-rules').addEventListener('click',()=>document.querySelector('#rules-dialog').showModal());
  document.querySelector('#mode-picker').addEventListener('click',e=>{

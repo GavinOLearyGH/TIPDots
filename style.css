@@ -442,3 +442,10 @@ html[data-tip-focus="0.1.4"] .table .playing-card[data-action="reject"]:focus-vi
   outline:3px solid var(--tip-focus-color);
   outline-offset:3px;
 }
+
+/* V0.1J: reserve the real table geometry while cards travel face-down.
+   Only the decorative motion layer moves; the table never changes layout. */
+.deal-cards .seat-name small,.deal-cards .visible-score,.deal-cards .score-chips,.deal-cards .active-pile .playing-card,
+.deal-reveal .seat-name small,.deal-reveal .visible-score,.deal-reveal .score-chips{visibility:hidden}
+body.table-focus .result-center #play-again{white-space:nowrap;max-width:none}
+.deal-cards .hint-panel,.deal-reveal .hint-panel{visibility:hidden}

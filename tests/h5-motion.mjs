@@ -10,7 +10,7 @@ const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePa
 const errors=[];
 const create=seed=>createMatch({length:9,course:COURSE_ID,seed,opening:0});
 const lock=page=>page.locator('[data-draw=stock]:not(:disabled),[data-active-pile]:not(:disabled),.player-grid button:not(:disabled),#hold');
-const ready=page=>page.locator('[data-draw=stock]:not(:disabled),#next-hole,#finish-scorecard').first();
+const ready=page=>page.locator('[data-draw=stock]:not(:disabled),#next-hole,#play-again').first();
 async function boot(page,match){
  await page.goto(url);await page.evaluate(([k,v])=>localStorage.setItem(k,v),[SAVE_KEY,serializeMatch(match)]);
  await page.reload();await page.locator('#resume-match').click();

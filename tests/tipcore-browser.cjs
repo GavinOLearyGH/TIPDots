@@ -89,4 +89,5 @@ const expected=[
  assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);await fs.writeFile('test-evidence/phase3-geometry.json',JSON.stringify(results,null,2));await browser.close();
  await import('./h3-mobile.mjs');
  await import('./h5-motion.mjs');
+ await import('./j-table.mjs');
 })().catch(e=>{console.error(e);process.exit(1)});

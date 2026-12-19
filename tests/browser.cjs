@@ -2,7 +2,8 @@ const { chromium }=require('playwright');
 const assert=require('node:assert/strict');
 (async()=>{
   const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox']});
-  const page=await browser.newPage({viewport:{width:390,height:844}});
+  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
+  await page.addInitScript(()=>{const original=window.setTimeout;window.setTimeout=(fn,ms,...args)=>original(fn,typeof ms==='number'&&ms>=600&&ms<=2000?Math.max(30,ms/20):ms,...args);});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   const url=process.env.TIPDOTS_URL||'http://127.0.0.1:8765/';
   const sizes=[[320,568],[360,640],[375,667],[390,700],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]];
@@ -149,15 +150,15 @@ const assert=require('node:assert/strict');
   const pending=await page.locator('[data-active-pile] .playing-card').innerText(),hand=await page.locator('.player-grid').innerText();
   await page.reload();await page.locator('#resume-match').click();
   assert.equal(await page.locator('[data-active-pile] .playing-card').innerText(),pending);assert.equal(await page.locator('.player-grid').innerText(),hand);
-  for(let turn=0;turn<20*9&&!await page.locator('#finish-scorecard').count();turn++){
+  for(let turn=0;turn<20*9&&!await page.locator('#play-again').count();turn++){
     if(await page.locator('#next-hole').count()){await page.locator('#next-hole').click();assert.equal(await page.evaluate(()=>scrollY),0);continue;}
-    const ready=page.locator('[data-draw=stock]:not(:disabled),.player-grid button:not(:disabled),#next-hole,#finish-scorecard').first();
+    const ready=page.locator('[data-draw=stock]:not(:disabled),.player-grid button:not(:disabled),#next-hole,#play-again').first();
     await ready.waitFor({state:'visible'});
     if(await page.locator('[data-draw=stock]:not(:disabled)').count()){await page.locator('[data-draw=stock]').click();}
     else if(await page.locator('.player-grid button.back:not(:disabled)').count()){await page.locator('.player-grid button.back:not(:disabled)').first().click();}
     else if(await page.locator('.player-grid button:not(:disabled)').count()){await page.locator('.player-grid button:not(:disabled)').first().click();}
   }
-  await page.locator('#finish-scorecard').click();assert.equal(await page.locator('#scorecard-dialog').evaluate(e=>e.open),true);
+  await page.locator('#scorecard').click();assert.equal(await page.locator('#scorecard-dialog').evaluate(e=>e.open),true);
   assert.equal(await page.locator('.match-scorecard tbody tr').count(),10);assert.match(await page.locator('.scorecard-summary').innerText(),/wins|win |halved/);
   await page.locator('[aria-label="Close scorecard"]').click();await page.locator('#menu').click();
   assert.match(await page.locator('#resume-match').innerText(),/View last match/);
@@ -175,9 +176,9 @@ const assert=require('node:assert/strict');
     await page.locator('#resume-match').click();
     assert.equal(await page.locator('[data-active-pile] .playing-card').innerText(),pending);
     assert.equal(await page.locator('.match-cell').count(),length);
-    for(let turn=0;turn<20*length&&!await page.locator('#finish-scorecard').count();turn++){
-      await page.locator('[data-draw=stock]:not(:disabled),.player-grid button:not(:disabled),#next-hole,#finish-scorecard').first().waitFor({state:'visible'});
-      if(await page.locator('#finish-scorecard').count())break;
+    for(let turn=0;turn<20*length&&!await page.locator('#play-again').count();turn++){
+      await page.locator('[data-draw=stock]:not(:disabled),.player-grid button:not(:disabled),#next-hole,#play-again').first().waitFor({state:'visible'});
+      if(await page.locator('#play-again').count())break;
       if(await page.locator('#next-hole').count()){
         assert.match(await page.locator('#next-hole').innerText(),new RegExp('/'+length+'$'));assert.match(await page.locator('#next-hole').getAttribute('aria-label'),new RegExp('of '+length+'$'));
         await page.locator('#next-hole').click();continue;
@@ -185,7 +186,7 @@ const assert=require('node:assert/strict');
       if(await page.locator('[data-draw=stock]:not(:disabled)').count())await page.locator('[data-draw=stock]').click();
       else await page.locator('.player-grid button.back:not(:disabled),.player-grid button:not(:disabled)').first().click();
     }
-    await page.locator('#finish-scorecard').click();
+    await page.locator('#scorecard').click();
     assert.equal(await page.locator('.match-scorecard tbody tr').count(),length+1);
     await page.locator('[aria-label="Close scorecard"]').click();await page.locator('#menu').click();
     assert.match(await page.locator('#resume-match').innerText(),new RegExp('Play '+length));

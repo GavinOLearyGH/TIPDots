@@ -1,7 +1,7 @@
 name: TIPDots TIPCore pilot validation
 on:
   push:
-    branches: [main, phase3-tipcore-pilot]
+    branches: [main, phase3-tipcore-pilot, v01j-card-table]
   pull_request:
   workflow_dispatch:
 permissions:
