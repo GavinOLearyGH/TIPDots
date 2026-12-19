@@ -12,7 +12,7 @@ test("H3 retains the H1 table CSS before the appended portrait refinement",async
  assert.ok(boundary>0);assert.equal(gitSha(Buffer.from(css.slice(0,boundary))),"36257dc9a49bc84bb7e6712a5d0f39d64da4466c");
 });
 // J explicitly changes presentation and timers, never the game or policies.
-test("reviewed V0.1J presentation source",async()=>assert.equal(gitSha(await read("app.mjs")),"23de603caa4a1f3e60f443577cfc254ce72791f2"));
+test("reviewed V0.1J presentation plus activity adapter",async()=>assert.equal(gitSha(await read("app.mjs")),"67e03d412ae319ffb5d0ffd0a1a009b25fc10cd9"));
 for(const [path,sha] of [["strategic-policy.mjs","d7778f4541760053177950c04673d8d535122fdc"],["lab-intelligence.mjs","f79d2fa975cd061f5ab750d7ca7d2e3f90d8f3f4"]])
  test("unchanged I.1 intelligence source "+path,async()=>assert.equal(gitSha(await read(path)),sha));
 const pin=JSON.parse((await read("vendor/tipcore-0.1.0/PIN.json")).toString());

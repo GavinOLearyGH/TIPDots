@@ -4,6 +4,7 @@ import {pileInteraction} from './pile-interaction.mjs?v=0.1f';
 import {createMatch,currentHole,advanceMatch,matchStatus,serializeMatch,restoreMatch,scorecardRows,standingText,SAVE_KEY,COURSE_ID,COURSE_PAR} from './match.mjs?v=0.1h';
 import {canHold,holdsUsed,variantAct,chooseCourseMove} from './course-rules.mjs?v=0.1h';
 import {TURN_TIMING,motionEnabled,rememberCards,animateDraw,animateMove,animateDeal,animateOpeningReveal} from './table-motion.mjs?v=0.1j';
+import {publishActivity,clearActivity} from './vendor/tipcore-activity-1.0.0/status-v1.mjs';
 const root=document.querySelector('#game');
 const isLab=document.body.dataset.mode==='lab';
 const lab=isLab?await import('./lab-intelligence.mjs?v=0.1i.1'):null;
@@ -14,10 +15,21 @@ let settings={seed:101,profile:'basic',starter:0,ruleset:'arnie',par:4,holdOnce:
 const makeHole=starter=>isLab?trial.newTrialHole({...settings,starter}):newHole({starter,ruleset:STANDARD_RULESET});
 let hole=1, starter=0, game=isLab?makeHole(0):null, wantsSwap=false, timer=null, settling=false, dealing='';
 let mode=isLab?'lab':'menu',savedMatch=null,storageFailed=false;
-if(!isLab)try{const raw=localStorage.getItem(SAVE_KEY);if(raw)savedMatch=restoreMatch(raw);}catch(e){storageFailed=true;}
+// TIPDots alone validates and owns the saved match. Activity is optional metadata.
+function syncActivity(raw){
+ try{
+  if(savedMatch&&!matchStatus(savedMatch).complete&&raw)publishActivity(localStorage,'tipdots',SAVE_KEY,raw,'Play '+savedMatch.length);
+  else clearActivity(localStorage,'tipdots');
+ }catch{}
+}
+if(!isLab){
+ let raw=null;
+ try{raw=localStorage.getItem(SAVE_KEY);if(raw)savedMatch=restoreMatch(raw);}catch(e){storageFailed=true;raw=null;}
+ syncActivity(raw);
+}
 function persist(){
  if(mode!=='match')return;
- try{localStorage.setItem(SAVE_KEY,serializeMatch(savedMatch));storageFailed=false;}catch(e){storageFailed=true;}
+ try{const raw=serializeMatch(savedMatch);localStorage.setItem(SAVE_KEY,raw);storageFailed=false;syncActivity(raw);}catch(e){storageFailed=true;syncActivity(null);}
  updateStorageNotice();
 }
 function updateStorageNotice(){
@@ -364,5 +376,10 @@ else {
  dlg.querySelector('[data-close]').addEventListener('click',()=>dlg.close());
  dlg.addEventListener('close',()=>document.querySelector('#scorecard')?.focus({preventScroll:true}));
  updateMenu();showMenu();
+ const url=new URL(location.href);
+ if(url.searchParams.get('resume')==='1'){
+  url.searchParams.delete('resume');history.replaceState(history.state,'',url);
+  if(savedMatch&&!matchStatus(savedMatch).complete)openGame('match',true);
+ }
 }
 

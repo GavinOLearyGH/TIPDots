@@ -186,3 +186,7 @@ Select **Strategic TIP** in the Lab opponent selector and deal a seeded hole. It
 New holes deal twelve cards face down from the Draw Pile, alternating the starting player and TIP, then flip only the opening revealed cards and the first Active Pile card. The sequence takes roughly two seconds and locks move inputs until it is complete. Reduced motion skips the travel and reveal sequence; saved matches resume without replaying the deal. TIP pauses for 1.5–1.85 seconds before drawing, then about one second before committing its decision; its card travel takes 520 ms. These timings are presentation-only. The existing Standard and Lab policies, deck, score catalogues, legal actions, Hold, course and match persistence remain unchanged.
 
 At the end of Play 3, 6 or 9, the primary action becomes **Play again**, creating a new match of that length using current standard rules. The final Scorecard and Menu remain available until replay; Play 1 retains its existing fresh-hole replay. A new match replaces the single local match save only when Play again is selected.
+
+### Activity Awareness pilot
+
+TIPCore Activity Status v1.0.0 is published on valid unfinished saved matches. `?resume=1` restores an existing unfinished match directly, or falls back to the ordinary menu. The game storage key, format, scoring, saved-match handling and engine are unchanged. Completed matches and unsaved Play 1/lab do not advertise activity. Existing saves receive activity metadata on their next successful restoration.
