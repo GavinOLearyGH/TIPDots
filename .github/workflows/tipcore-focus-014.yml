@@ -1,0 +1,23 @@
+name: TIPCore 0.1.4 focus verification
+on:
+  push:
+    branches: [main, tipcore-0.1.4-focus]
+    paths:
+      - 'vendor/tipcore-0.1.4/**'
+      - 'tests/focus-014-browser.mjs'
+      - '.github/workflows/tipcore-focus-014.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock --no-audit --no-fund --ignore-scripts playwright@1.55.0
+      - run: node node_modules/playwright/cli.js install --with-deps chromium webkit
+      - run: node tests/focus-014-browser.mjs

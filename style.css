@@ -433,3 +433,12 @@ body.table-focus .match-table .result-center #next-hole{white-space:nowrap;max-w
 .motion-layer .motion-reverse{transform:rotateY(180deg)}
 .motion-covered{opacity:0!important}
 @media(prefers-reduced-motion:reduce){.motion-layer{display:none}.motion-covered{opacity:1!important}.tip-turn .turn-dot{animation:none}}
+
+/* TIPCore 0.1.4: approved Heritage cream on deep-green game table.
+   Existing selected-card borders and gameplay layout remain identical. */
+html[data-tip-focus="0.1.4"] .table {--tip-focus-color:var(--tip-brand-cream,#F5F2E9)}
+html[data-tip-focus="0.1.4"] .table .pile:not(.selected):focus-visible,
+html[data-tip-focus="0.1.4"] .table .playing-card[data-action="reject"]:focus-visible {
+  outline:3px solid var(--tip-focus-color);
+  outline-offset:3px;
+}

@@ -1,0 +1,9 @@
+{
+  "tipCoreVersion": "0.1.4",
+  "designSystemVersion": "1.1.0",
+  "scope": "Universal Focus Management only; existing menu/registry pins retained",
+  "source": "https://github.com/GavinOLearyGH/TIPCore/blob/4201425dc4f56943c231e24973193e34e4624ee9/design/focus.css",
+  "sha256": {
+    "design/focus.css": "6fb2bdeee39211446498d0c06cdbbee1d884b64306acf4c95072832f5952c608"
+  }
+}

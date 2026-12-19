@@ -1,0 +1,24 @@
+/* TIPCore 0.1.4 — Universal Focus Management / Design System 1.1.0
+   Opt in on the document root; load after the product styles.
+   Retain focus itself, semantic headings, tabindex, and announcement behavior.
+   Never apply outline:none to all focused elements. */
+html[data-tip-focus="0.1.4"] :is(a[href], area[href], button, input:not([type="hidden"]), select, textarea, summary, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"], [role="checkbox"], [role="radio"], [role="switch"], [role="tab"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="slider"], [role="spinbutton"], [role="textbox"], [role="combobox"], [role="treeitem"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: var(--tip-focus-width, 3px) solid var(--tip-focus-color, var(--tip-focus, #073E28));
+  outline-offset: var(--tip-focus-offset, 3px);
+}
+/* Keyboard-focus fallback for engines without :focus-visible. */
+@supports not selector(:focus-visible) {
+  html[data-tip-focus="0.1.4"] :is(a[href], area[href], button, input:not([type="hidden"]), select, textarea, summary, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"], [role="checkbox"], [role="radio"], [role="switch"], [role="tab"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="slider"], [role="spinbutton"], [role="textbox"], [role="combobox"], [role="treeitem"], [tabindex]:not([tabindex="-1"])):focus {
+    outline: var(--tip-focus-width, 3px) solid var(--tip-focus-color, var(--tip-focus, #073E28));
+    outline-offset: var(--tip-focus-offset, 3px);
+  }
+}
+/* A heading may lose its temporary tabindex immediately after focus (e.g. hole jump).
+   Never hide a deliberately tabbable heading or any interactive role/control. */
+html[data-tip-focus="0.1.4"] :is(h1, h2, h3, h4, h5, h6, [role="heading"]):is([tabindex="-1"], :not([tabindex])):not(:is(a[href], area[href], button, input:not([type="hidden"]), select, textarea, summary, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"], [role="checkbox"], [role="radio"], [role="switch"], [role="tab"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="slider"], [role="spinbutton"], [role="textbox"], [role="combobox"], [role="treeitem"])):focus,
+html[data-tip-focus="0.1.4"] :is(main, [role="main"], section, article, header, nav, [role="region"], [data-tip-focus-target])[tabindex="-1"]:not(:is(a[href], area[href], button, input:not([type="hidden"]), select, textarea, summary, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"], [role="checkbox"], [role="radio"], [role="switch"], [role="tab"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="slider"], [role="spinbutton"], [role="textbox"], [role="combobox"], [role="treeitem"])):focus {
+  outline: none;
+}
+@media (forced-colors: active) {
+  html[data-tip-focus="0.1.4"] :is(a[href], area[href], button, input:not([type="hidden"]), select, textarea, summary, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"], [role="checkbox"], [role="radio"], [role="switch"], [role="tab"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="slider"], [role="spinbutton"], [role="textbox"], [role="combobox"], [role="treeitem"], [tabindex]:not([tabindex="-1"])):focus-visible { outline-color: Highlight; }
+}
