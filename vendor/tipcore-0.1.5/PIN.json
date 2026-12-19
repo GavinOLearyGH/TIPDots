@@ -1,0 +1,33 @@
+{
+  "tipCoreVersion": "0.1.5",
+  "registryVersion": "1.2.0",
+  "designSystemVersion": "1.1.0",
+  "sourceCommit": "d037203c303e8cb58ed430eb8db42b07fdb82cd6",
+  "scope": "Registry and brand labels only; existing focus 0.1.4, header/menu renderer and local Clubhouse extension retained.",
+  "files": [
+    {
+      "path": "vendor/tipcore-0.1.5/registry/products.json",
+      "sourcePath": "registry/products.json",
+      "gitBlobSha": "80229aa958fa03eb1da04fc0ef3088b448942697",
+      "sha256": "8be5384915e17ab4d1dea4a80a4338da8a9af66a78893917f3725ac83ead0e56"
+    },
+    {
+      "path": "vendor/tipcore-0.1.5/registry/products.generated.mjs",
+      "sourcePath": "registry/products.generated.mjs",
+      "gitBlobSha": "b65f17ac5a5a9dbee4b8e08fbf7695ac4f972c70",
+      "sha256": "0a349ebaaee304116932aa3aa1f1a442bca078e42e488d223f23dc541be74353"
+    },
+    {
+      "path": "vendor/tipcore-0.1.5/registry/registry.mjs",
+      "sourcePath": "registry/registry.mjs",
+      "gitBlobSha": "190844ba0f7c7591cd2c2670b3bf5e6a54239cf6",
+      "sha256": "3e235adfd139a4a907d15e5f880b6c646138a5dd20003a71e12f4c205984ef7d"
+    },
+    {
+      "path": "vendor/tipcore-0.1.5/registry/preview-routing.mjs",
+      "sourcePath": "registry/preview-routing.mjs",
+      "gitBlobSha": "d779a4febc7d542fd962dc2578fdd155bcea0783",
+      "sha256": "02801ed19d3ae55e4399c1a9fcc2faaf90da5369726c4bd7f0c7273ed7678dde"
+    }
+  ]
+}

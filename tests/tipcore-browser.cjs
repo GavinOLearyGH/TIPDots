@@ -60,7 +60,7 @@ const expected=[
   assert.deepEqual(items.map(x=>x.href),expected.map(x=>x[1]));
   assert.equal(items.filter(x=>x.current==='page').length,1);assert.equal(items[2].current,'page');
   assert.ok(items.every(x=>x.target===null&&x.size>=48));
-  assert.deepEqual(await nav.locator('h3').allTextContents(),['TIP Games · Play the Game','TIP Studio · Build the Bag','TIPOS · Build the Player']);
+  assert.deepEqual(await nav.locator('h3').allTextContents(),['TIP Games · Play the Game','TIP Studio · Build the Bag','TIP Training · Build the Player']);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
   if(width===390&&height===844){await page.screenshot({path:'test-evidence/390x844-menu.png',fullPage:true})}
   if(width===320&&height===568){await page.screenshot({path:'test-evidence/320x568-menu.png',fullPage:true})}

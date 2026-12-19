@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 import {spawn,execFileSync} from "node:child_process";
 import {readFileSync,mkdirSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {registry} from "../vendor/tipcore-0.1.3/registry/products.generated.mjs";
-import {menuModel,validateRegistry} from "../vendor/tipcore-0.1.3/registry/registry.mjs";
-import {registryForHost} from "../vendor/tipcore-0.1.3/registry/preview-routing.mjs";
-const pin=JSON.parse(readFileSync("vendor/tipcore-0.1.3/PIN.json","utf8"));
+import {registry} from "../vendor/tipcore-0.1.5/registry/products.generated.mjs";
+import {menuModel,validateRegistry} from "../vendor/tipcore-0.1.5/registry/registry.mjs";
+import {registryForHost} from "../vendor/tipcore-0.1.5/registry/preview-routing.mjs";
+const pin=JSON.parse(readFileSync("vendor/tipcore-0.1.5/PIN.json","utf8"));
 for(const f of pin.files){const b=readFileSync(f.path);assert.equal(createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),f.gitBlobSha,f.path)}
-assert.deepEqual(registry,JSON.parse(readFileSync("vendor/tipcore-0.1.3/registry/products.json")));
+assert.deepEqual(registry,JSON.parse(readFileSync("vendor/tipcore-0.1.5/registry/products.json")));
 assert.deepEqual(validateRegistry(registry),[]);
 const expectedIds=["tipdaily","tipwars","tipdots","tipstudio","tipcoach","tip7","tip9"];
 const expectedNames=["TIPDaily","TIPWars","TIPDots","TIPStudio","TIPCoach","TIP7","TIP9"];
@@ -44,7 +44,7 @@ try{
   assert.deepEqual(actual.map(x=>x.href),expected.map(x=>x.href));
   assert.equal(actual.filter(x=>x.current==="page").length,1);
   assert.equal(actual.findIndex(x=>x.current==="page"),expectedIds.indexOf(product.id));
-  assert.deepEqual(await nav.locator("h3").allTextContents(),["TIP Games · Play the Game","TIP Studio · Build the Bag","TIPOS · Build the Player"]);
+  assert.deepEqual(await nav.locator("h3").allTextContents(),["TIP Games · Play the Game","TIP Studio · Build the Bag","TIP Training · Build the Player"]);
   assert.ok(actual.every(x=>x.h>=48),"Menu entries must be at least 48px tall");
   if(host==="gavinolearygh.github.io")assert.ok(actual.every(x=>x.href===null||x.href.startsWith("https://gavinolearygh.github.io/")));
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,"Page horizontal overflow");

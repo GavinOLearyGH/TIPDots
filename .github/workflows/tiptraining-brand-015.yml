@@ -1,0 +1,26 @@
+name: TIPTraining 0.1.5 alignment and regression
+on:
+  push:
+    branches: [main, tiptraining-brand-015]
+    paths:
+      - 'vendor/tipcore-0.1.5/**'
+      - 'tests/brand-015-*'
+      - '.github/workflows/tiptraining-brand-015.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  alignment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/brand-015-source.mjs
+      - run: npm install --no-save --no-package-lock --no-audit --no-fund --ignore-scripts playwright@1.55.0
+      - run: node node_modules/playwright/cli.js install --with-deps chromium webkit
+      - run: node tests/brand-015-browser.mjs
