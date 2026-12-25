@@ -1,0 +1,46 @@
+{
+  "tipCoreVersion": "0.4.0",
+  "registryVersion": "2.0.0",
+  "registrySchemaVersion": "2.0.0",
+  "designSystemVersion": "1.1.0",
+  "sourceCommit": "9585a2d2288be939eb9cf908695692afd55deae7",
+  "scope": "Navigation only; existing Activity Status, focus, design and gameplay pins unchanged",
+  "files": [
+    {
+      "path": "vendor/tipcore-0.4.0/registry/products.json",
+      "sourcePath": "registry/products.json",
+      "sha256": "d961f01b4b645bad760db0fccfe9dc4ebd2d51d833ff76cb94c3efe83623ba4a",
+      "gitBlobSha": "eb50fe6223d957eab668202f8cc6721bdbe55150"
+    },
+    {
+      "path": "vendor/tipcore-0.4.0/registry/products.generated.mjs",
+      "sourcePath": "registry/products.generated.mjs",
+      "sha256": "4e60bcb6a83da4d2c5ddf0402a3effd10a0b94d92e7a169e5183a10926cb7715",
+      "gitBlobSha": "1cacdfddedb3163cc1ccfbc9344da4041f5291a8"
+    },
+    {
+      "path": "vendor/tipcore-0.4.0/registry/products.schema.json",
+      "sourcePath": "registry/products.schema.json",
+      "sha256": "5dcb8a3aeac3f961e4b55518b4de39a338f580b110cb352e36330437fc172da4",
+      "gitBlobSha": "bff8616e2ea5d73bb0f5295d1c016e5304f17769"
+    },
+    {
+      "path": "vendor/tipcore-0.4.0/registry/registry.mjs",
+      "sourcePath": "registry/registry.mjs",
+      "sha256": "74c8e30a3c5aefb06c25d3bac0d34806094f9a04fc1e0a48c1c8c44907d07e56",
+      "gitBlobSha": "146c1a4b4d53c41c6af0205e0cdedd0374223c5d"
+    },
+    {
+      "path": "vendor/tipcore-0.4.0/registry/preview-routing.mjs",
+      "sourcePath": "registry/preview-routing.mjs",
+      "sha256": "02801ed19d3ae55e4399c1a9fcc2faaf90da5369726c4bd7f0c7273ed7678dde",
+      "gitBlobSha": "d779a4febc7d542fd962dc2578fdd155bcea0783"
+    },
+    {
+      "path": "vendor/tipcore-0.4.0/components/product-menu/product-menu.mjs",
+      "sourcePath": "components/product-menu/product-menu.mjs",
+      "sha256": "6edca774be3a578cb887ce420fb0c74e932ca40f489d5fb39453bd348e64883a",
+      "gitBlobSha": "57fc19c934818195593dcf256b37e4335aa197a1"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "repository": "TIPDots",
+  "products": [
+    "tipdots"
+  ],
+  "activeImports": {
+    "tipcore-entry.mjs": "tipcore-0.4.0/registry/products.generated.mjs"
+  }
+}

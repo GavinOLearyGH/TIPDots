@@ -38,12 +38,12 @@ for(const [engineName,engine] of [['Chromium',chromium],['WebKit',webkit]]){
    assert.equal(sheet,true,c.id+' shared CSS');
    await page.keyboard.press('Tab');await opener.focus();await ring(opener,'menu opener');
    await page.keyboard.press('Enter');await menu.waitFor({state:'visible'});
-   assert.deepEqual(await menu.locator('h3').allTextContents(),['TIP Games · Play the Game','TIP Studio · Build the Bag','TIP Training · Build the Player']);
+   assert.deepEqual(await menu.locator('h3').allTextContents(),['TIPGolf · Play the Course','TIPGames · Play the Game','TIPStudio · Build the Bag','TIPTraining · Build the Player']);
    const entries=await menu.locator('.tip-product-nav__link').evaluateAll(es=>es.map(e=>({name:e.querySelector('span')?.childNodes[0]?.textContent,href:e.getAttribute('href'),current:e.getAttribute('aria-current')})));
-   const expected=['TIPDaily','TIPWars','TIPDots','TIPStudio','TIPCoach','TIP7','TIP9'];
+   const expected=['TIPLinks','TIPDaily Springhaven','TIPWars','TIPDots','TIPPuzzle','TIPStudio','TIPCoach','TIP7','TIP9'];
    assert.deepEqual(entries.filter(e=>expected.includes(e.name)).map(e=>e.name),expected);
    assert.equal(entries.filter(e=>e.current==='page').length,c.id==='TIPClubhouse'?0:1);
-   if(c.id!=='TIPDaily')assert.match(entries.find(e=>e.name==='TIPDaily').href,/gavinolearygh\.github\.io\/TIPOS_V3\.0\/daily-challenge\//);
+   if(c.id!=='TIPDaily')assert.match(entries.find(e=>e.name==='TIPDaily Springhaven').href,/gavinolearygh\.github\.io\/TIPOS_V3\.0\/daily-challenge\//);
    assert.ok(!entries.some(e=>['TIPTraining','TIP Training','TIPDuel'].includes(e.name)));
    if(c.id==='TIPClubhouse'){
     assert.deepEqual(await screen.locator('.pillar h2').allTextContents(),['TIP Games','TIP Studio','TIP Training']);

@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TIPCore Master Product Registry",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "registryVersion",
+    "asOf",
+    "designSystemVersion",
+    "brand",
+    "pillars",
+    "statuses",
+    "products",
+    "menuProductIds"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        "1.1.0",
+        "2.0.0"
+      ]
+    },
+    "registryVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "asOf": {
+      "type": "string",
+      "format": "date"
+    },
+    "designSystemVersion": {
+      "const": "1.1.0"
+    },
+    "brand": {
+      "type": "object",
+      "required": [
+        "name",
+        "tagline",
+        "homeId"
+      ]
+    },
+    "pillars": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "promise",
+          "order"
+        ],
+        "properties": {
+          "offeringName": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional public named-offering spelling; name remains the displayed pillar label."
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "promise": {
+            "type": "string",
+            "minLength": 1
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "statuses": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "descriptor",
+          "pillar",
+          "type",
+          "theme",
+          "order",
+          "visible",
+          "status",
+          "productionUrl",
+          "previewUrl",
+          "repository",
+          "sourcePath",
+          "productVersion",
+          "sourceCommit",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "descriptor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pillar": {
+            "enum": [
+              null,
+              "golf",
+              "games",
+              "studio",
+              "tipos"
+            ]
+          },
+          "type": {
+            "enum": [
+              "website",
+              "game",
+              "capability",
+              "service",
+              "development",
+              "course"
+            ]
+          },
+          "theme": {
+            "enum": [
+              "heritage",
+              "competition",
+              "development"
+            ]
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "live",
+              "playable-preview",
+              "product-preview",
+              "coming-soon",
+              "existing-capability",
+              "existing-service"
+            ]
+          },
+          "productionUrl": {
+            "$ref": "#/$defs/url"
+          },
+          "previewUrl": {
+            "$ref": "#/$defs/url"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "sourcePath": {
+            "type": "string"
+          },
+          "productVersion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceCommit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "evidence": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "menuProductIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
+    }
+  },
+  "$defs": {
+    "url": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "const": "1.1.0"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "products": {
+            "items": {
+              "properties": {
+                "pillar": {
+                  "enum": [
+                    null,
+                    "games",
+                    "studio",
+                    "tipos"
+                  ]
+                },
+                "type": {
+                  "not": {
+                    "const": "course"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "const": "2.0.0"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "registryVersion": {
+            "pattern": "^2\\.\\d+\\.\\d+$"
+          },
+          "pillars": {
+            "minItems": 4,
+            "maxItems": 4,
+            "prefixItems": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "golf"
+                  },
+                  "name": {
+                    "const": "TIPGolf"
+                  },
+                  "promise": {
+                    "const": "Play the Course"
+                  },
+                  "order": {
+                    "const": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "games"
+                  },
+                  "name": {
+                    "const": "TIPGames"
+                  },
+                  "promise": {
+                    "const": "Play the Game"
+                  },
+                  "order": {
+                    "const": 2
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "studio"
+                  },
+                  "name": {
+                    "const": "TIPStudio"
+                  },
+                  "promise": {
+                    "const": "Build the Bag"
+                  },
+                  "order": {
+                    "const": 3
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "const": "tipos"
+                  },
+                  "name": {
+                    "const": "TIPTraining"
+                  },
+                  "promise": {
+                    "const": "Build the Player"
+                  },
+                  "order": {
+                    "const": 4
+                  }
+                }
+              }
+            ]
+          },
+          "products": {
+            "items": {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "course"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "pillar": {
+                    "const": "golf"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

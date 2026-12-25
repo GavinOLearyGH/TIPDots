@@ -5,6 +5,7 @@ const url=process.env.TIPDOTS_URL||'http://127.0.0.1:8765/';
 const baseline=process.env.TIPDOTS_BASELINE_URL||'http://127.0.0.1:8766/';
 const sizes=[[320,568],[360,640],[375,667],[390,700],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]];
 const expected=[
+  ["tiplinks","https://gavinolearygh.github.io/TIPDailyPlatform/tiplinks-estate-vegetation/"],
   [
     "tipdaily",
     "https://www.theirishpar.com/DailyChallenge/"
@@ -16,6 +17,10 @@ const expected=[
   [
     "tipdots",
     null
+  ],
+  [
+    "tippuzzle",
+    "https://gavinolearygh.github.io/TIPPuzzle/"
   ],
   [
     "tipstudio",
@@ -58,9 +63,9 @@ const expected=[
   await toggle.click();assert.equal(await nav.isVisible(),true);assert.equal(await toggle.getAttribute('aria-expanded'),'true');
   const items=await nav.locator('.tip-product-nav__link').evaluateAll(es=>es.map(e=>({href:e.getAttribute('href'),current:e.getAttribute('aria-current'),target:e.getAttribute('target'),size:e.getBoundingClientRect().height})));
   assert.deepEqual(items.map(x=>x.href),expected.map(x=>x[1]));
-  assert.equal(items.filter(x=>x.current==='page').length,1);assert.equal(items[2].current,'page');
+  assert.equal(items.filter(x=>x.current==='page').length,1);assert.equal(items[3].current,'page');
   assert.ok(items.every(x=>x.target===null&&x.size>=48));
-  assert.deepEqual(await nav.locator('h3').allTextContents(),['TIP Games · Play the Game','TIP Studio · Build the Bag','TIP Training · Build the Player']);
+  assert.deepEqual(await nav.locator('h3').allTextContents(),['TIPGolf · Play the Course','TIPGames · Play the Game','TIPStudio · Build the Bag','TIPTraining · Build the Player']);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
   if(width===390&&height===844){await page.screenshot({path:'test-evidence/390x844-menu.png',fullPage:true})}
   if(width===320&&height===568){await page.screenshot({path:'test-evidence/320x568-menu.png',fullPage:true})}
