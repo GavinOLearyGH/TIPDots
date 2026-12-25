@@ -27,7 +27,7 @@ for(const [name,engine] of (process.env.BROWSER==="chromium"?[["Chromium",chromi
     await page.clock.setFixedTime(new Date("2026-12-25T18:00:00Z"));
     await page.goto(registry.products.find(p=>p.id===id).previewUrl,{waitUntil:"domcontentloaded"});
     const screen=id==="tipdaily"&&!touch?page.frameLocator("#tipdaily-preview-frame"):page;
-    const button=screen.getByRole("button",{name:"Explore TIP products"}),nav=screen.getByRole("navigation",{name:"TIP products"});
+    const button=screen.getByRole("button",{name:"Explore TIP products"}),nav=screen.locator("nav.tip-product-nav");
     await button.waitFor({state:"visible",timeout:25000});
     // Wait for the shared renderer (including the distinct Home entry), not the HTML fallback.
     await nav.locator("[data-tip-clubhouse]").waitFor({state:"attached",timeout:25000});
