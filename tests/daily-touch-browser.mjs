@@ -55,7 +55,7 @@ async function put(p,raw){await p.evaluate(([key,raw])=>localStorage.setItem(key
 try{
  // Actual UI: no visits or abandonment, quick replay, Clubhouse shows TIPGames.
  const c=await context();const p=await page(c);
- await count(p,0);await p.locator('[data-mode=quick]').click();await p.locator('[data-draw=stock]:not(:disabled)').waitFor();await p.locator('#menu').click();await count(p,0);
+ await count(p,0);await p.locator('[data-mode=quick]').click();await p.locator('[data-draw=stock]:not(:disabled)').waitFor();await p.locator('#game-menu').click();await p.locator('#menu').click();await count(p,0);
  await p.locator('[data-mode=quick]').click();await finish(p);await count(p,1);
  await p.locator('#next-hole').click();await count(p,1);await finish(p);await count(p,2);
  const ch=await page(c,club);await ch.locator('#daily-touch[data-state=available]').waitFor();await ch.locator('#daily-touch-details summary').click();
@@ -69,7 +69,7 @@ try{
  for(let i=0;i<2;i++){
   await freshPage.locator('[data-mode=match][data-length="3"]').click();
   await finish(freshPage);await count(freshPage,i+1);
-  await freshPage.locator('#menu').click();
+  await freshPage.locator('#game-menu').click();await freshPage.locator('#menu').click();
  }
  await freshContext.close();console.log(engineName,'genuine new same-seed matches have distinct identity');
 

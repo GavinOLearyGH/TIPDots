@@ -87,7 +87,7 @@ const expected=[
   if(width>=375&&width<=430&&height>=667)assert.ok(draw.overflowY<=1,JSON.stringify(draw));
   if(width===390&&height===844)await page.screenshot({path:'test-evidence/390x844-game.png',fullPage:true});
   // Returning via existing Menu invokes the existing unsaved-hole confirmation.
-  page.once('dialog',d=>d.accept());await page.locator('#menu').click();await toggle.waitFor();await toggle.click();assert.equal(await nav.isVisible(),true);await page.keyboard.press('Escape');
+  page.once('dialog',d=>d.accept());await page.locator('#game-menu').click();await page.locator('#menu').click();await toggle.waitFor();await toggle.click();assert.equal(await nav.isVisible(),true);await page.keyboard.press('Escape');
   results.push({width,height,header:head.height,baselineOverflow:drawBase.overflowY,pilotOverflow:draw.overflowY,portraitGeometry:true});console.log(width+'×'+height+' navigation and portrait gameplay geometry; baseline/H3 scroll '+drawBase.overflowY+'/'+draw.overflowY);
  }
  await page.goto(new URL('lab.html',url).href);await page.waitForSelector('.player-grid');assert.equal(await page.getByRole('button',{name:'Explore TIP products'}).count(),0);assert.equal(await page.getByRole('link',{name:'Back to standard table'}).getAttribute('href'),'./');

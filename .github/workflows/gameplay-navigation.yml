@@ -1,0 +1,30 @@
+name: TIPDots gameplay navigation
+on:
+  push:
+    branches: [main, v01j2-gameplay-navigation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: GavinOLearyGH/TIPClubhouse
+          ref: f4602e4bf8668f3dc9ca6ae689a6dcf33ced5556
+          path: .clubhouse-test
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.55.0
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node tests/gameplay-navigation-browser.mjs
+        env:
+          BROWSER: ${{ matrix.engine }}

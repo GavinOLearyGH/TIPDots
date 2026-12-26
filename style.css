@@ -449,3 +449,21 @@ html[data-tip-focus="0.1.4"] .table .playing-card[data-action="reject"]:focus-vi
 .deal-reveal .seat-name small,.deal-reveal .visible-score,.deal-reveal .score-chips{visibility:hidden}
 body.table-focus .result-center #play-again{white-space:nowrap;max-width:none}
 .deal-cards .hint-panel,.deal-reveal .hint-panel{visibility:hidden}
+
+/* V0.1J.2 — focused gameplay navigation within the existing masthead.
+   No new header/footer rows; the table's viewport fitting remains unchanged. */
+.game-menu-trigger{display:flex;align-items:center;justify-content:center;gap:5px;width:auto;min-width:48px;padding:0 10px;font-size:12px;font-weight:750;white-space:nowrap}
+.game-menu-trigger svg{width:21px;height:21px;flex:none}
+#game-menu-dialog .game-menu-content{gap:8px}
+.game-menu-state{display:flex;flex-direction:column;gap:4px;background:var(--soft);border-radius:10px;padding:12px;color:var(--heritage)}
+.game-menu-state span{font-size:13px;color:var(--sage)}
+.game-menu-option{display:grid;grid-template-columns:24px minmax(0,1fr) 14px;align-items:center;gap:12px;text-align:left;padding:12px 8px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--heritage);min-height:56px;border-radius:6px}
+.game-menu-option svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.game-menu-option strong,.game-menu-option small{display:block}
+.game-menu-option strong{font-size:15px;line-height:1.25}
+.game-menu-option small{font-size:12px;font-weight:400;line-height:1.35;color:var(--sage);margin-top:4px}
+.game-menu-option>span:last-child{font-size:22px;justify-self:end}
+.game-menu-restart{color:var(--danger);align-self:start}
+body.table-focus .result-center .result-actions{grid-column:2;grid-row:1/span 3;display:flex;flex-direction:column;gap:5px;align-self:center;min-width:0}
+body.table-focus .result-center .result-actions button{width:100%;min-width:80px;max-width:none;white-space:nowrap}
+body.table-focus .result-center .result-actions #result-clubhouse{padding-inline:6px}

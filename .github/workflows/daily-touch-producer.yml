@@ -1,7 +1,7 @@
 name: TIPDots Daily Touch producer
 on:
   push:
-    branches: [main, v01j1-daily-touch]
+    branches: [main, v01j1-daily-touch, v01j2-gameplay-navigation]
   workflow_dispatch:
 permissions:
   contents: read

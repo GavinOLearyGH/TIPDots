@@ -6,10 +6,14 @@ import {canHold,holdsUsed,variantAct,chooseCourseMove} from './course-rules.mjs?
 import {TURN_TIMING,motionEnabled,rememberCards,animateDraw,animateMove,animateDeal,animateOpeningReveal} from './table-motion.mjs?v=0.1j';
 import {publishActivity,clearActivity} from './vendor/tipcore-activity-1.1.0/status-v1.mjs';
 import {createDotsTouch} from './daily-touch.mjs?v=0.1j.1';
+import {CLUBHOUSE} from './vendor/tipcore-clubhouse-0.2.0/menu.mjs';
 const root=document.querySelector('#game');
 const isLab=document.body.dataset.mode==='lab';
 const touch=isLab?null:createDotsTouch();
 let touchMatch=null,touchHole=null;
+const pendingTouch=new Set();
+const clubhouseAvailable=!isLab&&location.protocol==='https:'&&location.hostname===new URL(CLUBHOUSE.href).hostname;
+let leavingGame=false;
 const lab=isLab?await import('./lab-intelligence.mjs?v=0.1i.1'):null;
 const trial=lab;
 const review=lab;
@@ -49,6 +53,7 @@ function updateMenu(){
 function showMenu(focus=false){
  clearTimeout(timer);timer=null;settling=false;dealing='';mode='menu';game=null;wantsSwap=false;
  document.body.classList.remove('playing','table-focus');root.hidden=true;root.innerHTML='';
+ document.querySelector('#game-menu').hidden=true;
  document.querySelector('.heading').append(document.querySelector('#guide'));
  document.body.style.removeProperty('--fit-card');document.body.style.removeProperty('--fit-pile');
  document.querySelector('#mode-picker').hidden=false;document.querySelector('#game-controls').hidden=true;
@@ -64,6 +69,7 @@ function openGame(nextMode,resume=false,length=9){
  }else{hole=1;starter=0;game=makeHole(starter);touchHole=touch?.quick();}
  document.body.classList.add('playing','table-focus');document.querySelector('#mode-picker').hidden=true;
  root.hidden=false;document.querySelector('#game-controls').hidden=false;
+ document.querySelector('#game-menu').hidden=false;
  document.querySelector('#game-controls').prepend(document.querySelector('#guide'));
  document.querySelector('#page-heading').textContent=mode==='match'?'Play '+savedMatch.length:'Play 1';renderGuide();
  if(resume){render({focus:true});schedule();}else beginDeal();window.scrollTo({top:0,behavior:'instant'});
@@ -153,7 +159,8 @@ function resultPanel(){
   const matchResult=st?'<div class="hole-match-result"><strong>'+esc(st.complete?st.result.replace(/^Computer\b/,'TIP'):st.standing)+'</strong><small>'+(st.complete?'Match complete':st.remaining+(st.remaining===1?' hole remaining':' holes remaining'))+'</small></div>':'';
   const paired=isLab?'<button class="primary" id="compare-deal">Try same deal · '+(settings.ruleset==='classic'?'Arnie':'Classic')+'</button>':'';
   const action=st?.complete?'<button class="primary" id="play-again">Play again</button>': '<button class="'+(isLab?'secondary':'primary')+'" id="next-hole"'+(st?' aria-label="Next hole · '+(hole+1)+' of '+savedMatch.length+'"':'')+'>'+(isLab?'Replay same deal':st?'Next hole · '+(hole+1)+'/'+savedMatch.length:'Play again')+'</button>';
-  return '<section class="result result-center" aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">'+title+'</h2><p class="reason">'+reason+'</p><div class="compact-totals"><span>You <strong>'+signed(game.results[0].total)+'</strong></span><span>TIP <strong>'+signed(game.results[1].total)+'</strong></span></div>'+matchResult+labStats+paired+action+'</section>';
+  const actions=clubhouseAvailable&&(!st||st.complete)?'<div class="result-actions">'+action+'<button class="secondary" id="result-clubhouse">Clubhouse</button></div>':action;
+  return '<section class="result result-center" aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">'+title+'</h2><p class="reason">'+reason+'</p><div class="compact-totals"><span>You <strong>'+signed(game.results[0].total)+'</strong></span><span>TIP <strong>'+signed(game.results[1].total)+'</strong></span></div>'+matchResult+labStats+paired+actions+'</section>';
 }
 function renderComparison(){
  if(!isLab)return;
@@ -206,6 +213,7 @@ function render({focus=false,effect=''}={}){
   renderComparison();
   root.classList.toggle('reveal-mode',view.pending&&!view.selected);
   document.querySelector('#restart').hidden=ended||mode==='match';
+  if(!isLab&&document.querySelector('#game-menu-dialog').open)updateGameMenu();
   if(mode==='match'&&document.querySelector('#scorecard-dialog').open)updateScorecard();
   if(!isLab&&document.querySelector('#hints-dialog').open)updateHints();
   if(!isLab)fitTable();
@@ -227,7 +235,10 @@ function resolveCard(action,tip=false){
  variantAct(game,action);wantsSwap=false;settling=tip&&game.phase!=='ended';
  const completedAt=previousPhase==='resolve'&&game.phase==='ended'?new Date().toISOString():null;
  persist();
- if(completedAt)void touch?.complete(touchHole,{mode,isLab,previousPhase,game,completedAt});
+ if(completedAt){
+  const work=touch?.complete(touchHole,{mode,isLab,previousPhase,game,completedAt});
+  if(work){pendingTouch.add(work);void work.then(()=>pendingTouch.delete(work),()=>pendingTouch.delete(work));}
+ }
  render({focus:!settling});animateMove(root,before,game.lastMove);schedule();
 }
 function schedule(){
@@ -272,6 +283,7 @@ function start(next=false){
 root.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled||!game)return;
   if(b.id==='scorecard'){openScorecard();return;}
+  if(b.id==='result-clubhouse'&&clubhouseAvailable){void leaveGame('clubhouse');return;}
   if(b.id==='play-again'&&mode==='match'&&matchStatus(savedMatch).complete){openGame('match',false,savedMatch.length);return;}
   if(isLab&&b.id==='compare-deal'&&game.phase==='ended'){
     settings={...settings,ruleset:review.otherCatalogue(settings.ruleset)};syncLabForm();start(true);return;
@@ -310,7 +322,7 @@ for(const key of ['guide','rules']){
   dlg.addEventListener('click',e=>{if(e.target===dlg){const rect=dlg.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dlg.close();}});
   dlg.addEventListener('close',()=>{const trigger=key==='rules'&&mode==='menu'?document.querySelector('#welcome-rules'):b;trigger?.focus({preventScroll:true});});
 }
-document.querySelector('#restart').addEventListener('click',()=>{if(game&&confirm(isLab?'Replay this seeded deal?':'Restart this hole with a fresh deck?'))start();});
+document.querySelector('#restart').addEventListener('click',()=>{if(game&&confirm(isLab?'Replay this seeded deal?':'Restart this hole with a fresh deck?')){if(!isLab)closeGameMenu('action');start();}});
 function updateHints(){
  const content=document.querySelector('#hints-body');
  if(content)content.innerHTML=game?.phase==='ended'?'<p>The hole is complete.</p>':hintContent(visibleCards(game.players[0]));
@@ -361,6 +373,38 @@ if(isLab){
  });
  syncLabForm();
 }
+// Gameplay navigation uses the existing persistence path. It never changes
+// the saved match schema or awards Daily Touch for a visit or departure.
+function updateGameMenu(){
+ const st=mode==='match'?matchStatus(savedMatch):null,ended=game.phase==='ended';
+ document.querySelector('#game-menu-summary').textContent=st?'Play '+savedMatch.length+' · Hole '+hole+' of '+savedMatch.length:'Play 1';
+ document.querySelector('#game-menu-status').textContent=storageFailed?'Save unavailable':st?.complete?'Match complete':ended?'Hole complete':'Hole in progress';
+ document.querySelector('#continue-game-label').textContent=ended?'Return to table':'Continue playing';
+ document.querySelector('#game-menu-home-detail').textContent=st?(storageFailed?'Check save before leaving':st.complete?'View game modes':'Save and leave the match'):ended?'View game modes':'Leave this unsaved hole';
+}
+function closeGameMenu(reason='continue'){
+ const dialog=document.querySelector('#game-menu-dialog');
+ if(dialog?.open)dialog.close(reason);
+}
+async function leaveGame(destination){
+ if(isLab||!game||leavingGame||(destination==='clubhouse'&&!clubhouseAvailable))return;
+ if(mode==='quick'&&game.phase!=='ended'&&(game.history.length||game.pending)&&!confirm('Leave this hole? It will not be saved.'))return;
+ persist();
+ // A declined warning keeps both table and menu available; never silently
+ // discard a match merely because storage is unavailable.
+ if(mode==='match'&&storageFailed){updateGameMenu();if(!confirm('This device could not save the match. Leave TIPDots anyway?'))return;}
+ if(destination==='home'){closeGameMenu('action');showMenu(true);return;}
+ leavingGame=true;
+ clearTimeout(timer);timer=null;
+ closeGameMenu('action');root.inert=true;document.querySelector('#game-menu').disabled=true;
+ // Let any legitimate hole completion already in flight commit before leaving.
+ // Bound the wait so denied/blocked browser storage never traps a player.
+ if(pendingTouch.size){
+  let timeout;await Promise.race([Promise.allSettled([...pendingTouch]),new Promise(resolve=>{timeout=setTimeout(resolve,1000);})]);clearTimeout(timeout);
+ }
+ location.assign(CLUBHOUSE.href);
+}
+
 if(isLab){document.body.classList.add('playing');beginDeal();}
 else {
  document.querySelector('#welcome-rules').addEventListener('click',()=>document.querySelector('#rules-dialog').showModal());
@@ -374,10 +418,15 @@ else {
    openGame('match',false,length);
   }
  });
- document.querySelector('#menu').addEventListener('click',()=>{
-  if(mode==='quick'&&game.phase!=='ended'&&(game.history.length||game.pending)&&!confirm('Leave this hole? It will not be saved.'))return;
-  persist();showMenu(true);
- });
+ const gameMenu=document.querySelector('#game-menu-dialog'),trigger=document.querySelector('#game-menu');
+ document.querySelector('#game-clubhouse').hidden=!clubhouseAvailable;
+ trigger.addEventListener('click',()=>{if(!game||leavingGame)return;updateGameMenu();gameMenu.returnValue='';gameMenu.showModal();trigger.setAttribute('aria-expanded','true');document.querySelector('#continue-game').focus({preventScroll:true});});
+ document.querySelector('#game-menu-close').addEventListener('click',()=>closeGameMenu());
+ document.querySelector('#continue-game').addEventListener('click',()=>closeGameMenu());
+ gameMenu.addEventListener('cancel',e=>{e.preventDefault();closeGameMenu();});
+ gameMenu.addEventListener('close',()=>{trigger.setAttribute('aria-expanded','false');if(gameMenu.returnValue==='continue'&&game&&!leavingGame)trigger.focus({preventScroll:true});});
+ document.querySelector('#menu').addEventListener('click',()=>void leaveGame('home'));
+ document.querySelector('#game-clubhouse').addEventListener('click',()=>void leaveGame('clubhouse'));
  const dlg=document.querySelector('#scorecard-dialog');
  dlg.querySelector('[data-close]').addEventListener('click',()=>dlg.close());
  dlg.addEventListener('close',()=>document.querySelector('#scorecard')?.focus({preventScroll:true}));

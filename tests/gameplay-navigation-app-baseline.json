@@ -1,0 +1,46 @@
+[
+  [
+    "import {CLUBHOUSE} from './vendor/tipcore-clubhouse-0.2.0/menu.mjs';\n",
+    ""
+  ],
+  [
+    "const pendingTouch=new Set();\nconst clubhouseAvailable=!isLab&&location.protocol==='https:'&&location.hostname===new URL(CLUBHOUSE.href).hostname;\nlet leavingGame=false;\n",
+    ""
+  ],
+  [
+    " document.querySelector('#game-menu').hidden=true;\n",
+    ""
+  ],
+  [
+    " document.querySelector('#game-menu').hidden=false;\n",
+    ""
+  ],
+  [
+    "  const actions=clubhouseAvailable&&(!st||st.complete)?'<div class=\"result-actions\">'+action+'<button class=\"secondary\" id=\"result-clubhouse\">Clubhouse</button></div>':action;\n  return '<section class=\"result result-center\" aria-labelledby=\"result-title\"><h2 id=\"result-title\" tabindex=\"-1\">'+title+'</h2><p class=\"reason\">'+reason+'</p><div class=\"compact-totals\"><span>You <strong>'+signed(game.results[0].total)+'</strong></span><span>TIP <strong>'+signed(game.results[1].total)+'</strong></span></div>'+matchResult+labStats+paired+actions+'</section>';\n",
+    "  return '<section class=\"result result-center\" aria-labelledby=\"result-title\"><h2 id=\"result-title\" tabindex=\"-1\">'+title+'</h2><p class=\"reason\">'+reason+'</p><div class=\"compact-totals\"><span>You <strong>'+signed(game.results[0].total)+'</strong></span><span>TIP <strong>'+signed(game.results[1].total)+'</strong></span></div>'+matchResult+labStats+paired+action+'</section>';\n"
+  ],
+  [
+    "  if(!isLab&&document.querySelector('#game-menu-dialog').open)updateGameMenu();\n",
+    ""
+  ],
+  [
+    " if(completedAt){\n  const work=touch?.complete(touchHole,{mode,isLab,previousPhase,game,completedAt});\n  if(work){pendingTouch.add(work);void work.then(()=>pendingTouch.delete(work),()=>pendingTouch.delete(work));}\n }\n",
+    " if(completedAt)void touch?.complete(touchHole,{mode,isLab,previousPhase,game,completedAt});\n"
+  ],
+  [
+    "  if(b.id==='result-clubhouse'&&clubhouseAvailable){void leaveGame('clubhouse');return;}\n",
+    ""
+  ],
+  [
+    "document.querySelector('#restart').addEventListener('click',()=>{if(game&&confirm(isLab?'Replay this seeded deal?':'Restart this hole with a fresh deck?')){if(!isLab)closeGameMenu('action');start();}});\n",
+    "document.querySelector('#restart').addEventListener('click',()=>{if(game&&confirm(isLab?'Replay this seeded deal?':'Restart this hole with a fresh deck?'))start();});\n"
+  ],
+  [
+    "// Gameplay navigation uses the existing persistence path. It never changes\n// the saved match schema or awards Daily Touch for a visit or departure.\nfunction updateGameMenu(){\n const st=mode==='match'?matchStatus(savedMatch):null,ended=game.phase==='ended';\n document.querySelector('#game-menu-summary').textContent=st?'Play '+savedMatch.length+' \u00b7 Hole '+hole+' of '+savedMatch.length:'Play 1';\n document.querySelector('#game-menu-status').textContent=storageFailed?'Save unavailable':st?.complete?'Match complete':ended?'Hole complete':'Hole in progress';\n document.querySelector('#continue-game-label').textContent=ended?'Return to table':'Continue playing';\n document.querySelector('#game-menu-home-detail').textContent=st?(storageFailed?'Check save before leaving':st.complete?'View game modes':'Save and leave the match'):ended?'View game modes':'Leave this unsaved hole';\n}\nfunction closeGameMenu(reason='continue'){\n const dialog=document.querySelector('#game-menu-dialog');\n if(dialog?.open)dialog.close(reason);\n}\nasync function leaveGame(destination){\n if(isLab||!game||leavingGame||(destination==='clubhouse'&&!clubhouseAvailable))return;\n if(mode==='quick'&&game.phase!=='ended'&&(game.history.length||game.pending)&&!confirm('Leave this hole? It will not be saved.'))return;\n persist();\n // A declined warning keeps both table and menu available; never silently\n // discard a match merely because storage is unavailable.\n if(mode==='match'&&storageFailed){updateGameMenu();if(!confirm('This device could not save the match. Leave TIPDots anyway?'))return;}\n if(destination==='home'){closeGameMenu('action');showMenu(true);return;}\n leavingGame=true;\n clearTimeout(timer);timer=null;\n closeGameMenu('action');root.inert=true;document.querySelector('#game-menu').disabled=true;\n // Let any legitimate hole completion already in flight commit before leaving.\n // Bound the wait so denied/blocked browser storage never traps a player.\n if(pendingTouch.size){\n  let timeout;await Promise.race([Promise.allSettled([...pendingTouch]),new Promise(resolve=>{timeout=setTimeout(resolve,1000);})]);clearTimeout(timeout);\n }\n location.assign(CLUBHOUSE.href);\n}\n\n",
+    ""
+  ],
+  [
+    " const gameMenu=document.querySelector('#game-menu-dialog'),trigger=document.querySelector('#game-menu');\n document.querySelector('#game-clubhouse').hidden=!clubhouseAvailable;\n trigger.addEventListener('click',()=>{if(!game||leavingGame)return;updateGameMenu();gameMenu.returnValue='';gameMenu.showModal();trigger.setAttribute('aria-expanded','true');document.querySelector('#continue-game').focus({preventScroll:true});});\n document.querySelector('#game-menu-close').addEventListener('click',()=>closeGameMenu());\n document.querySelector('#continue-game').addEventListener('click',()=>closeGameMenu());\n gameMenu.addEventListener('cancel',e=>{e.preventDefault();closeGameMenu();});\n gameMenu.addEventListener('close',()=>{trigger.setAttribute('aria-expanded','false');if(gameMenu.returnValue==='continue'&&game&&!leavingGame)trigger.focus({preventScroll:true});});\n document.querySelector('#menu').addEventListener('click',()=>void leaveGame('home'));\n document.querySelector('#game-clubhouse').addEventListener('click',()=>void leaveGame('clubhouse'));\n",
+    " document.querySelector('#menu').addEventListener('click',()=>{\n  if(mode==='quick'&&game.phase!=='ended'&&(game.history.length||game.pending)&&!confirm('Leave this hole? It will not be saved.'))return;\n  persist();showMenu(true);\n });\n"
+  ]
+]

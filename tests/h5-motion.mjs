@@ -68,7 +68,7 @@ try{
    assert.equal(await page.locator('.motion-layer .motion-reverse').count(),1);
    assert.equal(await lock(page).count(),0);
    // Leaving an in-progress *test* match must cancel the pending AI timer.
-   await page.locator('#menu').click();await page.waitForTimeout(TURN_TIMING.think+TURN_TIMING.consider+TURN_TIMING.settle+100);
+   await page.locator('#game-menu').click();await page.locator('#menu').click();await page.waitForTimeout(TURN_TIMING.think+TURN_TIMING.consider+TURN_TIMING.settle+100);
    assert.equal(await saved(page),serializeMatch(predicted));
    assert.equal(await page.locator('.motion-travel').count(),0);
    await page.locator('#resume-match').click();playCourseTurn(next);await ready(page).waitFor();

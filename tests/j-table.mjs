@@ -79,7 +79,7 @@ try{
   assert.match(await p.locator('.scorecard-summary').innerText(),/wins|win |halved/);
   await p.locator('[aria-label="Close scorecard"]').click();
   assert.equal(await p.locator('#play-again').isVisible(),true);
-  assert.equal(await p.locator('#menu').isVisible(),true);
+  assert.equal(await p.locator('#game-menu').isVisible(),true);
   await p.locator('#play-again').click();
   const fresh=restoreMatch(await saved(p));
   assert.equal(fresh.length,length);assert.equal(fresh.holes.length,1);
@@ -90,7 +90,7 @@ try{
   if(length===9){
    // Leaving mid-deal must cancel its timers, then resume without a second deal.
    await p.locator('.deal-cards').waitFor();const snapshot=await saved(p);
-   await p.locator('#menu').click();await p.waitForTimeout(2800);
+   await p.locator('#game-menu').click();await p.locator('#menu').click();await p.waitForTimeout(2800);
    assert.equal(await saved(p),snapshot);
    await p.locator('#resume-match').click();assert.equal(await p.locator('.deal-cards,.deal-reveal').count(),0);
    assert.equal(await saved(p),snapshot);
