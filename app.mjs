@@ -201,6 +201,9 @@ function fitTable(){
 if(!isLab){
  let resizeFrame=0;const refreshFit=()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{if(dealing)finishDeal();else fitTable();});};
  window.addEventListener('resize',refreshFit);window.visualViewport?.addEventListener('resize',refreshFit);
+ // A browser back/forward-cache restore after a confirmed external departure
+ // must not resurrect the stopped table or an abandoned unsaved Quick hole.
+ window.addEventListener('pageshow',e=>{if(e.persisted&&leavingGame)location.reload();});
 }
 function render({focus=false,effect=''}={}){
   if(!game)return;
@@ -392,7 +395,7 @@ async function leaveGame(destination){
  persist();
  // A declined warning keeps both table and menu available; never silently
  // discard a match merely because storage is unavailable.
- if(mode==='match'&&storageFailed){updateGameMenu();if(!confirm('This device could not save the match. Leave TIPDots anyway?'))return;}
+ if(mode==='match'&&storageFailed){updateGameMenu();if(!confirm('This device could not save the match. Leave this table anyway?'))return;}
  if(destination==='home'){closeGameMenu('action');showMenu(true);return;}
  leavingGame=true;
  clearTimeout(timer);timer=null;

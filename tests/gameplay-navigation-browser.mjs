@@ -96,7 +96,11 @@ try{
    assert.equal(await p.locator('#restart').isVisible(),true);
    p.once('dialog',d=>d.dismiss());await p.locator('#game-clubhouse').click();assert.equal(await p.locator('#game-menu-dialog').isVisible(),true);await count(p,0);
    p.once('dialog',d=>d.accept());await toClub(p,'#game-clubhouse');assert.match(await p.locator('#daily-touch-status').innerText(),/No local activity recorded/);
-   await p.goto(dots);await p.locator('[data-mode=quick]').click();await finish(p);
+   // Native browser Back must return to a usable home, never resurrect the
+   // abandoned Quick hole or a previously frozen departure screen.
+   await p.goBack({waitUntil:'domcontentloaded'});await p.locator('#mode-picker').waitFor();
+   assert.equal(await p.locator('#game-menu').isVisible(),false);
+   await p.locator('[data-mode=quick]').click();await finish(p);
    await toClub(p,'#result-clubhouse');await count(p,1);await p.waitForFunction(()=>document.querySelector('#daily-touch-status').textContent.includes("You've touched golf today"));
    assert.equal(await p.locator('.resume-pill:visible').count(),0);
    console.log(engineName,'quick abandonment cancel/confirm, genuine completion immediately leaves with exactly one Daily Touch');
