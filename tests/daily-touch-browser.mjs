@@ -31,7 +31,7 @@ const finish=async p=>{
   const result=p.locator('#next-hole,#play-again'),draw=p.locator('[data-draw=stock]:not(:disabled)'),action=p.locator('.player-grid [data-action]:not(:disabled)').first();
   await result.or(draw).or(action).first().waitFor({timeout:15000});
   if(await result.count())return;
-  if(await draw.isEnabled().catch(()=>false))await draw.click();
+  if(await draw.count())await draw.click();
   else await action.click();
  }
  throw Error('Hole did not finish');
@@ -62,6 +62,17 @@ try{
  assert.match(await ch.locator('#daily-touch-today').innerText(),/TIPDots/);assert.match(await ch.locator('#daily-touch-pillars').innerText(),/TIPGames/);assert.equal(await ch.locator('#daily-touch-current').innerText(),'1');
  await ch.close();await p.goto(dots+'lab.html');await finish(p);await count(p,2);await c.close();
  console.log(engineName,'Quick, replay, abandon, lab, pinned Clubhouse verified');
+ // New generation even when the exact same seed, opening and length repeat.
+ // Deterministic random test only; production crypto still generates unique IDs.
+ const freshContext=await context(()=>{Math.random=()=>0.3456789;});
+ const freshPage=await page(freshContext);
+ for(let i=0;i<2;i++){
+  await freshPage.locator('[data-mode=match][data-length="3"]').click();
+  await finish(freshPage);await count(freshPage,i+1);
+  await freshPage.locator('#menu').click();
+ }
+ await freshContext.close();console.log(engineName,'genuine new same-seed matches have distinct identity');
+
  // Same old save in two independent tabs, genuine terminal transition in both.
  for(const length of [3,6,9]){
   const c=await context(),a=await page(c),f=fixture(length,0);
