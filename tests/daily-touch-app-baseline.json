@@ -1,0 +1,34 @@
+[
+  [
+    "import {createDotsTouch} from './daily-touch.mjs?v=0.1j.1';\n",
+    ""
+  ],
+  [
+    "const touch=isLab?null:createDotsTouch();\nlet touchMatch=null,touchHole=null;\n",
+    ""
+  ],
+  [
+    " try{const raw=serializeMatch(savedMatch);localStorage.setItem(SAVE_KEY,raw);if(touchMatch)touch?.saved(touchMatch,raw);storageFailed=false;syncActivity(raw);}catch(e){touch?.saveFailed(touchMatch);storageFailed=true;syncActivity(null);}\n",
+    " try{const raw=serializeMatch(savedMatch);localStorage.setItem(SAVE_KEY,raw);storageFailed=false;syncActivity(raw);}catch(e){storageFailed=true;syncActivity(null);}\n"
+  ],
+  [
+    "  game=currentHole(savedMatch);hole=savedMatch.holes.length;starter=game.starter;touchMatch=resume&&matchStatus(savedMatch).complete?null:touch?.match(savedMatch,{freshMatch:!resume});persist();touchHole=touch?.hole(touchMatch,savedMatch);\n }else{hole=1;starter=0;game=makeHole(starter);touchHole=touch?.quick();}\n",
+    "  game=currentHole(savedMatch);hole=savedMatch.holes.length;starter=game.starter;persist();\n }else{hole=1;starter=0;game=makeHole(starter);}\n"
+  ],
+  [
+    " const before=rememberCards(root),previousPhase=game.phase;\n",
+    " const before=rememberCards(root);\n"
+  ],
+  [
+    " const completedAt=previousPhase==='resolve'&&game.phase==='ended'?new Date().toISOString():null;\n persist();\n if(completedAt)void touch?.complete(touchHole,{mode,isLab,previousPhase,game,completedAt});\n render({focus:!settling});animateMove(root,before,game.lastMove);schedule();\n",
+    " persist();render({focus:!settling});animateMove(root,before,game.lastMove);schedule();\n"
+  ],
+  [
+    "    advanceMatch(savedMatch);hole=savedMatch.holes.length;game=currentHole(savedMatch);starter=game.starter;persist();touchHole=touch?.hole(touchMatch,savedMatch);\n",
+    "    advanceMatch(savedMatch);hole=savedMatch.holes.length;game=currentHole(savedMatch);starter=game.starter;persist();\n"
+  ],
+  [
+    "    game=makeHole(starter);touchHole=touch?.quick();\n",
+    "    game=makeHole(starter);\n"
+  ]
+]

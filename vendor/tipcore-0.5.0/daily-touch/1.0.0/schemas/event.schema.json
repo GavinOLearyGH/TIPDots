@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tipcore:daily-touch:1.0.0:event",
+  "title": "TIPCore Daily Touch event 1.0.0",
+  "description": "Local qualification record, not identity or gameplay evidence. Semantic validator additionally checks real ET date and UTC timestamp, including no future events.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "eventId", "productId", "pillarId", "activityType", "completedAt", "participationDate"],
+  "properties": {
+    "contractVersion": {"const": "1.0.0"},
+    "eventId": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}:[a-f0-9]{64}$"},
+    "productId": {"type": "string", "enum": ["tippuzzle", "tipdots", "tip7"]},
+    "pillarId": {"type": "string", "enum": ["games", "tipos"]},
+    "activityType": {"type": "string", "enum": ["daily-puzzle-completed", "hole-completed", "guided-session-completed"]},
+    "completedAt": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$", "format": "date-time"},
+    "participationDate": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "format": "date"}
+  },
+  "oneOf": [
+    {"properties": {"productId": {"const": "tippuzzle"}, "pillarId": {"const": "games"}, "activityType": {"const": "daily-puzzle-completed"}, "eventId": {"pattern": "^tippuzzle:[a-f0-9]{64}$"}}},
+    {"properties": {"productId": {"const": "tipdots"}, "pillarId": {"const": "games"}, "activityType": {"const": "hole-completed"}, "eventId": {"pattern": "^tipdots:[a-f0-9]{64}$"}}},
+    {"properties": {"productId": {"const": "tip7"}, "pillarId": {"const": "tipos"}, "activityType": {"const": "guided-session-completed"}, "eventId": {"pattern": "^tip7:[a-f0-9]{64}$"}}}
+  ]
+}

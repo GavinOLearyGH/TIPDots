@@ -5,8 +5,11 @@ import {createMatch,currentHole,advanceMatch,matchStatus,serializeMatch,restoreM
 import {canHold,holdsUsed,variantAct,chooseCourseMove} from './course-rules.mjs?v=0.1h';
 import {TURN_TIMING,motionEnabled,rememberCards,animateDraw,animateMove,animateDeal,animateOpeningReveal} from './table-motion.mjs?v=0.1j';
 import {publishActivity,clearActivity} from './vendor/tipcore-activity-1.1.0/status-v1.mjs';
+import {createDotsTouch} from './daily-touch.mjs?v=0.1j.1';
 const root=document.querySelector('#game');
 const isLab=document.body.dataset.mode==='lab';
+const touch=isLab?null:createDotsTouch();
+let touchMatch=null,touchHole=null;
 const lab=isLab?await import('./lab-intelligence.mjs?v=0.1i.1'):null;
 const trial=lab;
 const review=lab;
@@ -29,7 +32,7 @@ if(!isLab){
 }
 function persist(){
  if(mode!=='match')return;
- try{const raw=serializeMatch(savedMatch);localStorage.setItem(SAVE_KEY,raw);storageFailed=false;syncActivity(raw);}catch(e){storageFailed=true;syncActivity(null);}
+ try{const raw=serializeMatch(savedMatch);localStorage.setItem(SAVE_KEY,raw);if(touchMatch)touch?.saved(touchMatch,raw);storageFailed=false;syncActivity(raw);}catch(e){touch?.saveFailed(touchMatch);storageFailed=true;syncActivity(null);}
  updateStorageNotice();
 }
 function updateStorageNotice(){
@@ -57,8 +60,8 @@ function openGame(nextMode,resume=false,length=9){
  clearTimeout(timer);timer=null;settling=false;dealing='';mode=nextMode;wantsSwap=false;
  if(mode==='match'){
   if(!resume)savedMatch=createMatch({length,...(length===9?{course:COURSE_ID}:{})});
-  game=currentHole(savedMatch);hole=savedMatch.holes.length;starter=game.starter;persist();
- }else{hole=1;starter=0;game=makeHole(starter);}
+  game=currentHole(savedMatch);hole=savedMatch.holes.length;starter=game.starter;touchMatch=resume&&matchStatus(savedMatch).complete?null:touch?.match(savedMatch,{freshMatch:!resume});persist();touchHole=touch?.hole(touchMatch,savedMatch);
+ }else{hole=1;starter=0;game=makeHole(starter);touchHole=touch?.quick();}
  document.body.classList.add('playing','table-focus');document.querySelector('#mode-picker').hidden=true;
  root.hidden=false;document.querySelector('#game-controls').hidden=false;
  document.querySelector('#game-controls').prepend(document.querySelector('#guide'));
@@ -220,9 +223,12 @@ function drawCard(action){
  animateDraw(root,before,action.source,tip);
 }
 function resolveCard(action,tip=false){
- const before=rememberCards(root);
+ const before=rememberCards(root),previousPhase=game.phase;
  variantAct(game,action);wantsSwap=false;settling=tip&&game.phase!=='ended';
- persist();render({focus:!settling});animateMove(root,before,game.lastMove);schedule();
+ const completedAt=previousPhase==='resolve'&&game.phase==='ended'?new Date().toISOString():null;
+ persist();
+ if(completedAt)void touch?.complete(touchHole,{mode,isLab,previousPhase,game,completedAt});
+ render({focus:!settling});animateMove(root,before,game.lastMove);schedule();
 }
 function schedule(){
  clearTimeout(timer);timer=null;
@@ -254,11 +260,11 @@ function start(next=false){
   clearTimeout(timer);timer=null;settling=false;dealing='';
   if(mode==='match'){
     if(!next)return;
-    advanceMatch(savedMatch);hole=savedMatch.holes.length;game=currentHole(savedMatch);starter=game.starter;persist();
+    advanceMatch(savedMatch);hole=savedMatch.holes.length;game=currentHole(savedMatch);starter=game.starter;persist();touchHole=touch?.hole(touchMatch,savedMatch);
   }else{
     if(next&&!isLab){hole=1;starter=1-starter;}
     if(isLab)starter=settings.starter;
-    game=makeHole(starter);
+    game=makeHole(starter);touchHole=touch?.quick();
   }
   if(isLab)hintsUsed=hints;renderGuide();
   wantsSwap=false;beginDeal();

@@ -1,0 +1,68 @@
+{
+  "sourceCommit": "48ca31adf43dab821e95dca7d4bcdb4b513037df",
+  "tipCoreVersion": "0.5.0",
+  "dailyTouchVersion": "1.0.0",
+  "registryVersion": "2.0.0",
+  "files": [
+    {
+      "path": "vendor/tipcore-0.5.0/daily-touch/1.0.0/README.md",
+      "upstreamPath": "daily-touch/1.0.0/README.md",
+      "sha256": "dd22c3f90577f101ac42ac66dd21e8faf7194bed810461e1b196191f34d1e542"
+    },
+    {
+      "path": "vendor/tipcore-0.5.0/daily-touch/1.0.0/adapters.mjs",
+      "upstreamPath": "daily-touch/1.0.0/adapters.mjs",
+      "sha256": "92d6c0febe7b1c746b7956a75e1e2396a398edcf63eda948e392adb88e2b5702"
+    },
+    {
+      "path": "vendor/tipcore-0.5.0/daily-touch/1.0.0/calendar.mjs",
+      "upstreamPath": "daily-touch/1.0.0/calendar.mjs",
+      "sha256": "4c1adefd370d7de6dd6d46744071dd5742c22e57cd88417a51f35bbdad18578a"
+    },
+    {
+      "path": "vendor/tipcore-0.5.0/daily-touch/1.0.0/event.mjs",
+      "upstreamPath": "daily-touch/1.0.0/event.mjs",
+      "sha256": "26ed2389afede4df2acba045ce6e23f06cb4f518c82cc6e278a4a70a718d3f29"
+    },
+    {
+      "path": "vendor/tipcore-0.5.0/daily-touch/1.0.0/fixtures/pilot-participation.json",
+      "upstreamPath": "daily-touch/1.0.0/fixtures/pilot-participation.json",
+      "sha256": "21570567707dc0cf00166c8a35ab65aa59af5412849268adca82f909c6539671"
+    },
+    {
+      "path": "vendor/tipcore-0.5.0/daily-touch/1.0.0/fixtures/protected-baseline.json",
+      "upstreamPath": "daily-touch/1.0.0/fixtures/protected-baseline.json",
+      "sha256": "e034d7a0e37eeb5b29e11755be1ccd1419c0ec5518b20fdd7d5d70c4986dbb00"
+    },
+    {
+      "path": "vendor/tipcore-0.5.0/daily-touch/1.0.0/index.mjs",
+      "upstreamPath": "daily-touch/1.0.0/index.mjs",
+      "sha256": "6c0ffb20bc77234baa146690d3fce3831dd2c93d3124b898d5b910f5d5402314"
+    },
+    {
+      "path": "vendor/tipcore-0.5.0/daily-touch/1.0.0/schemas/event.schema.json",
+      "upstreamPath": "daily-touch/1.0.0/schemas/event.schema.json",
+      "sha256": "a32ca814b6a0a101d851b90516024017f04cc71190c26b3d000b513e8b7c049c"
+    },
+    {
+      "path": "vendor/tipcore-0.5.0/daily-touch/1.0.0/store.mjs",
+      "upstreamPath": "daily-touch/1.0.0/store.mjs",
+      "sha256": "50971b6e8ba5939b2a5c33831ba1c6b06e834ebf75c69175c30ae99f9c032b7a"
+    },
+    {
+      "path": "vendor/tipcore-0.5.0/daily-touch/1.0.0/summary.mjs",
+      "upstreamPath": "daily-touch/1.0.0/summary.mjs",
+      "sha256": "590143bb2a01ad33ec1e841410cf09150398c41c21300fa30d98ddb1af12e07e"
+    },
+    {
+      "path": "vendor/tipcore-0.5.0/daily-touch/1.0.0/version.mjs",
+      "upstreamPath": "daily-touch/1.0.0/version.mjs",
+      "sha256": "cf54aee808e714c0087c0306497831ad3c247f6e78d03edbf1b225285d2ca180"
+    },
+    {
+      "path": "vendor/tipcore-0.5.0/registry/products.generated.mjs",
+      "upstreamPath": "registry/products.generated.mjs",
+      "sha256": "4e60bcb6a83da4d2c5ddf0402a3effd10a0b94d92e7a169e5183a10926cb7715"
+    }
+  ]
+}

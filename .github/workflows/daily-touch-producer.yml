@@ -1,0 +1,49 @@
+name: TIPDots Daily Touch producer
+on:
+  push:
+    branches: [main, v01j1-daily-touch]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: GavinOLearyGH/TIPCore
+          ref: 48ca31adf43dab821e95dca7d4bcdb4b513037df
+          path: .tipcore-test
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm --prefix .tipcore-test run generate
+      - run: node tests/verify-daily-touch-upstream.mjs .tipcore-test
+      - run: node --test tests/*.test.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: GavinOLearyGH/TIPClubhouse
+          ref: 0c73136d8710f3676cb8e85f28310a6ebdb67264
+          path: .clubhouse-test
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.55.0
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node tests/daily-touch-browser.mjs
+        env:
+          BROWSER: ${{ matrix.engine }}
+      - run: node tests/navigation-040-browser.mjs
+        env:
+          BROWSER: ${{ matrix.engine }}

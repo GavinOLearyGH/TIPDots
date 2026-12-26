@@ -1,0 +1,13 @@
+{
+  "description": "Synthetic completion facts, not real players, boards, movement logs or game saves. Spring DST weekend in Eastern Time.",
+  "asOf": "2027-03-17T16:00:00.000Z",
+  "completions": [
+    {"product":"tippuzzle","completionKey":"bb-daily-v1-2027-03-12-easy","completedAt":"2027-03-12T15:00:00.000Z"},
+    {"product":"tipdots","completionKey":"synthetic-match-a-hole-1","completedAt":"2027-03-13T04:59:59.999Z"},
+    {"product":"tippuzzle","completionKey":"bb-daily-v1-2027-03-13-hard","completedAt":"2027-03-13T05:00:00.000Z"},
+    {"product":"tip7","completionKey":"synthetic-foundation-a-circuit-1","completedAt":"2027-03-14T06:30:00.000Z"},
+    {"product":"tipdots","completionKey":"synthetic-match-a-hole-2","completedAt":"2027-03-14T07:30:00.000Z"},
+    {"product":"tip7","completionKey":"synthetic-foundation-a-circuit-2","completedAt":"2027-03-16T16:00:00.000Z"}
+  ],
+  "expected": {"todayTouched":false,"currentStreak":1,"longestStreak":3,"totalParticipationDays":4,"totalActivities":6,"sevenDayTouched":[false,true,true,true,false,true,false],"productIds":["tipdots","tippuzzle","tip7"],"pillarIds":["games","tipos"]}
+}

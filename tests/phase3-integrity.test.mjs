@@ -12,7 +12,7 @@ test("H3 retains the H1 table CSS before the appended portrait refinement",async
  assert.ok(boundary>0);assert.equal(gitSha(Buffer.from(css.slice(0,boundary))),"36257dc9a49bc84bb7e6712a5d0f39d64da4466c");
 });
 // J explicitly changes presentation and timers, never the game or policies.
-test("reviewed V0.1J presentation plus activity adapter",async()=>assert.equal(gitSha(Buffer.from((await read("app.mjs")).toString().replace("tipcore-activity-1.1.0","tipcore-activity-1.0.0").replace("'Play '+savedMatch.length,{resumeId:'match'});","'Play '+savedMatch.length);"))),"67e03d412ae319ffb5d0ffd0a1a009b25fc10cd9"));
+test("reviewed V0.1J presentation plus activity adapter",async()=>{let app=(await read("app.mjs")).toString();for(const [added,original] of JSON.parse((await read("tests/daily-touch-app-baseline.json")).toString())){assert.equal(app.split(added).length,2);app=app.replace(added,original);}assert.equal(gitSha(Buffer.from(app.replace("tipcore-activity-1.1.0","tipcore-activity-1.0.0").replace("'Play '+savedMatch.length,{resumeId:'match'});","'Play '+savedMatch.length);"))),"67e03d412ae319ffb5d0ffd0a1a009b25fc10cd9");});
 for(const [path,sha] of [["strategic-policy.mjs","d7778f4541760053177950c04673d8d535122fdc"],["lab-intelligence.mjs","f79d2fa975cd061f5ab750d7ca7d2e3f90d8f3f4"]])
  test("unchanged I.1 intelligence source "+path,async()=>assert.equal(gitSha(await read(path)),sha));
 const pin=JSON.parse((await read("vendor/tipcore-0.1.0/PIN.json")).toString());
